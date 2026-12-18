@@ -52,3 +52,8 @@ numerics/test_forecast.py text eol=lf
 notes/2026-12-18-forecast.md text eol=lf
 experiments/protocols/phase.json text eol=lf
 notes/2026-12-18-phase-plan.md text eol=lf
+experiments/phase*.py text eol=lf
+numerics/test_phase*.py text eol=lf
+results/phase/*.json text eol=lf
+results/phase/*.png binary
+notes/2026-12-18-phase.md text eol=lf
