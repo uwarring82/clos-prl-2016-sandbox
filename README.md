@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Variance residuals](notes/2026-12-18-residual.md) · [Missed reversals](notes/2026-12-18-reversal.md) · [Start-phase scan](notes/2026-12-18-phase.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
+[Research handoff](HANDOFF.md) · [Two-detuning test](notes/2026-12-18-transfer.md) · [Variance residuals](notes/2026-12-18-residual.md) · [Missed reversals](notes/2026-12-18-reversal.md) · [Start-phase scan](notes/2026-12-18-phase.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
 
 [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
 
@@ -303,6 +303,33 @@ python -I experiments/residual.py > replay.json
 python -I experiments/residual_check.py > check.json
 python -I experiments/residual_grid.py > grid.json
 python -I experiments/residual_plot.py comparison.png
+```
+
+## Can a reduced spectrum predict reversals in a later block?
+
+On bare Rabi periods [3073,6145), the frozen 32-line model at
+resonance and +0.70 MHz found all five 60-period reversal intervals.
+It identified 162 of 182 positive starts with three false alarms.
+Recall of 89.01% fell two hits short of the required 90%. The secondary
+64-line model matched all binary reversal labels. At 72 periods
+the full simulation and all predictors gave zero reversals. These
+are overlapping windows of the same noiseless one-ion trajectory.
+
+[Protocol](notes/2026-12-18-transfer-plan.md) ·
+[Frozen predictions](notes/2026-12-18-transfer-lock.md) ·
+[Signed results](notes/2026-12-18-transfer.md) ·
+[Figure](results/transfer/comparison.png) ·
+[All scores](results/transfer/scores.json) ·
+[Independent calculation](results/transfer/audit.json)
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I tools/verify_notes.py 2026-12-18-transfer-plan 2026-12-18-transfer-lock 2026-12-18-transfer
+python -I experiments/transfer_select.py > replay-selection.json
+python -I experiments/transfer.py > replay-predictions.json
+python -I experiments/transfer_score.py > replay-scores.json
+python -I experiments/transfer_audit.py > replay-audit.json
+python -I experiments/transfer_plot.py replay.png
 ```
 
 ## Disclaimers

@@ -337,3 +337,29 @@ The note binds 21 file hashes. Verify with
 only the exact request and response paths with SHA-256 digests.
 The public scanner used supplemental local patterns because the
 original private configuration was unavailable.
+
+### Frozen spectral prediction at both detunings
+
+OpenAI Codex started from `c5c3a9e` and used the same noiseless one-ion
+Hamiltonians. After inspecting the static line powers and envelopes,
+we committed the [protocol](notes/2026-12-18-transfer-plan.md) and
+[selected lines](results/transfer/selection.json) at `a13d9e7` before
+predicting on [3073,6145). The [prediction record](notes/2026-12-18-transfer-lock.md)
+at `cfb099d` binds [all forecasts](results/transfer/predictions.json)
+before full propagation. The [scores](results/transfer/scores.json),
+[plot](results/transfer/comparison.png), [audit](results/transfer/audit.json)
+and scoring tests are at `7631572`. The 32-line primary model failed
+the recall criterion. All inputs are in the repository.
+
+| DFN record on 18 December 2026 | UTC | File hashes | Evidence |
+|---|---|---:|---|
+| Selection protocol | 20:41:07 | 18 | [Request](notes/timestamps/2026-12-18-transfer-plan.tsq) · [Response](notes/timestamps/2026-12-18-transfer-plan.tsr) |
+| Predictions | 20:43:37 | 12 | [Request](notes/timestamps/2026-12-18-transfer-lock.tsq) · [Response](notes/timestamps/2026-12-18-transfer-lock.tsr) |
+| [Results](notes/2026-12-18-transfer.md) | 20:51:06 | 29 | [Request](notes/timestamps/2026-12-18-transfer.tsq) · [Response](notes/timestamps/2026-12-18-transfer.tsr) |
+
+Verify all three records with
+`python -I tools/verify_notes.py 2026-12-18-transfer-plan 2026-12-18-transfer-lock 2026-12-18-transfer`.
+The [timestamp limits](#dfn-timestamp) apply. Execution times are
+self-reported. The scanner allowlist adds only the six exact timestamp
+paths with SHA-256 digests. The public scanner used supplemental local
+patterns because the original private configuration was unavailable.

@@ -1,11 +1,12 @@
 # Clos PRL 2016 research handoff · 18 December 2026
 
-**Residual analysis complete.** The [signed note](notes/2026-12-18-residual.md)
-accounts for both variances at all seven 60-period peaks and the
-strongest false alarm. The leading omitted 29.29 kHz product supports
-five peak crossings. Extending the proxy to six detuned beats still
-cannot yield a reversal with fixed resonant SD. Human review and
-integration are pending.
+**Two-detuning test complete.** The [signed result](notes/2026-12-18-transfer.md)
+records a failed primary prediction. The frozen 32-line model found
+all five 60-period reversal intervals in the later block. It recovered
+162 of 182 positive starts, two short of 90% recall. The secondary
+64-line model recovered all 182 with no false alarms. There were no
+72-period reversals to test sensitivity. Human review and integration
+are pending.
 
 ## Verify the remote state before branching
 
@@ -21,7 +22,11 @@ passed at `2d7a7ec`. [PR #13 CI](https://github.com/uwarring82/clos-prl-2016-san
 passed at `1e99e54`. The [reversal analysis CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50377712783)
 passed at `e45efe6`. [PR #14 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50378315793)
 passed at `dae466a`. The [residual analysis CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50382389488)
-passed at `86e0a32`. Fetch current refs and check for intervening work.
+passed at `86e0a32`. [PR #15 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50383038646)
+passed at `c5c3a9e`. The [selection CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50384164386)
+passed at `a13d9e7`, [prediction CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50384584781)
+at `cfb099d` and [scoring CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50385535291)
+at `7631572`. Fetch current refs and check for intervening work.
 Preserve signed files at their checkpoints. The linked PRs depend on
 the preceding rows.
 
@@ -39,10 +44,11 @@ the preceding rows.
 | [#12](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/12) · three-beat predictions | study/three-beat-prediction | `ca9fbcb` |
 | [#13](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/13) · start phases | study/start-phase | `1e99e54` |
 | [#14](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/14) · reversal audit | study/three-beat-reversals | `dae466a` |
-| [Residual analysis](notes/2026-12-18-residual.md) | study/reversal-residuals | `86e0a32` analysis, followed by the signed note |
+| [#15](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/15) · variance residuals | study/reversal-residuals | `c5c3a9e` |
+| [Two-detuning test](notes/2026-12-18-transfer.md) | study/two-detuning-transfer | `7631572` scores, followed by the signed note |
 
-The [residual record](notes/timestamps/2026-12-18-residual.tsr) is
-the twentieth DFN response. The suite passed 87 tests and three
+The [results timestamp](notes/timestamps/2026-12-18-transfer.tsr) is
+the 23rd DFN response. The suite passed 97 tests and three
 subtests. Python, NumPy, SciPy, Matplotlib, pytest and OpenSSL 3
 suffice for the offline checks.
 
@@ -59,10 +65,12 @@ python -I tools/verify_notes.py 2026-12-18-spectral-plan 2026-12-18-spectral
 python -I tools/verify_notes.py 2026-12-18-forecast-plan 2026-12-18-forecast-lock 2026-12-18-forecast
 python -I tools/verify_notes.py 2026-12-18-phase-plan 2026-12-18-phase
 python -I tools/verify_notes.py 2026-12-18-reversal 2026-12-18-residual
-python -I experiments/residual.py > replay.json
-python -I experiments/residual_check.py > crosscheck.json
-python -I experiments/residual_grid.py > grid.json
-python -I experiments/residual_plot.py replay.png
+python -I tools/verify_notes.py 2026-12-18-transfer-plan 2026-12-18-transfer-lock 2026-12-18-transfer
+python -I experiments/transfer_select.py > replay-selection.json
+python -I experiments/transfer.py > replay-predictions.json
+python -I experiments/transfer_score.py > replay-scores.json
+python -I experiments/transfer_audit.py > replay-audit.json
+python -I experiments/transfer_plot.py replay.png
 (cd numerics && python -m pytest -q)
 ```
 
@@ -73,6 +81,17 @@ The original private configuration was unavailable.
 
 ## Conclusions to carry forward
 
+- [Two-detuning test](results/transfer/comparison.png). The
+  [protocol](notes/2026-12-18-transfer-plan.md) fixed the line ranking
+  and all thresholds before prediction. The [prediction record](notes/2026-12-18-transfer-lock.md)
+  preceded full propagation on [3073,6145). The [scores](results/transfer/scores.json)
+  give 98.18% precision and 89.01% recall at 60 periods with cutoff 30
+  and 64 samples per period. Both controls also miss the recall target.
+  The [audit](results/transfer/audit.json) reproduced all 30 matrices.
+  The 64-line model gives perfect binary reversal detection here and
+  one negative versus near-tie mismatch per setting at 60 periods.
+  Whole-period starts catch two of the five intervals. This last count
+  is descriptive. All results for this block refer to the sampled grid.
 - [Residual analysis](results/residual/comparison.png). The
   [two variance budgets](results/residual/run.json) close within
   1.01 × 10⁻¹² of the 48 direct variances. Resonant beats support
@@ -156,24 +175,22 @@ The original private configuration was unavailable.
 
 ## Suggested bounded follow-up
 
-1. Review the [variance decomposition](experiments/residual.py),
-   [independent products](experiments/residual_check.py) and
-   [grid subtraction](experiments/residual_grid.py). The 29.29 kHz
-   product was chosen after viewing the results. Different pairs can
-   have exactly equal frequencies. Preserve the pair labels.
-2. A useful next test would model both detunings. Consider selecting
-   a fixed number of signal lines by amplitude at each detuning and
-   retaining all their centered products, including sums and the
-   constant diagonal. Check the maximum possible SD contrast before
-   scoring. Compare against the three-beat proxy on the same starts.
-3. For a predictive test, first freeze the selection rule, baseline,
-   threshold, metrics and a new domain. One candidate is a disjoint
-   later block of the same deterministic traces. It tests transfer
-   in time and cannot supply independent experimental trials. Check
-   that no prior analysis used its targets. Report interval hits,
-   false alarms and start fractions separately. Preserve signed files
-   and use a separate branch, tests, DFN evidence and an updated handoff.
-   Keep the historical mask and five-ion interpretation open.
+1. Check the [line selection](experiments/transfer_select.py), the
+   [prediction replay and score](experiments/transfer_score.py) and
+   the [independent calculation](experiments/transfer_audit.py).
+   Preserve the failed primary decision and the signed records.
+2. A future confirmatory test could use 64 lines per detuning as its
+   primary model. The evidence for that choice now includes this block.
+   Do not reuse any part of [1,6145) for validation. A candidate is
+   [6145,9217), which we have left unevaluated. Check other branches
+   for prior use first. These are segments of the same deterministic
+   trajectory, with no independent experimental trials.
+3. On a new branch, freeze the block, model, event and run criteria,
+   thresholds, controls and event-free rule before making forecasts.
+   Preserve absolute time. Commit and timestamp the protocol and then
+   the predictions separately before evaluating full-model targets.
+   Report every length even if no reversals occur. Include tests, a
+   separate numerical check, DFN evidence and an updated handoff.
 
 Keep [#3](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3)
 open. Check the [archive checkpoint](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3#issuecomment-7842291982)
