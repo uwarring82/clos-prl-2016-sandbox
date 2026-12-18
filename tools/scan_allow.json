@@ -6,7 +6,8 @@
   "spdx.org",
   "citation-file-format.github.io",
   "creativecommons.org",
-  "w3.org"
+  "w3.org",
+  "github.com"
  ],
  "filenames_like_domains": [
   "numpy.linalg",
@@ -27,7 +28,9 @@
  ],
  "emails": [],
  "path_prefixes": [],
- "tokens": [],
+ "tokens": [
+  "b7f1d7bea783d98119781ff2966b3939f9958346/"
+ ],
  "ipv4": [],
  "other": [
   "checkout@v4",
