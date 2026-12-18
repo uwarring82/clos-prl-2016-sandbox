@@ -1,0 +1,110 @@
+{
+  "title": "Clos et al. Fig. 2 archive replay, N=1, zero detuning",
+  "paper": "https://doi.org/10.1103/PhysRevLett.117.170401",
+  "issue": "https://github.com/uwarring82/clos-prl-2016-sandbox/issues/1",
+  "legacy_source": "https://github.com/uwarring82/iontrap-dynamics/blob/b7f1d7bea783d98119781ff2966b3939f9958346/legacy/clos%202016%20prl/sbevol_2015_01.m",
+  "result_license": "CC-BY-4.0",
+  "code_license": "MIT",
+  "command": "python -I experiments/fig2_archive.py",
+  "git_commit": "c42f4f2d834f8215e0fbdb331d3c886cbe209c96",
+  "sha256_lf": {
+    "experiments/fig2_archive.py": "9bb8ebf1029f1f0de06c01702ed332c8864729a4a18a6a368f7169114b9e456c",
+    "numerics/clos_ed.py": "511e08fb32a28f831d18c5f660de418c96e85f6b254ab7f1c56a493944604691",
+    "numerics/params/fig2_N1_dense.json": "84f7c976f79ede221f8309a31d2f93c7b7e1e1b8afe04e350d39e61200b3c994",
+    "numerics/params/ref/1ion_wz0_num_nc20.dat": "bf952864249c42cf0f3d69272d920988c2b27fb09a88ca6f20710152db58ea3d"
+  },
+  "started_utc": "2026-12-18T11:19:51.522657+00:00",
+  "elapsed_s": 0.07087621499999841,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "os": "Linux",
+    "arch": "x86_64"
+  },
+  "grid": {
+    "points": 201,
+    "start": 0,
+    "step": 0.0735,
+    "stop": 14.7,
+    "assumption": "t_us = x / rabi_MHz"
+  },
+  "observable": "sigma_z, initial +1, dimensionless, normalized truncated thermal state",
+  "axial_MHz": 0.724,
+  "detuning_MHz": 0,
+  "N": 1,
+  "projected_extra_levels": 30,
+  "inference": "Retrospective rabi_MHz, nbar and nc. Published run unresolved.",
+  "archive_tolerance_abs": 1e-10,
+  "cases": {
+    "baseline": {
+      "rabi_MHz": 0.73,
+      "nbar": 0.8,
+      "eta": 0.54,
+      "nc": 20,
+      "displacement": "projected",
+      "rms": 0.09465963104594753,
+      "max_abs": 0.2559998559570262
+    },
+    "rabi_only": {
+      "rabi_MHz": 0.735,
+      "nbar": 0.8,
+      "eta": 0.54,
+      "nc": 20,
+      "displacement": "projected",
+      "rms": 0.07932367353917273,
+      "max_abs": 0.2263833130210849
+    },
+    "rabi_and_nbar": {
+      "rabi_MHz": 0.735,
+      "nbar": 0.75,
+      "eta": 0.54,
+      "nc": 20,
+      "displacement": "projected",
+      "rms": 0.07939996349557482,
+      "max_abs": 0.22608313342475445
+    },
+    "projected_20": {
+      "rabi_MHz": 0.735,
+      "nbar": 0.75,
+      "eta": 0.5310309595478948,
+      "nc": 20,
+      "displacement": "projected",
+      "rms": 0.000499451733129671,
+      "max_abs": 0.0011033721695667686
+    },
+    "finite_20": {
+      "rabi_MHz": 0.735,
+      "nbar": 0.75,
+      "eta": 0.5310309595478948,
+      "nc": 20,
+      "displacement": "finite",
+      "rms": 0.0004994288980522635,
+      "max_abs": 0.0011033116075002403
+    },
+    "projected_10": {
+      "rabi_MHz": 0.735,
+      "nbar": 0.75,
+      "eta": 0.5310309595478948,
+      "nc": 10,
+      "displacement": "projected",
+      "rms": 0.0005439996734460391,
+      "max_abs": 0.0014587587746661135
+    },
+    "finite_10": {
+      "rabi_MHz": 0.735,
+      "nbar": 0.75,
+      "eta": 0.5310309595478948,
+      "nc": 10,
+      "displacement": "finite",
+      "rms": 3.9048282410117294e-14,
+      "max_abs": 1.138533711753098e-13
+    }
+  },
+  "cross_check": {
+    "case": "finite_10",
+    "propagator": "expm and density trace",
+    "rms_vs_archive": 3.4731135134568555e-14,
+    "max_abs_vs_ed": 1.8696155734687636e-13
+  }
+}

@@ -7,8 +7,10 @@ domain names, absolute home paths, user-id-like tokens (uid=, login-at-host form
 token-like strings (long base64/hex that are not a 64-hex sha256 of an allowed
 kind), and private-key / token markers. Allowed domains, e-mail addresses and
 path prefixes are listed in tools/scan_allow.json; everything else fails.
-Binary files (PNG) are checked for embedded text chunks (tEXt/iTXt) instead.
+PNGs are checked for embedded text chunks. Binary RFC 3161 objects require
+an explicit repository path and SHA-256 digest.
 """
+import hashlib
 import json
 import os
 import re
@@ -135,7 +137,11 @@ def main(argv):
             rel = str(p)
         data = p.read_bytes()
         count += 1
-        if data[:8] == b"\x89PNG\r\n\x1a\n":
+        if p.suffix.lower() in {".tsq", ".tsr"}:
+            # Only reviewed, byte-identical public RFC 3161 objects are eligible.
+            if hashlib.sha256(data).hexdigest() != ALLOW["timestamp_sha256"].get(rel):
+                hits.append((rel, 0, "unrecognized_timestamp", p.suffix))
+        elif data[:8] == b"\x89PNG\r\n\x1a\n":
             hits += scan_png(rel, data)
         elif p.suffix.lower() in TEXT_EXT:
             try:

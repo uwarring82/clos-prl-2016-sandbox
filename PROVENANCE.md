@@ -4,10 +4,10 @@
   The source project is on the University of Freiburg GitLab (sign-in required). Not a submodule. Changes after the pin are listed below.
 - Tests at the pin: `cd numerics && python -I -m pytest -q` gives 11 passed, 3 subtests (numpy 2.x, scipy 1.1x, Python 3.13, macOS arm64).
 - The numerical tests are regression pins, not agreement with the paper.
-- AI assistance: notes and new scripts are drafted with AI help (Claude Sonnet 5.5 from Anthropic, and a university-hosted GPT-class chat model; Codex where stated per file) and reviewed by the author.
+- AI assistance: notes and new scripts are drafted with AI help (Claude Sonnet 5.5 from Anthropic, and a university-hosted GPT-class chat model; Codex where stated per file) and reviewed by the author, except where identified as awaiting review.
 ## Origin of the reference files (numerics/params/ref/)
 - 1ion_wz0_exp.dat: measured Fig. 2 trace (N=1, wz=0; columns time [unit inferred], sigma_z, error), the experimental data behind the published figure [source: group measurement data, copied into the source code project at the pin].
-- 1ion_wz0_num_nc20.dat and old_{1,2,3}ion_nums.txt: the group's 2015/16 numerics (Fock cutoff nc=20 for the Fig. 2 trace) used as comparison references by the source project. Not output of the new ED code in this repository.
+- 1ion_wz0_num_nc20.dat and old_{1,2,3}ion_nums.txt: the group's 2015/16 numerics (the Fig. 2 filename indicates nc=20, with conflicting numerical evidence below) used as comparison references by the source project. Not output of the new ED code in this repository.
 - Rights: published figure data from the PRL; the licence statement for these files is in README.md (CC BY 4.0 as offered by the author, to be confirmed by the rights holders where they differ).
 
 ## Changes after the pin
@@ -16,3 +16,39 @@
 - tools/scan.py: added ".jsonl" to TEXT_EXT so benchmark records are scanned as text (one-token change).
 - tools/scan_allow.json: "other" += checkout@v4, setup-python@v5 (GitHub Actions pins). tools/strip_png_text.py (new): removes PNG text chunks before scanning.
 - experiments/a2_participation.py, experiments/b1_qsl.py: AI-drafted (university-hosted GPT-class model, 2026-12-18 ~11:05), reviewed and run by Claude Sonnet 5.5. results/ holds the Mac scratch outputs (nc=10, N=1,2), notes/first-results-1218.md the reading.
+
+### Figure 2 numerical reconstruction
+
+OpenAI Codex prepared the [replay](experiments/fig2_archive.py), its
+[tests](numerics/test_fig2_archive.py), [run record](results/fig2_archive/2026-12-18.json),
+[lab note](notes/2026-12-18-fig2-archive.md) and verification material.
+Human review is pending. Commit `c42f4f2` contains the code used for this record.
+The two solvers, original data, parameter file and historical regression test
+are unchanged. The new test lives beside the original tests so the existing
+test job discovers it. The JSON reports a null commit for untracked or
+modified inputs or when Git is unavailable.
+
+### DFN timestamp
+
+[DFN](https://doku.tid.dfn.de/de:dfnpki:zeitstempeldienst) granted the
+[RFC 3161 request](notes/timestamps/2026-12-18-fig2-archive.tsq) at
+**2026-12-18 11:20:45 UTC**. The request contained the SHA-256 digest of
+the Markdown bytes and a random nonce. The [signed response](notes/timestamps/2026-12-18-fig2-archive.tsr)
+contains the timestamp and certificate chain. This establishes that the
+note's digest existed by that time. The recorded execution time, authorship
+and historical attribution require separate evidence.
+
+Run `python -I tools/verify_fig2_note.py` from the repository root.
+Compare the embedded root fingerprint to the
+[DFN-Verein Community Root CA 2022 listing](https://doku.tid.dfn.de/de:dfnpki:dfnpki_root_certs#dfn-verein_community-pki).
+The verifier pins that fingerprint, checks the signature and certificate
+validity at issuance, checks the nonce against the request, and verifies the
+note itself. It performs no online revocation check. The note binds the exact
+JSON bytes. That record identifies the input files and source by SHA-256.
+If the code changes, use the review revision containing the original note
+and record for this verification.
+
+The repository scan accepts the two binary timestamp objects by exact path
+and SHA-256 only. The allowlist also identifies the public source references.
+Keep this note and its evidence immutable. Give later findings a new dated
+note, run record and timestamp.

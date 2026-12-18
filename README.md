@@ -9,9 +9,29 @@ Small, readable notebooks and scripts; every result carries a provenance line (c
 
 Code: MIT. Text and figures: CC BY 4.0 (see LICENSE and LICENSE-text). Cite via CITATION.cff. AI assistance is stated in PROVENANCE.md.
 
+## Replay the one-ion Fig. 2 archive
+
+The [lab note](notes/2026-12-18-fig2-archive.md) records a match to all 201
+archived numerical points. The pinned solver retains its original RMS of
+0.09466. A separate finite calculation gives RMS below 10⁻¹³ at cutoff 10.
+The filename and supplemental Table II indicate 20. The published run
+remains unidentified. See [issue #1](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/1).
+
+Run from a checkout with NumPy and SciPy. Verification uses Python and
+OpenSSL 3 offline. The test suite also needs Matplotlib and pytest.
+
+```sh
+python -I experiments/fig2_archive.py
+python -I tools/verify_fig2_note.py
+(cd numerics && python -m pytest -q)
+```
+
+[Run record](results/fig2_archive/2026-12-18.json) ·
+[DFN timestamp and verification](PROVENANCE.md#dfn-timestamp)
+
 ## Disclaimers
 - Exploratory sandbox, **not peer reviewed**; results are scratch runs on one laptop unless marked otherwise.
-- New results here are regression pins and benchmarks against dense exact diagonalisation, **not** agreement with the paper. The N=1 Fig. 2 residual against the 2015 numerics (about 0.095 rms) is unexplained.
+- Solver benchmarks use dense exact diagonalisation as their reference. The Fig. 2 archive replay compares against historical numerics. Neither establishes agreement with measured populations.
 - The anchor data below come from Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401, and the group's 2014-2016 work. Cite the paper, not this repository, for them.
 - Not included: the measured Fig. 3 points, the group's raw measurement archive, and any unpublished material.
 
@@ -19,7 +39,7 @@ Code: MIT. Text and figures: CC BY 4.0 (see LICENSE and LICENSE-text). Cite via 
 | File | Year | Figure | Kind | Source |
 |---|---|---|---|---|
 | 1ion_wz0_exp.dat | 2014-15 | Fig. 2, N=1, wz=0 | measured (time [inferred: Rabi periods], sigma_z, error) | experiment of the PRL (group data) |
-| 1ion_wz0_num_nc20.dat | 2015 | Fig. 2, N=1, wz=0 | numerical (time, sigma_z), nc=20 | group numerics of 2015 |
+| 1ion_wz0_num_nc20.dat | 2015 | Fig. 2, N=1, wz=0 | numerical (time, sigma_z), filename says nc=20, see replay above | group numerics of 2015 |
 | old_1ion_nums.txt | 2015-16 | Fig. 3 window statistics, N=1 | numerical (wz, mean, fluctuation) | group numerics of 2015/16 |
 | old_2ion_nums.txt | 2015-16 | same, N=2 | numerical | group numerics of 2015/16 |
 | old_3ion_nums.txt | 2015-16 | same, N=3 | numerical | group numerics of 2015/16 |

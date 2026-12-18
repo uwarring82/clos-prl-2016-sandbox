@@ -1,0 +1,5 @@
+# Preserve the exact bytes covered by the DFN timestamp and the lab note.
+notes/2026-12-18-fig2-archive.md text eol=lf
+results/fig2_archive/2026-12-18.json text eol=lf
+notes/timestamps/*.tsq binary
+notes/timestamps/*.tsr binary
