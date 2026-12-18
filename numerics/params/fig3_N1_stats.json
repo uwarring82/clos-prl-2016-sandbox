@@ -1,0 +1,2 @@
+{"N":1,"nc":20,"w1":0.724,"Om":0.73,"eta1":0.54,"nbar":0.8,"modes":"chain",
+ "window_tau":[1,13],"npts":200,"method":"dense","reference":"1ion_nums_from1period_nc400.txt"}

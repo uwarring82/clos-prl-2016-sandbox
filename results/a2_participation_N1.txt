@@ -1,0 +1,2 @@
+N=1 nc=10 D=22: max thermal PR=4.3498206 (Haar=11.5), thermal effective rank=3.2760364, omitted probability=0
+N=1 nc=5 D=12: max thermal PR=4.3150932 (Haar=6.5), thermal effective rank=3.2660768, omitted probability=0
