@@ -57,3 +57,8 @@ numerics/test_phase*.py text eol=lf
 results/phase/*.json text eol=lf
 results/phase/*.png binary
 notes/2026-12-18-phase.md text eol=lf
+experiments/reversal*.py text eol=lf
+numerics/test_reversal*.py text eol=lf
+results/reversal/*.json text eol=lf
+results/reversal/*.png binary
+notes/2026-12-18-reversal.md text eol=lf
