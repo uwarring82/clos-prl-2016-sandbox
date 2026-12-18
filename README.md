@@ -63,6 +63,25 @@ python -I tools/verify_notes.py 2026-12-18-comparison 2026-12-18-fig3
 The note gives the full commands and pinned external inputs for replaying
 the graphical comparisons. The checks above run offline.
 
+## Reconstruct the effective dimension in Fig. 4
+
+The [DFN-timestamped lab note](notes/2026-12-18-deff.md) traces the
+one-ion value of 2.857 to the historical fourth-order displacement.
+The finite exponential at the same settings gives 2.90069. The
+[replay](experiments/deff_history.py) matches all 1,096 July 17 rows
+tested. Larger calculations and the population convention used in
+extrapolation remain open. The note links the earlier MATLAB plotters
+and documents the search for the final figure sources.
+
+[Comparison plot](results/deff/comparison.png) ·
+[Run records](results/deff/) · [Plotting script](experiments/deff_plot.py) ·
+[OneWorld investigation](https://github.com/uwarring82/things-to-consider-for-one-world/issues/7)
+
+```sh
+python -I experiments/deff_history.py
+python -I tools/verify_notes.py 2026-12-18-deff
+```
+
 ## Disclaimers
 - Exploratory sandbox, **not peer reviewed**; results are scratch runs on one laptop unless marked otherwise.
 - Solver benchmarks use dense exact diagonalisation as their reference. The Fig. 2 archive replay compares against historical numerics. Neither establishes agreement with measured populations.

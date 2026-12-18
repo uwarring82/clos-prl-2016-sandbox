@@ -92,3 +92,24 @@ scope and local scanning limitations as above apply. The test job checks
 both notes, runs the one-ion archive calculation and checks reported
 coverage, discrepancies and input links in the signed records. Full PDF
 analysis and the larger diagonalizations run separately.
+
+### Historical plotting inputs and the effective dimension
+
+The [December 18 investigation](notes/2026-12-18-deff.md) follows the
+Figure 3 study at `394eebf`. OpenAI Codex prepared the reconstruction for
+human review. [Numerical results](results/deff/replay.json) and the
+[figure checks](results/deff/figure.json) were committed at `5d97d0b`.
+The [source record](results/deff/sources.json) identifies the two earlier
+plotters, their workspaces and both arXiv source packages. The new
+[plot](results/deff/comparison.png) uses these reconstructed numerical
+results. The original source packages and workspaces stay outside this
+repository. The original plotting and extrapolation code remains under
+investigation in [OneWorld #7](https://github.com/uwarring82/things-to-consider-for-one-world/issues/7).
+
+DFN granted the [response](notes/timestamps/2026-12-18-deff.tsr) to this
+[request](notes/timestamps/2026-12-18-deff.tsq) at **2026-12-18 13:27:48 UTC**.
+Use `python -I tools/verify_notes.py 2026-12-18-deff` to check the signature,
+request, note and 12 linked file hashes offline as described above. The
+private scanner rules were unavailable. The public scanner ran with
+supplemental local patterns. Additional exact scanner entries cover the
+public links, MATLAB workspace name, SciPy module and two timestamp objects.
