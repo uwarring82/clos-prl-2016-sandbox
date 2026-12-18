@@ -21,3 +21,5 @@ experiments/fig4_review*.py text eol=lf
 numerics/test_fig4_review.py text eol=lf
 results/review/fig4.json text eol=lf
 results/review/fig4.png binary
+experiments/protocols/windows.json text eol=lf
+notes/2026-12-18-windows-plan.md text eol=lf
