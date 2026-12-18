@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Paired windows](notes/2026-12-18-paired.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
+[Research handoff](HANDOFF.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
 
 Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401:
 effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
@@ -180,6 +180,31 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -I experiments/paired.py > replay.json
 python -I experiments/paired_followup.py > followup.json
 python -I tools/verify_notes.py 2026-12-18-paired-plan 2026-12-18-paired
+```
+
+## Why does the fluctuation ordering depend on observation time?
+
+A 48-period window covers almost two cycles of the 28.84 kHz beat
+that dominates the 12-period one-ion variance difference. Its amplitude
+drops by a factor of 12.45. The 12.08 kHz beat becomes the largest.
+Across 3,025 matched centers the spread of the variance difference
+shrinks by a factor of 6.33 and reversals fall from 980 to three.
+The five largest 48-period terms plus the constant contribution still
+give the wrong sign at all three exceptional starts. This last check
+is exploratory.
+
+[Protocol](notes/2026-12-18-spectral-plan.md) ·
+[Results and limits](notes/2026-12-18-spectral.md) ·
+[Beat comparison](results/spectral/comparison.png) ·
+[Run](results/spectral/run.json) ·
+[Independent quadrature check](results/spectral/check.json)
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I experiments/spectral_study.py > replay.json
+python -I experiments/spectral_check.py
+python -I experiments/spectral_plot.py replay.png
+python -I tools/verify_notes.py 2026-12-18-spectral-plan 2026-12-18-spectral
 ```
 
 ## Disclaimers

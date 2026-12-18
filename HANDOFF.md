@@ -1,11 +1,10 @@
 # Clos PRL 2016 research handoff · 18 December 2026
 
-**Paired comparison complete.** The [protocol](notes/2026-12-18-paired-plan.md)
-was frozen before counting. The [results note](notes/2026-12-18-paired.md)
-reports 87 reversals, one near-tie and 168 same-order pairs among 256
-matched 12-period windows. Human review and integration are pending.
-The next physics question is which spectral contributions account
-for the strong dependence on observation time.
+**Spectral comparison complete.** The [results note](notes/2026-12-18-spectral.md)
+and [plot](results/spectral/comparison.png) link the change in
+fluctuation ordering to the different attenuation of three beats.
+Human review and integration are pending. A follow-up could test
+whether these same three terms predict the spread at other durations.
 
 ## Verify the remote state before branching
 
@@ -13,8 +12,9 @@ The research stack was open on main at `d9a2e69`. The five earlier
 [PR checks](notes/2026-12-18-review.md#reviewed-revisions) passed.
 [PR #8 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50325889835)
 passed at `3239af7`. [PR #9 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50330469456)
-passed at `372bdf5`. The [paired protocol CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50331364557)
-passed at `59fb6fe`. Fetch current refs and check for intervening work.
+passed at `372bdf5`. [PR #10 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50332960816)
+passed at `da33264`. The [spectral protocol CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50336427124)
+passed at `60e6f6f`. Fetch current refs and check for intervening work.
 Preserve signed files at their checkpoints. The linked PRs depend on
 the preceding rows.
 
@@ -27,10 +27,12 @@ the preceding rows.
 | [#7](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/7) · scaling and paired July sweeps | analysis/fig4-scaling | `462cb53` |
 | [#8](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/8) · independent review | review/fig4-independent | `3239af7` |
 | [#9](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/9) · observation windows | study/one-ion-windows | `372bdf5` |
-| [Paired windows](notes/2026-12-18-paired.md) | study/paired-windows | `59fb6fe` plan, `7a39ef9` analysis, `cb092e9` evidence |
+| [#10](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/10) · paired windows | study/paired-windows | `da33264` |
+| [Spectral study](notes/2026-12-18-spectral.md) | study/spectral-windows | `60e6f6f` plan, `c6b5f41` analysis, `292b0e9` evidence |
 
-The [paired evidence](https://github.com/uwarring82/clos-prl-2016-sandbox/commit/cb092e9)
-includes the eleventh DFN response. The local suite passed 49 tests
+The [spectral evidence](https://github.com/uwarring82/clos-prl-2016-sandbox/commit/292b0e9)
+includes the thirteenth DFN response and passed [CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50337757802).
+The local suite passed 57 tests
 and three subtests. Python, NumPy, SciPy, Matplotlib, pytest and OpenSSL 3
 suffice for the offline checks.
 
@@ -43,8 +45,10 @@ python -I tools/verify_fig2_note.py
 python -I tools/verify_notes.py 2026-12-18-comparison 2026-12-18-fig3 2026-12-18-deff 2026-12-18-population 2026-12-18-scaling 2026-12-18-review
 python -I tools/verify_notes.py 2026-12-18-windows-plan 2026-12-18-windows
 python -I tools/verify_notes.py 2026-12-18-paired-plan 2026-12-18-paired
-python -I experiments/paired.py > replay.json
-python -I experiments/paired_followup.py > followup.json
+python -I tools/verify_notes.py 2026-12-18-spectral-plan 2026-12-18-spectral
+python -I experiments/spectral_study.py > replay.json
+python -I experiments/spectral_check.py > check.json
+python -I experiments/spectral_plot.py replay.png
 (cd numerics && python -m pytest -q)
 ```
 
@@ -55,6 +59,15 @@ The original private configuration was unavailable.
 
 ## Conclusions to carry forward
 
+- [Spectral comparison](results/spectral/run.json). At matched centers
+  the spread of the variance difference drops by a factor of 6.33
+  from 12 to 48 periods. A 28.84 kHz contribution loses a factor of 12.45 in
+  amplitude. A 12.08 kHz beat becomes the largest. Reversal counts
+  change from 980/3,025 to 3/3,025. Keep this grid distinct from all
+  integer starts. Doubling the rate gives 981 and three. The
+  [quadrature check](results/spectral/check.json) confirms all 30
+  ranks. The five largest terms at 48 periods plus D give the wrong
+  sign for the three rare cases. This last result is exploratory.
 - [Paired windows](results/paired/comparison.png). With a ±0.001
   near-tie band, 87/256 disjoint 12-period windows reverse the
   long ordering of +0.70 MHz and zero. The same 87 starts reverse
@@ -90,26 +103,24 @@ The original private configuration was unavailable.
 
 ## Suggested bounded follow-up
 
-1. Review the [paired implementation](experiments/paired.py) and
-   [verification](numerics/test_paired.py) at the evidence revision.
-   The observed ordering and counts are already known. Avoid claiming
-   a universal time scale or an infinite-time reference.
-2. Consider a separate, prospective spectral analysis of the same
-   two one-ion signals. Before ranking contributions, fix the
-   frequency convention, handling of equal and nearly equal gaps,
-   numerical tolerances, attribution rule and validation windows.
-   Reconstruct the SD using the finite sampled sums for both moments,
-   subtracting the square of each window mean. Keep the thermal
-   mixture and the sample variance divisor fixed. Test agreement
-   against direct time-domain values before interpreting individual
-   terms or interference between nearby frequencies.
-3. Check how the spectral account changes from 12 to 48 periods.
-   Separate any dependence on the start phase or sampling rate from
-   a change in the observation length. Preserve the 82 versus 92
-   historical sample ambiguity. A one-ion mechanism by itself cannot
-   resolve the five-ion interpretation. Keep this work on a separate
-   branch with tests, [DFN records](PROVENANCE.md#dfn-timestamp) and
-   an updated handoff.
+1. Review the [frozen protocol](notes/2026-12-18-spectral-plan.md),
+   [finite sums](experiments/spectral.py) and [independent calculation](experiments/spectral_check.py).
+   Keep the signed covariance shares distinct from a fit or an
+   intervention on the Hamiltonian.
+2. Consider a separate prospective check at 24, 36, 60 and 72 bare
+   Rabi periods. Use the same three +0.70 MHz beats (28.84, 12.08
+   and 16.76 kHz) at every length without re-ranking. Fix centers,
+   the forecast of the spread from those three terms, comparison
+   metrics, numerical resolution and tolerances before computing.
+   A finite window can suppress a beat and then pass more of it
+   again. Test this possibility without presuming monotonic decay.
+3. Score the prediction against complete time-domain traces. Keep
+   spread and rare reversals separate. A model that captures most of
+   the spread may still miss the largest excursions. The samples
+   overlap and the long reference remains finite. Preserve the 82
+   versus 92 point ambiguity. A one-ion calculation cannot establish
+   a five-ion mechanism. Use a separate branch, tests, [DFN records](PROVENANCE.md#dfn-timestamp)
+   and an updated handoff.
 
 Keep [#3](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3)
 open. Check the [archive checkpoint](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3#issuecomment-7842291982)
