@@ -113,3 +113,23 @@ request, note and 12 linked file hashes offline as described above. The
 private scanner rules were unavailable. The public scanner ran with
 supplemental local patterns. Additional exact scanner entries cover the
 public links, MATLAB workspace name, SciPy module and two timestamp objects.
+
+### Population coordinate and systematic half-widths
+
+OpenAI Codex prepared the [population note](notes/2026-12-18-population.md)
+and [regression tests](numerics/test_fig4_population.py) for human review.
+Revision `202e83c` contains the three analyses, [run records and new
+diagnostic figure](results/population/). The Fig. 4 calculation uses the
+printed July 17 endpoints. Its unrounded control calls the earlier dense
+replay without modifying the solver. The article PDF, public sweep files
+and restricted archive materials remain outside this repository.
+
+DFN granted the [response](notes/timestamps/2026-12-18-population.tsr)
+at **2026-12-18 14:42:24 UTC**. The [request](notes/timestamps/2026-12-18-population.tsq)
+contains only the note imprint, nonce and protocol fields. The offline
+command `python -I tools/verify_notes.py 2026-12-18-population` checks
+the pinned root, signature, nonce, note and 13 manifest entries. The
+scanner allowlist adds only the two exact timestamp paths and digests.
+The public checks used supplemental local patterns because the original
+private configuration was unavailable. The same limitations as in the
+[DFN verification procedure](#dfn-timestamp) apply.
