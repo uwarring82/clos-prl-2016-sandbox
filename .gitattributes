@@ -28,3 +28,5 @@ results/windows/*.json text eol=lf
 results/windows/*.png binary
 numerics/test_windows.py text eol=lf
 notes/2026-12-18-windows.md text eol=lf
+experiments/protocols/paired.json text eol=lf
+notes/2026-12-18-paired-plan.md text eol=lf
