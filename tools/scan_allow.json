@@ -83,7 +83,9 @@
   "notes/timestamps/2026-12-18-forecast-plan.tsq": "59fd8fd7d79436a0119593f0ebf397dc73e362170d68fad14d79f54aa6fc5280",
   "notes/timestamps/2026-12-18-forecast-plan.tsr": "038adedf907b4e20abce6c6fda39123422b99d3e9c992c79146bf6d8aa82aea4",
   "notes/timestamps/2026-12-18-forecast-lock.tsq": "b936c252a7871714b3bff65822b4b31cc44a2ce3f286b22022c84ed8e867fbaf",
-  "notes/timestamps/2026-12-18-forecast-lock.tsr": "84ef015799bfac11a60e7e41fdfbe3ac65f66ca2b0ea64376c5722b098eb17eb"
+  "notes/timestamps/2026-12-18-forecast-lock.tsr": "84ef015799bfac11a60e7e41fdfbe3ac65f66ca2b0ea64376c5722b098eb17eb",
+  "notes/timestamps/2026-12-18-forecast.tsq": "8d9881195cdd9438a56dd59c50ba29a71b692143ddefdf067584b0318d3e2e03",
+  "notes/timestamps/2026-12-18-forecast.tsr": "447ad1cd320ee899ac4dc9aaa5ac9dacd8f8a3ce47c71f3adc9ba01a2004c0aa"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
