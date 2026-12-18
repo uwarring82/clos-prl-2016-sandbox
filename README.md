@@ -7,7 +7,11 @@ Small, readable notebooks and scripts; every result carries a provenance line (c
 
 Download [the standalone HTML](explorer/index.html) with the GitHub download
 button and open the saved file in a browser. Start with **Compare revival**
-and toggle **Probability currents**. The orange reference follows the
+and toggle **Probability currents**. At the same instant, compare
+**Correlations** with **Entanglement**. The modes switch rank when
+the edge weight changes from mutual information to logarithmic negativity
+at three periods in the two-ion preset. See the [calculation and its
+limits](notes/2026-12-18-entanglement.md). The orange reference follows the
 numerical lines in Fig. 2(a). The movable network uses a separate simulation.
 The [local guide](explorer/README.md) covers parameter changes for one to
 three ions, exports and the higher-cutoff calculation.

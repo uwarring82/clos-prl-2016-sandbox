@@ -67,7 +67,7 @@ def render(config):
     begin = html.index(START) + len(START)
     end = html.index("</script>", begin)
     data = json.loads(html[begin:end])
-    data["extra"] = dict(config=config, **reference(config, range(config["steps"])))
+    data["extra"] = dict(config=config, **reference(config, range(config["steps"]), with_entanglement=True))
     block = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
     return html[:begin] + block + html[end:]
 
@@ -83,6 +83,8 @@ def self_test():
         assert [p["config"] for p in data["presets"]] == [preset(j) for j in (1, 2, 3)]
         assert extra["config"] == cfg and cfg["det"] == -0.2
         assert len(extra["frames"]) == 3 and abs(extra["frames"][0]["z"] + 1) < 1e-10
+        assert all(0 <= f["ef"][0] <= f["ef"][1] <= 1 and len(f["ln"]) == n*(n+1)//2
+                   and 0 <= f["lnAll"] <= 1+1e-10 for f in extra["frames"])
         assert abs(extra["frames"][-1]["t"] - cfg["cycles"]/cfg["drive"]) < 1e-10
     for invalid in (dict(preset(3), nc=12), dict(preset(2), eta=[0.1]),
                     dict(preset(1), det="</script>")):

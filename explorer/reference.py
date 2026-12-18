@@ -16,6 +16,7 @@ from scipy.linalg import eigh, eigvalsh
 from scipy.special import entr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "numerics"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import clos_ed
 
 
@@ -45,7 +46,7 @@ def transition_groups(mode_dims):
     return groups
 
 
-def reference(config, indices):
+def reference(config, indices, *, with_entanglement=False):
     """Return exact finite-space values at selected indices of the explorer grid."""
     n = config["N"]
     nc = config["nc"]
@@ -90,7 +91,8 @@ def reference(config, indices):
         singles = [subsystem_entropy([j]) for j in range(n + 1)]
         mi = [singles[a] + singles[b] - subsystem_entropy([a, b])
               for a, b in combinations(range(n + 1), 2)]
-        total = singles[0] + subsystem_entropy(range(1, n + 1)) - full_entropy
+        env_s = subsystem_entropy(range(1, n + 1))
+        total = singles[0] + env_s - full_entropy
         z = 2 * float(rho[:d, :d].trace().real) - 1
 
         # Net gain of P_up from each Fock-to-Fock transition. The transpose
@@ -102,7 +104,11 @@ def reference(config, indices):
         slope = 2 * np.vdot(states[:d], d_up).real
         if abs(currents.sum() - slope) > 1e-9:
             raise ArithmeticError("current balance failed")
-        frames.append(dict(t=t, z=z, mi=mi, total=total, curr=currents.tolist()))
+        frame = dict(t=t, z=z, mi=mi, total=total, curr=currents.tolist())
+        if with_entanglement:
+            from entanglement import entanglement
+            frame.update(entanglement(rho, states, dims, singles, env_s, full_entropy))
+        frames.append(frame)
     result = dict(deff=deff, retained=retained, frames=frames)
     if np.min(np.diff(energies)) < 1e-10:
         result["degenerate"] = True
@@ -114,7 +120,7 @@ def main():
         description="Read explorer configuration JSON from stdin and emit reference samples.")
     parser.add_argument("indices", nargs="+", type=int, help="sample index, zero based")
     args = parser.parse_args()
-    print(json.dumps(reference(json.load(sys.stdin), args.indices), allow_nan=False))
+    print(json.dumps(reference(json.load(sys.stdin), args.indices, with_entanglement=True), allow_nan=False))
 
 
 if __name__ == "__main__":

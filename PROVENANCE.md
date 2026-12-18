@@ -39,3 +39,20 @@ pinned DFN Community Root CA 2022 fingerprint, certificate validity at
 issuance, request, note and bound file bytes. There is no live revocation
 check. The scanner recognizes CSS and JavaScript as text, the documented
 loopback address and these two RFC 3161 files by exact path and digest.
+
+## Entanglement diagnostics · 18 December 2026
+
+OpenAI Codex prepared the pairwise and joint logarithmic negativities,
+formation bounds, parameter-dependent calculation, controls and tests
+for human review. See the [laboratory note](notes/2026-12-18-entanglement.md)
+for definitions, model restrictions and a SHA-256 manifest covering the
+pinned Hamiltonian and explorer. DFN granted the [timestamp](notes/timestamps/2026-12-18-entanglement.tsr)
+at 20:06:58 UTC for the [request](notes/timestamps/2026-12-18-entanglement.tsq).
+The same verification limits apply. The scanner accepts these two
+additional timestamp files by exact path and digest.
+
+Run `python -I tools/verify_notes.py 2026-12-18-entanglement` at this
+revision. For the earlier network manifest, check out `0364d79` in a
+separate worktree and run its verification command there. The previous
+note, timestamp, baseline preset files, digitized reference and historical
+numerics are unchanged.

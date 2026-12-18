@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const {presets,figure,extra}=JSON.parse($('data').textContent);
+const {presets,figure,extra,highCheck}=JSON.parse($('data').textContent);
 const source=$('worker').textContent;
 const palette={spin:'#53dbcd',mode:'#c9acff',up:'#5ae0c0',down:'#ff9669'};
 const freq=['ω₁','ω₂','ω₃'], fnum=(v,d=3)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'—';
@@ -12,6 +12,20 @@ const bitCount=k=>k.toString(2).split('1').length-1;
 const clamp=(x,low,high)=>Math.max(low,Math.min(x,high));
 let c,run,idx=60,pinned=null,currents=false,worker=null,awaiting=false,timer=null,ready=false;
 let axis,drawn=false,complete=0,allRequested=false;
+let entangled=false;
+const threshold=1e-9;
+function neg(value,d=4){
+  if(!Number.isFinite(value))return '—';
+  if(value<threshold)return fnum(0,d);
+  return value<.5*10**-d?value.toExponential(1):fnum(value,d);
+}
+const pure=()=>c.nbar.every(x=>x===0);
+function formation(f){
+  if(!f)return '—';
+  if(pure())return fnum(f.ef[1]);
+  // Round the displayed interval outwards. Plots and exports use the raw bounds.
+  return fnum(Math.floor(1000*f.ef[0])/1000)+'–'+fnum(Math.ceil(1000*f.ef[1])/1000);
+}
 const cache=new Map();
 const period=i=>i*c.cycles/(c.steps-1);
 const time=i=>period(i)/c.drive;
@@ -94,6 +108,7 @@ function launch(config,start=0) {
           failed('The spin and density-matrix checks disagree.');return;
         }
         run.frames[index]=frame;complete++;awaiting=false;
+        if(entangled){drawStrip();stripCursor();}
         if(index===idx)refresh();
         if(complete===c.steps){
           cancelWorker();cache.set(digest,run);
@@ -127,12 +142,13 @@ function drawGraph(f) {
   if(!currents){
     const points={1:[[106,150]],2:[[104,150],[496,150]],3:[[122,86],[478,86],[300,258]]}[c.N];
     const combos=c.N===2?[[0,1,300,-60]]:[[0,1,300,-20],[0,2,90,265],[1,2,510,265]];
-    const edge=(x)=>18*Math.sqrt(Math.max(0,x));
-    if(f){
-      points.forEach((v,j)=>{if(f.mi[j]>1e-10)s+=line(center,v,palette.spin,edge(f.mi[j]));});
+    const weights=entangled?f?.ln:f?.mi, limit=entangled?threshold:1e-10;
+    const edge=x=>(entangled?34:18)*Math.sqrt(Math.max(0,x));
+    if(weights){
+      points.forEach((v,j)=>{if(weights[j]>=limit)s+=line(center,v,palette.spin,edge(weights[j]));});
       if(c.N>1)combos.forEach(([a,b,x,y],k)=>{
-        const value=f.mi[c.N+k];
-        if(value>1e-10)s+=`<path d="M${points[a].join(' ')}Q${x} ${y} ${points[b].join(' ')}" stroke="${palette.mode}" stroke-width="${edge(value)}" fill="none"/>`;
+        const value=weights[c.N+k];
+        if(value>=limit)s+=`<path d="M${points[a].join(' ')}Q${x} ${y} ${points[b].join(' ')}" stroke="${palette.mode}" stroke-width="${edge(value)}" fill="none"/>`;
       });
     }
     points.forEach(([x,y],j)=>{
@@ -141,7 +157,8 @@ function drawGraph(f) {
       nodes+=j===2?glyph(x+113,y+29,label,17):glyph(x,y+(c.N===3?-51:62),label,17);
     });
     if(!f)nodes+=glyph(300,213,run.failed?'Calculation stopped':'Solving…',17);
-    $('graphKey').innerHTML=key(palette.spin,'Spin–mode')+key(palette.mode,'Mode–mode');
+    $('graphKey').innerHTML=key(palette.spin,'Spin–mode')+(c.N>1?key(palette.mode,'Mode–mode'):'')+
+      (entangled?'<span>Width ∝ √E<sub>N</sub></span>':'');
   }else{
     for(const [x,y,k] of currentPositions()){
       const val=f?.curr[k]||0, color=val>=0?palette.up:palette.down;
@@ -167,7 +184,7 @@ function drawGraph(f) {
   if(Number.isFinite(z)) s+=`<circle cx="300" cy="150" r="46" stroke="#f1ca82" fill="none" stroke-width="5" pathLength="100" stroke-dasharray="${clamp(50*(z+1),0,100)} 100" transform="rotate(-90 300 150)"/>`;
   s+=glyph(300,143,'SPIN',14,'#bbd5dc','letter-spacing="1.6"')+glyph(300,168,signed(z,3),19,'white','font-family="monospace"')+'</svg>';
   $('graph').innerHTML=s;
-  $('graph').setAttribute('aria-label',(currents?'Signed transition currents':'Pair correlations')+' at '+fnum(period(idx),3)+' periods. Central ring shows spin-up probability. Numerical values follow.');
+  $('graph').setAttribute('aria-label',(currents?'Signed transition currents':entangled?'Pairwise logarithmic negativity':'Pair correlations')+' at '+fnum(period(idx),3)+' periods. Central ring shows spin-up probability. Numerical values follow.');
 }
 function key(color,label){return `<span><i style="--key:${color}"></i>${label}</span>`;}
 function statistics(f) {
@@ -177,9 +194,9 @@ function statistics(f) {
 }
 function metric(label,v,i,old){
   const color=currents?(v>=0?'#008172':'#c35a30'):(i<c.N?'#087d7c':'#8562b4');
-  const percent=Number.isFinite(v)?100*Math.min(1,Math.abs(v)/(currents?Math.PI*c.drive:2)):0;
+  const percent=Number.isFinite(v)&&(!entangled||v>=threshold)?100*Math.min(1,Math.abs(v)/(currents?Math.PI*c.drive:entangled?1:2)):0;
   const width=currents?percent/2:percent, left=currents?(v<0?50-width:50):0;
-  const format=currents?signed:fnum;
+  const format=currents?signed:entangled?neg:fnum;
   return `<div class="metric ${pinned!==null?'pinned':''}"><span>${label}</span>
     <div class="track ${currents?'signed':''}"><i style="width:${width}%;left:${left}%;background:${color}"></i></div>
     <b>${format(v,4)}</b>${pinned!==null?`<em>${format(old,4)}</em>`:''}</div>`;
@@ -188,8 +205,8 @@ const stat=(key,value)=>`<div class="stat"><small>${key}</small><b>${value}</b><
 function readings(f){
   const p=pinned===null?null:run.frames[pinned];
   const [count,w]=statistics(f);
-  const unit=currents?'µs⁻¹':'bits';
-  $('tableTitle').innerHTML=(currents?'Probability currents':'Mutual information')+`<span>${unit}${p?' · now / pin':''}</span>`;
+  const unit=currents?'µs⁻¹':entangled?'base 2':'bits';
+  $('tableTitle').innerHTML=(currents?'Probability currents':entangled?'Log negativity':'Mutual information')+`<span>${unit}${p?' · now / pin':''}</span>`;
   let rows='',info='';
   if(currents){
     const j=f?sum(f.curr):null;
@@ -198,17 +215,33 @@ function readings(f){
     ids.forEach(i=>{rows+=metric(channel(i),f?.curr[i],i,p?.curr[i]);});
     info='A positive channel increases P↑. The carrier leaves all phonon occupations unchanged.';
   }else{
-    $('summary').innerHTML=stat('N<sub>corr</sub> · modes',fnum(count,2))+stat('I(spin : all)',fnum(f?.total))+stat('D<sub>eff</sub> · Eq. 5',fnum(run.deff));
-    const names=['Spin',...freq.slice(0,c.N)];
-    for(let i=0,k=0;i<names.length;i++)for(let j=i+1;j<names.length;j++,k++){
-      rows+=metric(names[i]+'  –  '+names[j],f?Math.max(0,f.mi[k]):null,k,p?Math.max(0,p.mi[k]):null);
+    if(entangled){
+      $('summary').innerHTML=stat('E<sub>N</sub> · spin vs all',neg(f?.lnAll,3))+
+        stat('E<sub>F</sub> '+(pure()?'· pure state':'bounds')+' · ebits',formation(f));
+      info=!f?'The joint and pairwise values require the full simulated state.':
+        c.N===3 && run.preset && highCheck[idx]?
+          `At cutoff 11 the joint value is ${neg(highCheck[idx].joint,4)} and a weak spin–ω₂ edge appears (${neg(highCheck[idx].mode2,5)}).`:
+        f.lnAll>=threshold && f.ln.every(v=>v<threshold)?'Spin vs all is entangled. No pair is resolved at this cutoff.':
+        'Positive values certify entanglement in the model. Zero can leave entanglement undetected.';
+    }else{
+      $('summary').innerHTML=stat('N<sub>corr</sub> · modes',fnum(count,2))+stat('I(spin : all)',fnum(f?.total))+stat('D<sub>eff</sub> · Eq. 5',fnum(run.deff));
+      info=`Spoke sum ${fnum(w)} bits. ${count==null?'Mode count needs a resolved correlation.':'A mode pair can share information without direct coupling.'}`;
     }
-    info=`Spoke sum ${fnum(w)} bits. ${count==null?'Mode count needs a resolved correlation.':'A mode pair can share information without direct coupling.'}`;
-
+    const names=['Spin',...freq.slice(0,c.N)];
+    const weights=entangled?'ln':'mi';
+    for(let i=0,k=0;i<names.length;i++)for(let j=i+1;j<names.length;j++,k++){
+      rows+=metric(names[i]+'  –  '+names[j],f?Math.max(0,f[weights][k]):null,k,p?Math.max(0,p[weights][k]):null);
+    }
   }
   $('rows').innerHTML=rows;
-  $('foot').textContent=p?`Pinned at ${fnum(period(pinned),3)} τS · ⟨σz⟩ ${signed(p.z)}. ${currents?'dP↑/dt '+signed(sum(p.curr))+' µs⁻¹':'Ncorr '+fnum(statistics(p)[0],2)+' · I(spin : all) '+fnum(p.total)+' bits'}.`:info;
-  if(run.degenerate&&!currents)$('foot').textContent+=' Degenerate energies make D_eff basis dependent.';
+  if(p){
+    const pinInfo=currents?'dP↑/dt '+signed(sum(p.curr))+' µs⁻¹':entangled?
+      'Joint E_N '+neg(p.lnAll,3)+' · E_F '+formation(p)+' ebits':
+      'Ncorr '+fnum(statistics(p)[0],2)+' · I(spin : all) '+fnum(p.total)+' bits';
+    info=`Pinned at ${fnum(period(pinned),3)} τS · ⟨σz⟩ ${signed(p.z)}. ${pinInfo}.`;
+  }
+  $('foot').textContent=info;
+  if(run.degenerate&&!currents&&!entangled)$('foot').textContent+=' Degenerate energies make D_eff basis dependent.';
 }
 
 function paintPlot(){
@@ -234,10 +267,62 @@ function paintPlot(){
   if(run.trace)s+=path(Array.from(run.trace,(z,i)=>[period(i),z]),'stroke="#006e71" stroke-width="2.35"');
   s+='</g><g id="cursor"></g></svg>';
   area.innerHTML=s;drawn=true;
+  drawStrip();
   cursor();
+}
+// Share the spin trace's horizontal coordinates. Never interpolate across
+// gaps in on-demand calculations, including a solitary computed sample.
+function drawStrip(){
+  if(!entangled)return;
+  const area=$('entPlot'), w=area.clientWidth,h=area.clientHeight;
+  const {x,l,r}=axis, y=v=>h-12-v*(h-22);
+  axis.ey=y;
+  $('formationKey').textContent=pure()?'Formation · pure':'Formation bounds';
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${w} ${h}">`;
+  for(const z of [0,.5,1]){
+    s+=line([l,y(z)],[r,y(z)],'#d6e0de',1)+glyph(l-16,y(z)+4,z,12,'#586e73');
+  }
+  const point=([a,b])=>a.toFixed(2)+' '+y(b).toFixed(2);
+  const teal='#006e71', violet='#8157ad';
+  for(let i=0;i<c.steps;){
+    if(!run.frames[i]){i++;continue;}
+    const upper=[],lower=[],ln=[];
+    while(i<c.steps && run.frames[i]){
+      const a=x(period(i)), f=run.frames[i++];
+      upper.push([a,f.ef[1]]);lower.push([a,f.ef[0]]);ln.push([a,f.lnAll]);
+    }
+    if(ln.length===1){
+      const a=ln[0][0];
+      s+=line([a,y(upper[0][1])],[a,y(lower[0][1])],violet,3,'stroke-linecap="round"')+
+        dot(a,y(ln[0][1]),2.5,teal,teal);
+    }else{
+      s+='<path d="M'+upper.concat(lower.reverse()).map(point).join('L')+
+        'Z" fill="#e5d7fa" fill-opacity=".72" stroke="'+violet+'" stroke-width="1.25" stroke-linejoin="round"/>';
+      s+='<path d="M'+ln.map(point).join('L')+'" fill="none" stroke="'+teal+'" stroke-width="2.1" stroke-linejoin="round"/>';
+    }
+  }
+  area.innerHTML=s+'<g id="entCursor"></g></svg>';
+}
+function stripCursor(){
+  if(!entangled)return;
+  const {x,ey:y}=axis;
+  const a=x(period(idx)),f=currentFrame();
+  let s='';
+  if(pinned!==null){
+    const xp=x(period(pinned));
+    s+=line([xp,y(1)],[xp,y(0)],'#965112',1.8,'stroke-dasharray="4 3"')+
+      dot(xp,y(run.frames[pinned].lnAll),4,'#fff','#965112',2);
+  }
+  s+=line([a,y(1)-4],[a,y(0)+4],'#102f3a',1.6);
+  if(f){
+    for(const z of f.ef)s+=dot(a,y(z),3,'#fff','#8157ad',1.5);
+    s+=dot(a,y(f.lnAll),5,'#086f70','#fff',2);
+  }
+  $('entCursor').innerHTML=s;
 }
 function cursor(){
   if(!drawn)return;
+  stripCursor();
   const {x,y,top,low}=axis;
   const t=period(idx),v=x(t), z=run.trace?.[idx],ref=reference(t);
   let s='';
@@ -280,12 +365,14 @@ function scrub(e){
   const pos=e.clientX-$('plot').getBoundingClientRect().left;
   move((pos-axis.l)/(axis.r-axis.l)*(c.steps-1));
 }
-$('plot').onpointerdown=e=>{
-  if(e.button!==0)return;
-  $('plot').setPointerCapture(e.pointerId);scrub(e);
-};
-$('plot').onpointermove=e=>{if($('plot').hasPointerCapture(e.pointerId))scrub(e);};
-$('plot').onpointerup=e=>{if($('plot').hasPointerCapture(e.pointerId))$('plot').releasePointerCapture(e.pointerId);};
+for(const plot of [$('plot'),$('entPlot')]){
+  plot.onpointerdown=e=>{
+    if(e.button!==0)return;
+    plot.setPointerCapture(e.pointerId);scrub(e);
+  };
+  plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))scrub(e);};
+  plot.onpointerup=e=>{if(plot.hasPointerCapture(e.pointerId))plot.releasePointerCapture(e.pointerId);};
+}
 $('seek').oninput=e=>move(+e.target.value);
 $('prev').onclick=()=>move(idx-1);
 $('next').onclick=()=>move(idx+1);
@@ -324,13 +411,22 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 function view(mode){
-  currents=mode;
-  $('correlate').setAttribute('aria-pressed',!mode);
-  $('current').setAttribute('aria-pressed',mode);
-  refresh();
+  currents=mode==='current';
+  entangled=mode==='entangle';
+  $('instrument').classList.toggle('isEnt',entangled);
+  $('entStrip').hidden=!entangled;
+  for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.id===mode);
+  paintPlot();refresh();
 }
-$('correlate').onclick=()=>view(false);
-$('current').onclick=()=>view(true);
+const hashes={correlate:'#correlations',entangle:'#entanglement',current:'#currents'};
+function readHash(){
+  view(Object.keys(hashes).find(k=>hashes[k]===location.hash)||'correlate');
+}
+for(const id of Object.keys(hashes))$(id).onclick=()=>{
+  view(id);
+  try{history.replaceState(null,'',hashes[id]);}catch{/* local file URL restrictions */}
+};
+window.addEventListener('hashchange',readHash);
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{
   const n=+b.dataset.n;
   launch(presets[n-1].config,Math.round(period(idx)*20));
@@ -395,15 +491,20 @@ function download(name,type,content){
 }
 $('save').onclick=()=>{
   stop();$('export').showModal();
-  $('exportInfo').textContent=`${complete} of ${c.steps} snapshots are available. The CSV includes the model trace and the digitized reference at matched normalized times. JSON includes settings, diagnostics and nulls for uncached frames.`;
+  $('exportInfo').textContent=`${complete} of ${c.steps} snapshots are available. CSV includes both spin traces and the entanglement diagnostics. Missing snapshots leave blank fields. JSON includes settings, diagnostics and nulls for uncached frames.`;
   $('csv').disabled=$('json').disabled=!ready;
   $('svg').disabled=!currentFrame();
   $('calculate').hidden=complete===c.steps || !!run.failed;
 };
 $('calculate').onclick=()=>{allRequested=true;requestFrame();$('export').close();};
 $('csv').onclick=()=>{
-  const lines=['sample,t_over_tau,t_us,model_sigma_z,figure2a_digitized_ed'];
-  run.trace.forEach((v,i)=>lines.push([i,period(i),time(i),v,reference(period(i))].join(',')));
+  const pairs=[];
+  for(let i=0;i<c.N;i++)for(let j=i+1;j<=c.N;j++)pairs.push('logneg_'+(i?'m'+i:'spin')+'_m'+j);
+  const lines=[['sample','t_over_tau','t_us','model_sigma_z','logneg_spin_all','ef_low_ebit','ef_high_ebit',...pairs,'figure2a_digitized_ed'].join(',')];
+  run.trace.forEach((v,i)=>{
+    const f=run.frames[i];
+    lines.push([i,period(i),time(i),v,f?.lnAll,f?.ef[0],f?.ef[1],...(f?.ln||pairs.map(()=>null)),reference(period(i))].join(','));
+  });
   download('trace.csv','text/csv',lines.join('\n')+'\n');
 };
 $('json').onclick=()=>download('run.json','application/json',JSON.stringify({
@@ -411,14 +512,18 @@ $('json').onclick=()=>download('run.json','application/json',JSON.stringify({
   source:'https://arxiv.org/abs/1509.07712v2',solver:(run.preset||run.batch)?'SciPy':'local JS',
   config:c,selected:idx,pinned,retained:run.retained,deff:run.deff,degenerate:!!run.degenerate,
   mi:'bits; spin-mode spokes then unordered mode pairs in increasing index order',
+  ln:'Logarithmic negativity, base 2, same pair order as mi',
+  lnAll:'Logarithmic negativity, base 2, spin versus all modes',
+  ef:'Lower and upper bounds on spin versus all modes entanglement of formation, ebits',
   total:'I(spin:all modes), bits',curr:'dP_up/dt per us, index = bitmask of changed modes, mode 1 is bit 0',
   z:Array.from(run.trace),frames:run.frames},null,2));
 $('svg').onclick=()=>{
   let svg=$('graph').innerHTML.replace('viewBox="0 0 600 300"','viewBox="0 0 600 334"');
   svg=svg.replace('<g ',`<rect width="600" height="334" fill="#0e2732"/><g `).replace('</svg>',
-    glyph(60,324,fnum(period(idx))+' τS',13)+glyph(490,324,currents?'Current · µs⁻¹':'Mutual information · bits',12)+'</svg>');
+    glyph(60,324,fnum(period(idx))+' τS',13)+glyph(490,324,currents?'Current · µs⁻¹':entangled?'Log negativity · base 2':'Mutual information · bits',12)+'</svg>');
   download('sample-'+idx+'.svg','image/svg+xml',svg);
 };
 if(extra)launch(extra.config,Math.round(3*(extra.config.steps-1)/extra.config.cycles));
 else launch(presets[1].config,60);
+if(location.hash)readHash();
 new ResizeObserver(()=>paintPlot()).observe($('plot'));

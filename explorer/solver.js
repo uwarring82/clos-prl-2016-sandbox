@@ -19,17 +19,19 @@ function displacement(q, eta) {
   return d;
 }
 function entropy(vals) {
-  let s=0;
+  let s=0, trace=0;
   for (const p of vals) {
     if (p < -1e-8 || !Number.isFinite(p)) throw Error('Invalid density spectrum');
+    trace+=p;
     if (p>0) s -= p*Math.log2(p);
   }
-  return s;
+  if(Math.abs(trace-1)>1e-8) throw Error('Unnormalized density spectrum');
+  return Math.max(0,s);
 }
 
 // Form only the requested reduced matrices. The upper triangle
 // suffices for the Hermitian spectrum.
-function reducedEntropy(re, im, dims, keep) {
+function reducedDensity(re, im, dims, keep) {
   const n = dims.reduce((a,b)=>a*b);
   const m = keep.reduce((a,b)=>a*dims[b],1), rest=n/m;
   const order = new Int32Array(n);
@@ -53,7 +55,91 @@ function reducedEntropy(re, im, dims, keep) {
     real[a*m+b]=x;
     imag[a*m+b]=y;
   }
-  return entropy(hermitianValues(real,imag,m));
+  return {real,imag,m};
+}
+
+// For |a,k><b,l| the partial transpose on the first subsystem swaps
+// a and b. Read the conjugate when an entry lies below the diagonal.
+// The original density operator is the thermal mixture, not a pure path.
+function logNegativity(real,imag,m,d) {
+  const re=zeros(m*m), im=zeros(m*m);
+  for(let i=0;i<m;i++) for(let j=i;j<m;j++) {
+    const row=j-j%d+i%d, col=i-i%d+j%d;
+    const source=row<=col ? row*m+col : col*m+row;
+    re[i*m+j]=real[source];
+    im[i*m+j]=row<=col ? imag[source] : -imag[source];
+  }
+  let neg=0, trace=0;
+  for(const x of hermitianValues(re,im,m)){
+    if(!Number.isFinite(x)) throw Error('Invalid partial-transpose spectrum');
+    trace+=x;
+    if(x<0) neg-=x;
+  }
+  if(Math.abs(trace-1)>1e-8) throw Error('Invalid partial-transpose trace');
+  const value=Math.log1p(2*neg)/Math.LN2;
+  return value<1e-12 ? 0 : value;
+}
+
+// Each column of wr+i wi carries sqrt(p) times a pure state. This
+// decomposition bounds the convex roof from above. Its component spin
+// entropies follow from 2x2 spectra. Combine coherent information with
+// the qubit x d trace-norm lower bound of Chen et al., quant-ph/0511155.
+function formationBounds(wr,wi,d,spinS,envS,fullS,lnAll) {
+  const paths=wr.length/(2*d);
+  let average=0, mass=0;
+  for(let k=0;k<paths;k++) {
+    let up=0,down=0,x=0,y=0;
+    for(let i=k;i<d*paths;i+=paths) {
+      const j=i+d*paths;
+      up+=wr[i]*wr[i]+wi[i]*wi[i];
+      down+=wr[j]*wr[j]+wi[j]*wi[j];
+      x+=wr[i]*wr[j]+wi[i]*wi[j];
+      y+=wi[i]*wr[j]-wr[i]*wi[j];
+    }
+    const p=up+down;
+    if(!p) continue;
+    const smaller=Math.max(0,(1-Math.hypot(up-down,2*x,2*y)/p)/2);
+    mass+=p;
+    average+=p*entropy([smaller,1-smaller]);
+  }
+  if(!Number.isFinite(average)||Math.abs(mass-1)>1e-8)
+    throw Error('Invalid ensemble weights');
+  const x=Math.min(1,Math.max(0,Math.expm1(lnAll*Math.LN2)));
+  const t=x*x/(2*(1+Math.sqrt(1-x*x)));
+  const lower=Math.max(entropy([t,1-t]),spinS-fullS,envS-fullS);
+  const upper=Math.min(1,spinS,envS,average);
+  if(lower>upper+1e-8) throw Error('Inconsistent formation bounds');
+  const hi=upper<1e-12?0:upper;
+  return [fullS===0?hi:Math.min(hi,lower<1e-12?0:lower),hi];
+}
+
+function correlations(rr,ri,dims,fullS,wr,wi) {
+  const N=dims.length-1, d=dims.slice(1).reduce((a,b)=>a*b);
+  const modes=Array.from({length:N},(_,i)=>i+1);
+  const cache=new Map();
+  function marginal(ids) {
+    const key=ids.join(',');
+    if(!cache.has(key)) {
+      const full=ids.length===N+1;
+      const {real,imag,m}=full ? {real:rr,imag:ri,m:2*d} : reducedDensity(rr,ri,dims,ids);
+      // hermitianValues consumes its input. Evaluate negativity first.
+      const ln=ids.length===2 ? logNegativity(real,imag,m,dims[ids[1]]) : null;
+      const s=full ? fullS : entropy(hermitianValues(real,imag,m));
+      cache.set(key,{s,ln});
+    }
+    return cache.get(key);
+  }
+  const mi=[],ln=[];
+  for(let i=0;i<=N;i++) for(let j=i+1;j<=N;j++) {
+    const pair=marginal([i,j]);
+    mi.push(Math.max(0,marginal([i]).s+marginal([j]).s-pair.s));
+    ln.push(pair.ln);
+  }
+  const spinS=marginal([0]).s, envS=marginal(modes).s;
+  const total=Math.max(0,spinS+envS-fullS);
+  const lnAll=N===1 ? ln[0] : logNegativity(rr,ri,2*d,d);
+  const ef=formationBounds(wr,wi,d,spinS,envS,fullS,lnAll);
+  return {mi,total,ln,lnAll,ef};
 }
 
 function prepare(c) {
@@ -65,7 +151,7 @@ function prepare(c) {
       [omega,eta,nbar].some(a=>a.length!==N) || ![...omega,...eta,...nbar,
       det,drive,cycles].every(Number.isFinite) || omega.some(x=>x<=0) ||
       nbar.some(x=>x<0)) throw Error('Invalid model or basis size');
-  const modeIds=omega.map((_,j)=>j+1), dims=[2,...omega.map(()=>q)];
+  const dims=[2,...omega.map(()=>q)];
   const p=zeros(d), h=zeros(n*n), flip=zeros(d*d), groups=new Uint8Array(d*d);
   const dist=nbar.map(m=>m/(1+m)), ds=eta.map(x=>displacement(q,x));
   const digits=omega.map((_,j)=>Int32Array.from({length:d},
@@ -173,18 +259,7 @@ function prepare(c) {
         curr[groups[ij]]-=2*TAU*flip[ij]*y;
       }
     }
-    const cache=new Map();
-    function S(ids) {
-      if(ids.length===N+1)return fullS;
-      const k=ids.join(',');
-      if(!cache.has(k))cache.set(k,reducedEntropy(rr,ri,dims,ids));
-      return cache.get(k);
-    }
-    const mi=[];
-    for(let i=0; i<=N; i++)for(let j=i+1; j<=N; j++)
-      mi.push(Math.max(0,S([i])+S([j])-S([i,j])));
-    const total=Math.max(0,S([0])+S(modeIds)-fullS);
-    return {t,z,mi,total,curr};
+    return {t,z,curr,...correlations(rr,ri,dims,fullS,wr,wi)};
   }
   return {deff,retained,degenerate,trace,frame};
 }

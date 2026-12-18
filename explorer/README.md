@@ -23,12 +23,36 @@ Open the loopback address on that computer in a browser.
    number of correlated modes and spin information shared with all modes.
    The central number is the spin projection. The gold ring is the spin-up
    probability. [Definitions and counterexample](../notes/spin-mode-network.md).
+5. At 3.00 periods, switch to **Entanglement**. The spin shares more
+   information with mode 2, yet its logarithmic negativity is larger with
+   mode 1. Drag either plot to move both cursors. The second plot shows
+   the spin versus the entire environment. Teal tracks logarithmic
+   negativity and the violet band bounds entanglement of formation.
+   The fragment `#entanglement` opens directly in this view.
 
 The green curve comes from the model. The orange dashed curve follows
 the [digitized ED artwork](FIGURE.md) in the author's version of
 [Fig. 2(a)](https://arxiv.org/pdf/1509.07712#page=3). Each ion count has
 a fixed reference from 0 to 13 periods. Spin measurements cannot determine
-the individual edges or currents. Both depend on the assumed joint state.
+the individual edges, entanglement or currents. All depend on the assumed
+joint state.
+
+## What the entanglement view can establish
+
+Each edge uses the base-2 logarithm of the trace norm after partial
+transpose of a reduced pair. A positive value certifies entanglement
+in the finite model. Zero can leave entanglement undetected. The display
+suppresses values below 10⁻⁹. Weak edges can also depend on the Fock cutoff.
+The numerical checks at 2.95 and 3.00 periods illustrate this for three ions.
+
+For the spin versus all modes, the thermal mixture generally admits
+many decompositions. The lower bound combines coherent information and
+the partial-transpose bound for a qubit coupled to a larger system.
+The propagated Fock ensemble gives an upper bound. With all initial mean
+occupations zero, the state stays pure and formation equals spin entropy.
+The band represents the range between the two calculated bounds. It does
+not include experimental or truncation errors. The readout rounds the
+endpoints outwards. See the [derivation and checks](../notes/2026-12-18-entanglement.md).
 
 ## Model controls and limits
 
@@ -65,6 +89,9 @@ indices, and available snapshots. Missing frames are null. Pair order is
 spin–mode first, followed by mode pairs in increasing index order. Current
 index zero is the carrier. Bit j−1 denotes a change in mode j. **Trace CSV**
 includes the reference at matching normalized times, blank after 13.
+Both exports include pairwise and joint logarithmic negativities
+(`ln` and `lnAll` in JSON) and both spin–bath formation bounds
+(`ef` in ebits). CSV leaves these fields blank for uncached frames.
 **Network SVG** records the current graph.
 
 ## Optional three-ion calculation at the paper's cutoff
@@ -95,16 +122,21 @@ Set `FIREFOX_BIN` only if you have a separate Playwright Firefox installation.
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -I explorer/build.py check.html
 cmp check.html explorer/index.html
-node --test explorer/eigen.test.js explorer/hermitian.test.js
+node --test explorer/*.test.js
 python -I explorer/test_reference.py
+python -I explorer/test_entanglement.py
 python -I explorer/highcut.py --self-test
 python -I explorer/check_ui.py
 python -I explorer/convergence.py > cutoff-check.json
 python -I explorer/check_three.py > three-replay.json
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python -I explorer/check_entanglement.py > entanglement-replay.json
 ```
 
 To regenerate the three cached runs in a clean working copy, use
-`python -I explorer/presets.py` followed by `python -I explorer/build.py`.
+`python -I explorer/presets.py`, then `python -I explorer/entanglement_data.py`
+and `python -I explorer/build.py`. The latter reads the saved two-time
+cutoff check from `explorer/entanglement-cutoff.json`. To regenerate that
+input, direct the last command above to that path before building.
 Floating-point results can vary across BLAS libraries. The test suite
 compares values with a tolerance. For the independent figure extraction
 see [the calibration note](FIGURE.md). The [laboratory note](../notes/2026-12-18-network.md)

@@ -238,3 +238,43 @@ dialog .actions{flex-wrap:wrap}
  .tracehead h2{font-size:16px}
  #revival,#pin{font-size:11px}
 }
+#views button{gap:0;white-space:pre}
+#views .long{white-space:pre}
+#views button:last-child{padding-left:12px;padding-right:12px}
+#entPlot{height:94px;cursor:crosshair;touch-action:none;user-select:none}
+.striphead{display:flex;align-items:center;gap:18px;font-size:13px;color:var(--muted);margin:5px 0 0}
+.striphead strong{color:var(--ink);font-size:14px}
+.striphead span{display:inline-flex;align-items:center;gap:6px}
+.striphead i{width:20px;height:3px;border-radius:4px;background:var(--teal)}
+.striphead .band{background:#e5d7fa;height:10px;border-block:1px solid #8761ba;border-radius:1px}
+#entStrip{margin:0 0 9px}
+#graphKey span:has(sub){display:inline}
+.isEnt #summary{display:grid;grid-template-columns:36% 1fr;gap:10px}
+.isEnt #summary .stat + .stat{padding-left:14px;border-left:1px solid var(--rule)}
+.isEnt #summary .stat b{font-size:clamp(21px,2vw,29px)}
+.isEnt #summary .stat b{white-space:nowrap}
+.isEnt #summary small{line-height:1.55}
+.isEnt #foot{min-height:44px}
+.isEnt .metric{grid-template-columns:110px 1fr 84px}
+.isEnt .metric.pinned{grid-template-columns:105px 1fr 77px 77px}
+@media(min-width:861px) and (max-width:1070px), (max-width:600px){
+ #views .long{display:none}
+ #views button{padding-inline:10px}
+ .isEnt #summary .stat b{font-size:22px}
+}
+@media(max-width:620px){
+ .striphead{gap:8px;flex-wrap:wrap;font-size:12px;line-height:1.4}
+ .striphead strong{width:100%;font-size:13px}
+ .striphead i{width:16px}
+ #entPlot{height:78px}
+ #views button{font-size:13px;padding:7px 8px}
+ .isEnt .metric{grid-template-columns:99px 1fr 75px}
+ .isEnt .metric.pinned{grid-template-columns:95px 1fr 65px 65px}
+ .isEnt #summary .stat+.stat{padding-left:10px}
+ .isEnt #summary .stat b{font-size:21px}
+}
+@media(max-width:385px){
+ #views button,#views button:last-child{font-size:12px;padding-inline:5px}
+ .isEnt .metric.pinned{grid-template-columns:1fr 68px 68px}
+ .isEnt #summary .stat b{font-size:19px}
+}

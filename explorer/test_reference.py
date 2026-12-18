@@ -38,13 +38,15 @@ class ReferenceTests(unittest.TestCase):
             with self.subTest(n=n):
                 config = preset(n)
                 data = json.loads((HERE / f"preset{n}.json").read_text(encoding="utf-8"))
+                for f, extra in zip(data["frames"], json.loads((HERE / f"entanglement{n}.json").read_text()), strict=True):
+                    f.update(extra)
                 self.assertEqual(config, data["config"])
                 self.assertEqual(len(data["frames"]), config["steps"])
-                expected = reference(config, indices)
+                expected = reference(config, indices, with_entanglement=True)
                 for key in ("deff", "retained"):
                     self.assertAlmostEqual(expected[key], data[key], delta=1e-8)
                 for i, sample in zip(indices, expected["frames"], strict=True):
-                    for key in ("t", "z", "mi", "total", "curr"):
+                    for key in ("t", "z", "mi", "total", "curr", "ln", "lnAll", "ef"):
                         np.testing.assert_allclose(data["frames"][i][key], sample[key],
                                                    atol=1e-8, rtol=0)
 
@@ -87,10 +89,11 @@ class BrowserTests(unittest.TestCase):
         for n in (1, 2, 3):
             with self.subTest(n=n):
                 data = json.loads((HERE / f"preset{n}.json").read_text(encoding="utf-8"))
+                data["frames"][20].update(json.loads((HERE / f"entanglement{n}.json").read_text())[20])
                 live = browser_values(data["config"], [20])
                 for key in ("deff", "retained"):
                     self.assertAlmostEqual(live[key], data[key], delta=1e-8)
-                for key in ("t", "z", "mi", "total", "curr"):
+                for key in ("t", "z", "mi", "total", "curr", "ln", "lnAll", "ef"):
                     np.testing.assert_allclose(live["frames"][0][key], data["frames"][20][key],
                                                atol=1e-8, rtol=0)
 
@@ -99,12 +102,12 @@ class BrowserTests(unittest.TestCase):
                        dict(ONE, det=0.35, nbar=[0], spin=-1)):
             with self.subTest(config=config):
                 indices = [0, 1, 4, 71, 159, 260]
-                expected = reference(config, indices)
+                expected = reference(config, indices, with_entanglement=True)
                 actual = browser_values(config, indices)
                 for key in ("deff", "retained"):
                     self.assertAlmostEqual(actual[key], expected[key], delta=1e-8)
                 for left, right in zip(actual["frames"], expected["frames"], strict=True):
-                    for key in ("t", "z", "mi", "total", "curr"):
+                    for key in ("t", "z", "mi", "total", "curr", "ln", "lnAll", "ef"):
                         np.testing.assert_allclose(
                             left[key], right[key], atol=1e-8, rtol=0,
                             err_msg=f"{key} at {right['t']} us")
