@@ -77,7 +77,9 @@
   "notes/timestamps/2026-12-18-paired.tsq": "1a747b96515859989bb950bda62f74fdc4deb4fcd1dbcfef16ac00acb47c42d1",
   "notes/timestamps/2026-12-18-paired.tsr": "ccfd3ee4d91083cb1128c7e56a8c117748bf73199751c72244061aa63ebffdac",
   "notes/timestamps/2026-12-18-spectral-plan.tsq": "39b7c0a662e311006ca10b3c88e7a7047592cadbf0b9a7daf6c01c87cba07e2f",
-  "notes/timestamps/2026-12-18-spectral-plan.tsr": "af1b510b96af9e42a06e477fdf5321b47c7ce99c4fc6a03850d9c425969660bd"
+  "notes/timestamps/2026-12-18-spectral-plan.tsr": "af1b510b96af9e42a06e477fdf5321b47c7ce99c4fc6a03850d9c425969660bd",
+  "notes/timestamps/2026-12-18-spectral.tsq": "53f405ce214d4935defda62392c84144e44f1c2cf9223086328d335eded911e2",
+  "notes/timestamps/2026-12-18-spectral.tsr": "5cd527a293955365fae7d0da6d5b92e91bd22dd06411b7772b675dc99e316893"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
