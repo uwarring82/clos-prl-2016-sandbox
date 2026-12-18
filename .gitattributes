@@ -67,3 +67,9 @@ numerics/test_residual*.py text eol=lf
 results/residual/*.json text eol=lf
 results/residual/*.png binary
 notes/2026-12-18-residual.md text eol=lf
+experiments/protocols/transfer.json text eol=lf
+experiments/transfer*.py text eol=lf
+numerics/test_transfer*.py text eol=lf
+results/transfer/*.json text eol=lf
+results/transfer/*.png binary
+notes/2026-12-18-transfer*.md text eol=lf
