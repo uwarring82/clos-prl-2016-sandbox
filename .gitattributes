@@ -47,3 +47,6 @@ notes/2026-12-18-forecast-plan.md text eol=lf
 experiments/forecast*.py text eol=lf
 notes/2026-12-18-forecast-lock.md text eol=lf
 results/forecast/*.json text eol=lf
+results/forecast/*.png binary
+numerics/test_forecast.py text eol=lf
+notes/2026-12-18-forecast.md text eol=lf
