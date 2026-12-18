@@ -1,16 +1,18 @@
 # Clos PRL 2016 research handoff · 18 December 2026
 
-**Review complete.** The [independent computational review](notes/2026-12-18-review.md)
-found no blocking numerical discrepancy in PRs #6 and #7. Human review
-and integration are pending. The next physics question is how much a
-finite observation window can change the measured fluctuation at fixed
-Hamiltonian. Keep that study separate from the review.
+**One-ion window control complete.** Read the
+[prospective protocol](notes/2026-12-18-windows-plan.md) and
+[results note](notes/2026-12-18-windows.md). Independent implementations
+agree for all 180 cases. Human review and integration are pending.
+A useful next step is to compare matched short blocks across detunings.
 
 ## Verify the remote state before branching
 
-The research stack was open on main at `d9a2e69`. All five earlier
+The research stack was open on main at `d9a2e69`. The five earlier
 [PR checks](notes/2026-12-18-review.md#reviewed-revisions) passed.
-Fetch current refs and check for intervening work. Preserve every signed
+[PR #8 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50325889835)
+passed at `3239af7`. The [protocol CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50329076088)
+passed at `76949b5`. Fetch current refs and check for intervening work. Preserve every signed
 file at its checkpoint. The linked PRs depend on the preceding rows.
 
 | Contribution | Branch | Checkpoint |
@@ -20,10 +22,11 @@ file at its checkpoint. The linked PRs depend on the preceding rows.
 | [#5](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/5) · displacement and sweeps | repro/effective-dimension | `a769bf2` |
 | [#6](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/6) · population and rounding | repro/fig4-population | `54de4f7` |
 | [#7](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/7) · scaling and paired July sweeps | analysis/fig4-scaling | `462cb53` |
-| [Independent review](notes/2026-12-18-review.md) | review/fig4-independent | `802976b` analysis, `c6cc0cd` evidence |
+| [#8](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/8) · independent review | review/fig4-independent | `3239af7` |
+| [Observation windows](notes/2026-12-18-windows.md) | study/one-ion-windows | `76949b5` plan, `2905142` analysis, `f058931` evidence |
 
-The [review evidence](https://github.com/uwarring82/clos-prl-2016-sandbox/commit/c6cc0cd)
-includes the seventh DFN response. The local suite passed 37 tests
+The [window evidence](https://github.com/uwarring82/clos-prl-2016-sandbox/commit/f058931)
+includes the ninth DFN response. The local suite passed 43 tests
 and three subtests. Python, NumPy, SciPy, Matplotlib, pytest and OpenSSL 3
 suffice for the offline checks.
 
@@ -34,16 +37,26 @@ git log -8 --oneline --decorate
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -I tools/verify_fig2_note.py
 python -I tools/verify_notes.py 2026-12-18-comparison 2026-12-18-fig3 2026-12-18-deff 2026-12-18-population 2026-12-18-scaling 2026-12-18-review
+python -I tools/verify_notes.py 2026-12-18-windows-plan 2026-12-18-windows
+python -I experiments/windows.py > replay.json
+python -I experiments/windows_check.py
 (cd numerics && python -m pytest -q)
 ```
 
-For the [full external replay](notes/2026-12-18-review.md#reproduction-and-limits)
+The window study is self-contained. For the [earlier Fig. 4 replay](notes/2026-12-18-review.md#reproduction-and-limits)
 use the pinned arXiv v2 PDF, PyMuPDF 1.26.6 and public dynamics revision
 `b7f1d7b`. The public scanner ran with supplemental local patterns.
 The original private configuration was unavailable.
 
 ## Conclusions to carry forward
 
+- [One-ion windows](results/windows/comparison.png). At 0, +0.70
+  and +1.40 MHz the 12-period SD differs from the 3,072-period SD
+  by −4.38%, +7.28% and −17.28%, respectively. The ordering between
+  0 and +0.70 MHz reverses for all longer tested windows. The ordering
+  was exploratory. The first 12-period block at +1.40 MHz has only six
+  of 256 block SDs below it. The long reference is finite. No projection
+  noise, measurement runs or five-ion simulation entered this comparison.
 - [Population](notes/2026-12-18-population.md). Of 65 signed secant
   hits, 32 have identical printed endpoints. On 41 unequal pairs the
   square-root secant matches 33, the nonnegative fit 36 and the ordinary
@@ -64,21 +77,23 @@ The original private configuration was unavailable.
 
 ## Suggested bounded follow-up
 
-1. Read the [time-grid comparison](notes/2026-12-18-comparison.md) and
-   [solver history](notes/2026-12-18-deff.md). Choose a tractable one-
-   or two-ion case with a reproducible Hamiltonian and thermal state.
-   Record the cutoff, detunings, window start and lengths in Rabi periods,
-   sampling interval, fluctuation estimator, noise model and convergence
-   criteria **before** comparing windows. A noiseless baseline separates
-   unitary dynamics from projection noise.
-2. Use nested windows on the same simulated trace. Keep the estimator
-   and cadence fixed. Check cutoff and sampling sensitivity. Distinguish
-   a long finite reference from an infinite-time prediction. Keep the
-   82 versus 92 sample ambiguity explicit. A small-system control alone
-   cannot resolve the five-ion mechanism.
-3. Save the protocol, program, tests and new results on a separate
-   branch. Follow the [DFN procedure](PROVENANCE.md#dfn-timestamp) for
-   new lab notes and leave the next precise checkpoint.
+1. Independently review the [new program](experiments/windows.py)
+   against the [plan](notes/2026-12-18-windows-plan.md) and
+   [check](experiments/windows_check.py) at the evidence revision above.
+   Keep the signed evidence unchanged. The earlier analysis records
+   marginal block statistics, without paired block identities.
+2. Before calculating paired counts, record the proposed comparison in
+   a separate protocol. A specific question is how often 12-period
+   blocks at +0.70 MHz exceed their time-matched zero-detuning blocks
+   despite the opposite long-window ordering. Use the same time origin,
+   thermal state and cadence at both detunings. Prespecify handling of
+   near-ties and the cutoff and cadence checks. Report repeatability
+   across starts as a deterministic fraction. Adjacent blocks can be
+   correlated. This follow-up uses an already explored model.
+3. Keep the 82 versus 92 sample ambiguity explicit. Neither a noiseless
+   one-ion test nor a long finite reference settles the five-ion
+   mechanism. Use a separate branch, tests, [DFN records](PROVENANCE.md#dfn-timestamp)
+   and a precise handoff for new results.
 
 Keep [#3](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3)
 open. Check the [archive checkpoint](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3#issuecomment-7842291982)
