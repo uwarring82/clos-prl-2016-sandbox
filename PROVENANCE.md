@@ -153,3 +153,23 @@ only those two binary objects at their exact paths and digests. The public
 scanner used supplemental local patterns because the original private
 configuration was unavailable. The [timestamp limitations](#dfn-timestamp)
 apply to this record too.
+
+### Independent review of the Figure 4 population and scaling analyses
+
+OpenAI Codex prepared the [computational review](notes/2026-12-18-review.md)
+for human assessment. It covers #6 at `54de4f7` and #7 at `462cb53`.
+Analysis revision `802976b` contains [the independent program](experiments/fig4_review.py),
+[record](results/review/fig4.json), [plotter](experiments/fig4_review_plot.py)
+and [diagnostic figure](results/review/fig4.png). The review shares the
+original public inputs and supplies a separate extraction, population
+calculation and regression. No restricted material or new measurements
+were used.
+
+DFN granted the [response](notes/timestamps/2026-12-18-review.tsr)
+at **2026-12-18 15:21:34 UTC**. The [request](notes/timestamps/2026-12-18-review.tsq)
+contains a nonce, a SHA-256 imprint and protocol fields. Run
+`python -I tools/verify_notes.py 2026-12-18-review` for the offline
+signature, request, note and 13 manifest checks. The [timestamp limits](#dfn-timestamp)
+apply. The scanner allowlist adds only the two exact timestamp paths
+and hashes. Supplemental local patterns were used with the public
+scanner. The original private patterns were unavailable.

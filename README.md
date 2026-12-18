@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Scaling plot](results/scaling/scaling.png)
+[Research handoff](HANDOFF.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
 
 Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401:
 effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
@@ -124,6 +124,19 @@ descriptive checks of the authors’ arXiv v2 figure.
 python -I experiments/fig4_scaling.py
 python -I tools/verify_notes.py 2026-12-18-scaling
 ```
+
+## What does the slope at fixed ion count measure?
+
+An [independent computational review](notes/2026-12-18-review.md)
+recovered all 58 symbols from opposite bar tips. Of the original 51
+symbols at effective dimension up to 25, only four come from five ions,
+at two settings. The four-ion series supplies 64% of the within-count
+variation in log effective dimension. Giving each distinct setting equal
+weight changes the common within-count exponent from 0.208 to 0.171.
+
+[Pooled and within-count plot](results/review/fig4.png) ·
+[Review record](results/review/fig4.json) ·
+[Reproduction](notes/2026-12-18-review.md#reproduction-and-limits)
 
 ## Disclaimers
 - Exploratory sandbox, **not peer reviewed**; results are scratch runs on one laptop unless marked otherwise.

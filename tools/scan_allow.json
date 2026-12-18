@@ -65,7 +65,9 @@
   "notes/timestamps/2026-12-18-population.tsq": "c23242454aa188949e72e578b83afca5c2b6d7a7df3dbce04285dbb1a7fb671f",
   "notes/timestamps/2026-12-18-population.tsr": "afa68514f63065da630ba06f26bae24d520aacf9bdc7bb94b31c5f9ebf6e21cf",
   "notes/timestamps/2026-12-18-scaling.tsq": "a84f57e420aea5a64137474187b5a24a27326fe7d33c93f9ed89bf92e7ba48a6",
-  "notes/timestamps/2026-12-18-scaling.tsr": "4f37b7fb1a7039ffe93e496a0be9cf15f085eb4cff6f3f65116dff7d4a4969ab"
+  "notes/timestamps/2026-12-18-scaling.tsr": "4f37b7fb1a7039ffe93e496a0be9cf15f085eb4cff6f3f65116dff7d4a4969ab",
+  "notes/timestamps/2026-12-18-review.tsq": "7894153dd36e6741fb1cdfe51e5842c227aaaf201ff7659c41230175d6b31cae",
+  "notes/timestamps/2026-12-18-review.tsr": "604d36834a13b46cfaa655db93ece24426e3e8f275f76aed8e8d63d659fdbcec"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"

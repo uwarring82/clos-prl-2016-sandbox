@@ -16,3 +16,8 @@ results/deff/*.json text eol=lf
 notes/2026-12-18-deff.md text eol=lf
 results/deff/*.png binary
 tools/strip_png_text.py text eol=lf
+notes/2026-12-18-review.md text eol=lf
+experiments/fig4_review*.py text eol=lf
+numerics/test_fig4_review.py text eol=lf
+results/review/fig4.json text eol=lf
+results/review/fig4.png binary
