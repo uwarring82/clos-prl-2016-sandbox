@@ -138,7 +138,7 @@ function drawGraph(f) {
     points.forEach(([x,y],j)=>{
       nodes+=dot(x,y,37,'#173846','#9fc5cb',1.8)+glyph(x,y+7,freq[j],28,'white','font-family="Georgia,serif"');
       const label=`${fnum(c.omega[j])} MHz`;
-      nodes+=j===2?glyph(x+107,y+6,label,17):glyph(x,y+(c.N===3?-51:62),label,17);
+      nodes+=j===2?glyph(x+113,y+29,label,17):glyph(x,y+(c.N===3?-51:62),label,17);
     });
     if(!f)nodes+=glyph(300,213,run.failed?'Calculation stopped':'Solving…',17);
     $('graphKey').innerHTML=key(palette.spin,'Spin–mode')+key(palette.mode,'Mode–mode');
@@ -414,9 +414,9 @@ $('json').onclick=()=>download('run.json','application/json',JSON.stringify({
   total:'I(spin:all modes), bits',curr:'dP_up/dt per us, index = bitmask of changed modes, mode 1 is bit 0',
   z:Array.from(run.trace),frames:run.frames},null,2));
 $('svg').onclick=()=>{
-  let svg=$('graph').innerHTML;
-  svg=svg.replace('<g ',`<rect width="600" height="300" fill="#0e2732"/><g `).replace('</svg>',
-    glyph(60,22,fnum(period(idx))+' τS',13)+glyph(508,291,currents?'Current · µs⁻¹':'Mutual information · bits',12)+'</svg>');
+  let svg=$('graph').innerHTML.replace('viewBox="0 0 600 300"','viewBox="0 0 600 334"');
+  svg=svg.replace('<g ',`<rect width="600" height="334" fill="#0e2732"/><g `).replace('</svg>',
+    glyph(60,324,fnum(period(idx))+' τS',13)+glyph(490,324,currents?'Current · µs⁻¹':'Mutual information · bits',12)+'</svg>');
   download('sample-'+idx+'.svg','image/svg+xml',svg);
 };
 if(extra)launch(extra.config,Math.round(3*(extra.config.steps-1)/extra.config.cycles));

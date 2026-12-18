@@ -3,6 +3,17 @@ Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. R
 effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
 Small, readable notebooks and scripts; every result carries a provenance line (commit, parameters, run time).
 
+## Interactive spin–mode explorer
+
+Download [the standalone HTML](explorer/index.html) with the GitHub download
+button and open the saved file in a browser. Start with **Compare revival**
+and toggle **Probability currents**. The orange reference follows the
+numerical lines in Fig. 2(a). The movable network uses a separate simulation.
+The [local guide](explorer/README.md) covers parameter changes for one to
+three ions, exports and the higher-cutoff calculation.
+
+## Repository layout
+
 - `numerics/`: pinned copy of the reproduction code (see PROVENANCE.md). Accuracy reference for benchmarks: dense ED, not the paper.
 - [Spin–mode correlation network](notes/spin-mode-network.md) · A thought experiment on what a time-dependent graph can reveal during a spin revival.
 - `notes/`: plans and brainstorms. `experiments/`, `bench/`: new work.

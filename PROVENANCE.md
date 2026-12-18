@@ -16,3 +16,26 @@
 - tools/scan.py: added ".jsonl" to TEXT_EXT so benchmark records are scanned as text (one-token change).
 - tools/scan_allow.json: "other" += checkout@v4, setup-python@v5 (GitHub Actions pins). tools/strip_png_text.py (new): removes PNG text chunks before scanning.
 - experiments/a2_participation.py, experiments/b1_qsl.py: AI-drafted (university-hosted GPT-class model, 2026-12-18 ~11:05), reviewed and run by Claude Sonnet 5.5. results/ holds the Mac scratch outputs (nc=10, N=1,2), notes/first-results-1218.md the reading.
+
+## Local spin–mode explorer · 18 December 2026
+
+OpenAI Codex prepared the [instrument](explorer/README.md) for human
+review. Its [comparison curves](explorer/FIGURE.md) are digitized
+numerical lines from the authors’ arXiv v2 Fig. 2(a), subject to the
+publication's own rights. Independent simulations supply all state
+diagnostics. The [laboratory note](notes/2026-12-18-network.md) records
+the assumptions, validation and SHA-256 manifest. The model was added
+on the `concept/spin-mode-network` branch, based directly on `d9a2e69`.
+The historical solver and data have not changed.
+
+DFN granted the [timestamp](notes/timestamps/2026-12-18-network.tsr) at
+17:23:27 UTC. The [request](notes/timestamps/2026-12-18-network.tsq)
+contains the note's SHA-256 digest and nonce. The timestamp establishes
+existence of this digest by issuance. It does not certify the findings,
+authorship or run time. Run `python -I tools/verify_notes.py 2026-12-18-network`
+at this revision. The offline verifier comes from the same sandbox's
+`study/three-beat-prediction` work at `ca9fbcb`. It checks the signature,
+pinned DFN Community Root CA 2022 fingerprint, certificate validity at
+issuance, request, note and bound file bytes. There is no live revocation
+check. The scanner recognizes CSS and JavaScript as text, the documented
+loopback address and these two RFC 3161 files by exact path and digest.
