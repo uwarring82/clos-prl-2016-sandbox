@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
+[Research handoff](HANDOFF.md) · [Start-phase scan](notes/2026-12-18-phase.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
 
 [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
 
@@ -231,6 +231,30 @@ python -I experiments/forecast.py > predictions.json
 python -I experiments/forecast_score.py > scores.json
 python -I experiments/forecast_miss.py > miss.json
 python -I experiments/forecast_plot.py replay.png
+```
+
+## Which reversals fall between whole-period starts?
+
+At 60 periods, integer starts catch only one of seven reversal
+intervals. Any fixed once-per-period grid catches at most three in
+this noiseless one-ion model. At 72 periods the difference in spin
+SD stays negative even between sampled start times, conditional on
+the numerical bounds. In the exploratory shift check a start spacing
+of 1/32 period catches all seven at every offset. The rate inside
+each window remains fixed during this comparison.
+
+[Protocol](notes/2026-12-18-phase-plan.md) ·
+[Results and bounds](notes/2026-12-18-phase.md) ·
+[Figure](results/phase/comparison.png) ·
+[Planned scan](results/phase/run.json) ·
+[Exploratory offsets](results/phase/shifts.json)
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I tools/verify_notes.py 2026-12-18-phase-plan 2026-12-18-phase
+python -I experiments/phase.py > replay.json
+python -I experiments/phase_shift.py > shifts.json
+python -I experiments/phase_plot.py replay.png
 ```
 
 ## Disclaimers
