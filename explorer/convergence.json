@@ -1,0 +1,234 @@
+{
+  "scope": "Four selected times only. Finite cutoff differences are not error bounds.",
+  "convention": "Paired values follow cutoff order. Pair and channel differences take the largest absolute difference across all edges or current masks at the given time.",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "source_sha256": {
+    "explorer/convergence.py": "439dd38ae043ca66bb07e3848f19024cca6f51bc3bbc94d9424b831e407c9007",
+    "explorer/presets.py": "f286764e65eb75a38573605bbe5dba2e8316c9c70174d788000450834c2065c8",
+    "explorer/reference.py": "b11ddf7eeb8441f6a79e73914eb028c40f1b6e19ee51c223c8c9b81ed84de2e8",
+    "numerics/clos_ed.py": "511e08fb32a28f831d18c5f660de418c96e85f6b254ab7f1c56a493944604691"
+  },
+  "comparisons": [
+    {
+      "preset": {
+        "N": 1,
+        "nc": 20,
+        "drive": 0.73,
+        "det": 0,
+        "omega": [
+          0.724
+        ],
+        "eta": [
+          0.54
+        ],
+        "nbar": [
+          0.8
+        ],
+        "cycles": 13,
+        "steps": 261,
+        "spin": 1
+      },
+      "cutoffs": [
+        20,
+        25
+      ],
+      "retained": [
+        0.9999999598054546,
+        0.9999999993029651
+      ],
+      "deff": [
+        2.891438295087802,
+        2.891438349308272
+      ],
+      "absolute_differences": [
+        {
+          "index": 20,
+          "time_us": 1.3698630136986303,
+          "z": 1.4330391140404686e-07,
+          "max_pair_bits": 5.963138871578622e-08,
+          "total_bits": 5.963139115827687e-08,
+          "max_channel_per_us": 4.304814229250109e-07,
+          "net_current_per_us": 4.4069327745366316e-07
+        },
+        {
+          "index": 60,
+          "time_us": 4.109589041095891,
+          "z": 3.0461361544276144e-07,
+          "max_pair_bits": 1.2331462229120405e-07,
+          "total_bits": 1.233146378343264e-07,
+          "max_channel_per_us": 9.055410808977982e-07,
+          "net_current_per_us": 9.77930932455351e-07
+        },
+        {
+          "index": 130,
+          "time_us": 8.904109589041097,
+          "z": 2.2598995497169483e-07,
+          "max_pair_bits": 7.197939222436389e-08,
+          "total_bits": 7.197938267644588e-08,
+          "max_channel_per_us": 8.392785328104058e-07,
+          "net_current_per_us": 8.524094015360806e-07
+        },
+        {
+          "index": 260,
+          "time_us": 17.808219178082194,
+          "z": 1.6948376480030447e-07,
+          "max_pair_bits": 1.304657542000598e-07,
+          "total_bits": 1.3046576152753175e-07,
+          "max_channel_per_us": 8.995214645368677e-08,
+          "net_current_per_us": 1.711792927405753e-07
+        }
+      ]
+    },
+    {
+      "preset": {
+        "N": 2,
+        "nc": 20,
+        "drive": 0.95,
+        "det": 0,
+        "omega": [
+          0.707,
+          1.2245599209511961
+        ],
+        "eta": [
+          0.38183766184073564,
+          0.29013388159235637
+        ],
+        "nbar": [
+          0.3,
+          1.0
+        ],
+        "cycles": 13,
+        "steps": 261,
+        "spin": 1
+      },
+      "cutoffs": [
+        10,
+        20
+      ],
+      "retained": [
+        0.999511619952759,
+        0.999999523162799
+      ],
+      "deff": [
+        3.661328875335122,
+        3.6642048988138654
+      ],
+      "absolute_differences": [
+        {
+          "index": 20,
+          "time_us": 1.0526315789473684,
+          "z": 0.00026030616337502366,
+          "max_pair_bits": 0.00017553830291516803,
+          "total_bits": 0.00025211843222328056,
+          "max_channel_per_us": 0.0004589825785984991,
+          "net_current_per_us": 0.0007579301567906885
+        },
+        {
+          "index": 60,
+          "time_us": 3.1578947368421053,
+          "z": 0.000477639890892112,
+          "max_pair_bits": 0.00038293767614638874,
+          "total_bits": 0.0003809750379204502,
+          "max_channel_per_us": 0.0010360422649087486,
+          "net_current_per_us": 0.0004260425993450889
+        },
+        {
+          "index": 130,
+          "time_us": 6.842105263157895,
+          "z": 0.00045460972891797624,
+          "max_pair_bits": 0.0003766662444069091,
+          "total_bits": 0.00020461751927625116,
+          "max_channel_per_us": 0.0004724745116128637,
+          "net_current_per_us": 0.0006271449725936129
+        },
+        {
+          "index": 260,
+          "time_us": 13.68421052631579,
+          "z": 0.0003729266819150201,
+          "max_pair_bits": 0.0010837177918059382,
+          "total_bits": 8.40960363377441e-05,
+          "max_channel_per_us": 0.0005405689086879911,
+          "net_current_per_us": 0.0006594877282095624
+        }
+      ]
+    },
+    {
+      "preset": {
+        "N": 3,
+        "nc": 6,
+        "drive": 1.28,
+        "det": 0,
+        "omega": [
+          0.707,
+          1.2245599209511961,
+          1.7026814734412306
+        ],
+        "eta": [
+          0.31176914536239797,
+          0.29013388159235637,
+          0.14205650849031456
+        ],
+        "nbar": [
+          0.6,
+          1.1,
+          0.9
+        ],
+        "cycles": 13,
+        "steps": 261,
+        "spin": 1
+      },
+      "cutoffs": [
+        6,
+        7
+      ],
+      "retained": [
+        0.9828613465631569,
+        0.9914244473800823
+      ],
+      "deff": [
+        6.2019691189210775,
+        6.354726371769392
+      ],
+      "absolute_differences": [
+        {
+          "index": 20,
+          "time_us": 0.78125,
+          "z": 0.0006880353776190784,
+          "max_pair_bits": 0.000462466389556937,
+          "total_bits": 0.0016673057712939254,
+          "max_channel_per_us": 0.01371852035537513,
+          "net_current_per_us": 0.0075908587231577895
+        },
+        {
+          "index": 60,
+          "time_us": 2.34375,
+          "z": 0.0005596698785625964,
+          "max_pair_bits": 0.0026381873418350743,
+          "total_bits": 2.8477761378375988e-05,
+          "max_channel_per_us": 0.0208315879056985,
+          "net_current_per_us": 0.023211005692226117
+        },
+        {
+          "index": 130,
+          "time_us": 5.078125,
+          "z": 0.00330363142199519,
+          "max_pair_bits": 0.00250717594267158,
+          "total_bits": 3.732073025730642e-05,
+          "max_channel_per_us": 0.017280042197760248,
+          "net_current_per_us": 0.005834130624918776
+        },
+        {
+          "index": 260,
+          "time_us": 10.15625,
+          "z": 0.0037931984521251128,
+          "max_pair_bits": 0.0016806274243621466,
+          "total_bits": 0.0022010762711470733,
+          "max_channel_per_us": 0.007102836194994043,
+          "net_current_per_us": 0.0039252093323354255
+        }
+      ]
+    }
+  ]
+}
