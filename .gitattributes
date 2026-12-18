@@ -35,3 +35,5 @@ results/paired/*.json text eol=lf
 results/paired/*.png binary
 notes/2026-12-18-paired.md text eol=lf
 numerics/test_paired.py text eol=lf
+experiments/protocols/spectral.json text eol=lf
+notes/2026-12-18-spectral-plan.md text eol=lf

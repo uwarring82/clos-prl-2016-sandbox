@@ -1,0 +1,14 @@
+{
+  "base": "da33264",
+  "detuning_MHz": [0.0, 0.7],
+  "cutoff_rate": [[30, 64], [30, 128], [40, 64]],
+  "lengths": [12, 48],
+  "reference": 3072,
+  "first_start": 1,
+  "last_common_start": 3025,
+  "tie_band_sd": 0.001,
+  "leading_terms": 5,
+  "gap_flag": 1e-12,
+  "max_omitted_spin": 1e-10,
+  "replay_tolerance": 1e-8
+}
