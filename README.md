@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Missed reversals](notes/2026-12-18-reversal.md) · [Start-phase scan](notes/2026-12-18-phase.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
+[Research handoff](HANDOFF.md) · [Variance residuals](notes/2026-12-18-residual.md) · [Missed reversals](notes/2026-12-18-reversal.md) · [Start-phase scan](notes/2026-12-18-phase.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
 
 [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
 
@@ -278,6 +278,31 @@ python -I tools/verify_notes.py 2026-12-18-reversal
 python -I experiments/reversal.py > replay.json
 python -I experiments/reversal_check.py > crosscheck.json
 python -I experiments/reversal_plot.py replay.png
+```
+
+## Which omitted terms support the 60-period reversals?
+
+The 29.29 kHz term at +0.70 MHz is the largest omitted product in
+the detuned variance at the seven peaks. Subtracting it leaves 49
+of 190 positive starts in two intervals on the primary grid. The
+resonant beats favor all seven peaks and oppose the strongest false
+alarm. Even six perfectly aligned detuned beats cannot reverse the
+ordering with the resonant SD fixed. These are retrospective checks
+of the noiseless one-ion model.
+
+[Signed lab note](notes/2026-12-18-residual.md) ·
+[Figure](results/residual/comparison.png) ·
+[Variance budgets](results/residual/run.json) ·
+[Grid subtraction](results/residual/grid.json) ·
+[Independent calculation](results/residual/check.json)
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I tools/verify_notes.py 2026-12-18-residual
+python -I experiments/residual.py > replay.json
+python -I experiments/residual_check.py > check.json
+python -I experiments/residual_grid.py > grid.json
+python -I experiments/residual_plot.py comparison.png
 ```
 
 ## Disclaimers
