@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
+[Research handoff](HANDOFF.md) · [Observation windows](notes/2026-12-18-windows.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
 
 Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401:
 effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
@@ -137,6 +137,28 @@ weight changes the common within-count exponent from 0.208 to 0.171.
 [Pooled and within-count plot](results/review/fig4.png) ·
 [Review record](results/review/fig4.json) ·
 [Reproduction](notes/2026-12-18-review.md#reproduction-and-limits)
+
+## How much does the observation window matter?
+
+In the noiseless one-ion model, the first 12 periods give a spin
+fluctuation 4.38% below the 3,072-period value at zero detuning,
+7.28% above at +0.70 MHz and 17.28% below at +1.40 MHz. The ordering
+of the first two settings reverses with time. This exploratory
+observation holds across all twelve cutoff and cadence combinations.
+The long window is finite. The five-ion interpretation remains open.
+
+[Protocol](notes/2026-12-18-windows-plan.md) ·
+[Results and interpretation](notes/2026-12-18-windows.md) ·
+[Plot](results/windows/comparison.png) ·
+[All 180 cases](results/windows/run.json) ·
+[Independent calculation](experiments/windows_check.py)
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I experiments/windows.py > replay.json
+python -I experiments/windows_check.py
+python -I tools/verify_notes.py 2026-12-18-windows-plan 2026-12-18-windows
+```
 
 ## Disclaimers
 - Exploratory sandbox, **not peer reviewed**; results are scratch runs on one laptop unless marked otherwise.
