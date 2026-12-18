@@ -5,6 +5,11 @@
 - Tests at the pin: `cd numerics && python -I -m pytest -q` gives 11 passed, 3 subtests (numpy 2.x, scipy 1.1x, Python 3.13, macOS arm64).
 - The numerical tests are regression pins, not agreement with the paper.
 - AI assistance: notes and new scripts are drafted with AI help (Claude Sonnet 5.5 from Anthropic, and a university-hosted GPT-class chat model; Codex where stated per file) and reviewed by the author.
+## Origin of the reference files (numerics/params/ref/)
+- 1ion_wz0_exp.dat: measured Fig. 2 trace (N=1, wz=0; columns time [unit inferred], sigma_z, error), the experimental data behind the published figure [source: group measurement data, copied into the source code project at the pin].
+- 1ion_wz0_num_nc20.dat and old_{1,2,3}ion_nums.txt: the group's 2015/16 numerics (Fock cutoff nc=20 for the Fig. 2 trace) used as comparison references by the source project. Not output of the new ED code in this repository.
+- Rights: published figure data from the PRL; the licence statement for these files is in README.md (CC BY 4.0 as offered by the author, to be confirmed by the rights holders where they differ).
+
 ## Changes after the pin
 - bench/harness.py: first draft by an AI model (a university-hosted GPT-class chat model, build job 2026-12-18 10:55), reviewed and run by Claude Sonnet 5.5; sha256 prefix 49faab4e. Spec: fixed physics w1=0.724 MHz, eta1=0.54, Om=0.73 MHz, wz=0, nbar=0.8, mode frequencies and amplitudes from numerics/chain.py for every N (a solver benchmark, not a reproduction of the paper's N-dependent parameters).
 - bench/results.md and results.jsonl: first run 2026-12-18, N=1,2, nc=6,10, Mac (arm64), `python -I bench/harness.py --N 1 2 --nc 6 10 --methods mf_exact mf_sampled`. Peak MiB is the whole subprocess (about 68 MiB is the Python+numpy baseline). Matrix-free is 10^3 to 10^4 times slower than dense at these small dimensions (Python loop over times and Fock states); error against dense ED: exact mode <= 5e-6 (omitted probability cutoff 1e-6), sampled mode (R=20) 0.06-0.24.
