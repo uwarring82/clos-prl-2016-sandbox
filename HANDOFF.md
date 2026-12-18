@@ -1,9 +1,10 @@
 # Clos PRL 2016 research handoff · 18 December 2026
 
-**Start-phase study complete.** The [full scan](notes/2026-12-18-phase.md)
-found seven reversal intervals at 60 periods. The integer grid catches
-one. At 72 periods the SD difference remains negative over all valid
-starts under the stated guard. Human review and integration are pending.
+**Three-beat reversal audit complete.** The [signed analysis](notes/2026-12-18-reversal.md)
+shows why the frozen coefficients miss all seven intervals at 60 periods.
+Their combined amplitude cannot reach the threshold at either duration.
+The full calculation has no reversals at 72 periods. Human review and
+integration are pending.
 
 ## Verify the remote state before branching
 
@@ -15,7 +16,9 @@ passed at `372bdf5`. [PR #10 CI](https://github.com/uwarring82/clos-prl-2016-san
 passed at `da33264`. [PR #11 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50338112061)
 passed at `3310bc3`. [PR #12 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50344636032)
 passed at `ca9fbcb`. The [start-phase protocol CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50345945760)
-passed at `2d7a7ec`. Fetch current refs and check for intervening work.
+passed at `2d7a7ec`. [PR #13 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50347958228)
+passed at `1e99e54`. The [reversal analysis CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50377712783)
+passed at `e45efe6`. Fetch current refs and check for intervening work.
 Preserve signed files at their checkpoints. The linked PRs depend on
 the preceding rows.
 
@@ -31,11 +34,12 @@ the preceding rows.
 | [#10](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/10) · paired windows | study/paired-windows | `da33264` |
 | [#11](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/11) · spectral decomposition | study/spectral-windows | `3310bc3` |
 | [#12](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/12) · three-beat predictions | study/three-beat-prediction | `ca9fbcb` |
-| [Start phases](notes/2026-12-18-phase.md) | study/start-phase | `2d7a7ec` plan, `344695c` analysis, `c9e69ba` evidence |
+| [#13](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/13) · start phases | study/start-phase | `1e99e54` |
+| [Reversal audit](notes/2026-12-18-reversal.md) | study/three-beat-reversals | `e45efe6` analysis, followed by the signed note |
 
-The [results revision](https://github.com/uwarring82/clos-prl-2016-sandbox/commit/c9e69ba)
-contains the eighteenth DFN response. The local suite passed 73 tests
-and three subtests. Python, NumPy, SciPy, Matplotlib, pytest and OpenSSL 3
+The [reversal record](notes/timestamps/2026-12-18-reversal.tsr) is
+the nineteenth DFN response. The suite passed 80 tests and three
+subtests. Python, NumPy, SciPy, Matplotlib, pytest and OpenSSL 3
 suffice for the offline checks.
 
 ```sh
@@ -50,9 +54,10 @@ python -I tools/verify_notes.py 2026-12-18-paired-plan 2026-12-18-paired
 python -I tools/verify_notes.py 2026-12-18-spectral-plan 2026-12-18-spectral
 python -I tools/verify_notes.py 2026-12-18-forecast-plan 2026-12-18-forecast-lock 2026-12-18-forecast
 python -I tools/verify_notes.py 2026-12-18-phase-plan 2026-12-18-phase
-python -I experiments/phase.py > replay.json
-python -I experiments/phase_shift.py > shifts.json
-python -I experiments/phase_plot.py replay.png
+python -I tools/verify_notes.py 2026-12-18-reversal
+python -I experiments/reversal.py > replay.json
+python -I experiments/reversal_check.py > crosscheck.json
+python -I experiments/reversal_plot.py replay.png
 (cd numerics && python -m pytest -q)
 ```
 
@@ -63,6 +68,15 @@ The original private configuration was unavailable.
 
 ## Conclusions to carry forward
 
+- [Three-beat reversal audit](results/reversal/comparison.png).
+  The 60-period [proxy](results/reversal/run.json) has an upper bound
+  of about −0.003459. Restoring the detuned SD alone gives 41 hits
+  in one interval, 149 misses and 50 false alarms, all near-ties.
+  Restoring the resonant SD alone produces no hits. The
+  [independent replay](results/reversal/check.json) matches all
+  36 confusion matrices. These substitutions use the known full
+  dynamics. Treat them as retrospective. The three settings are
+  exactly those frozen in #12. There is no 40/128 forecast.
 - [Start phases](results/phase/comparison.png). At 60 periods the
   integer fraction is 1/3,012 and the fine fraction 190/385,536.
   These rates use equally weighted start phases. At 72 periods
@@ -126,22 +140,23 @@ The original private configuration was unavailable.
 
 ## Suggested bounded follow-up
 
-1. Review the [protocol](notes/2026-12-18-phase-plan.md), [rolling
-   windows](experiments/phase.py), [derivative bounds](experiments/phase_bound.py)
-   and separate [offset analysis](experiments/phase_shift.py).
-   Keep interval detection separate from estimating a positive time
-   fraction. Preserve the full trace and matched-center denominators.
-2. A new question is how often the three-beat proxy misses a reversal
-   when a fractional start is allowed. Consider applying the frozen
-   coefficients from #12 to the resolved intervals at 60 and 72,
-   separating the positive-detuning approximation from freezing the
-   zero-detuning SD. Label this retrospective. The intervals and prior
-   error at start 120 are already known.
-3. Before any new predictive claim, fix an independent test domain,
-   thresholds and metrics. Keep the 82 versus 92 point choice and
-   five-ion interpretation open. Preserve signed files. Use a separate
-   branch, tests, [DFN records](PROVENANCE.md#dfn-timestamp) and an
-   updated handoff.
+1. Review the [amplitude bound](experiments/reversal_bound.py),
+   [substitutions](experiments/reversal.py) and [independent calculation](experiments/reversal_check.py)
+   against the [forecast](notes/2026-12-18-forecast-lock.md). Keep
+   the all-start inequality separate from guarded finite-trace checks.
+2. Next, account for the missing variance at each detuning. Start with
+   the [exact decomposition](experiments/spectral.py) at the seven
+   full-model peaks and at the strongest false alarm of the detuned
+   substitution. Compare the long-reference offset, omitted oscillating
+   terms and the finite-window mean correction. Avoid double counting
+   the mean subtraction already included in the three coefficients.
+   Require closure against the direct sample variances at both detunings.
+   These locations are selected retrospectively.
+3. Before testing any new forecast, define an independent domain and
+   freeze the amplitude selection, threshold and scoring rule. Preserve
+   signed files. Use a separate branch, tests, DFN evidence and an
+   updated handoff. Keep the 82 versus 92 point choice and five-ion
+   interpretation open.
 
 Keep [#3](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3)
 open. Check the [archive checkpoint](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3#issuecomment-7842291982)

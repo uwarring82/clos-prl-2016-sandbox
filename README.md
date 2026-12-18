@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Start-phase scan](notes/2026-12-18-phase.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
+[Research handoff](HANDOFF.md) · [Missed reversals](notes/2026-12-18-reversal.md) · [Start-phase scan](notes/2026-12-18-phase.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
 
 [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
 
@@ -255,6 +255,29 @@ python -I tools/verify_notes.py 2026-12-18-phase-plan 2026-12-18-phase
 python -I experiments/phase.py > replay.json
 python -I experiments/phase_shift.py > shifts.json
 python -I experiments/phase_plot.py replay.png
+```
+
+## Why does the three-beat proxy miss the reversals?
+
+Even at their combined amplitude limit, the frozen beats keep the
+predicted SD difference negative at 60 and 72 periods. At 60 periods
+the full model reverses in seven intervals. Restoring only the
++0.70 MHz SD recovers part of one interval and produces 50 false
+alarms at the primary setting. Restoring only the resonant SD recovers
+none. This retrospective calculation uses the three numerical settings
+with [frozen coefficients](results/forecast/predictions.json).
+
+[Signed lab note](notes/2026-12-18-reversal.md) ·
+[Figure](results/reversal/comparison.png) ·
+[Substitution results](results/reversal/run.json) ·
+[Independent calculation](results/reversal/check.json)
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I tools/verify_notes.py 2026-12-18-reversal
+python -I experiments/reversal.py > replay.json
+python -I experiments/reversal_check.py > crosscheck.json
+python -I experiments/reversal_plot.py replay.png
 ```
 
 ## Disclaimers
