@@ -1,0 +1,424 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const {presets,figure,extra}=JSON.parse($('data').textContent);
+const source=$('worker').textContent;
+const palette={spin:'#53dbcd',mode:'#c9acff',up:'#5ae0c0',down:'#ff9669'};
+const freq=['ω₁','ω₂','ω₃'], fnum=(v,d=3)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'—';
+const signed=(v,d=3)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?'':v>0?'+':'−')+fnum(Math.abs(v),d):'—';
+const nice=x=>Number(x.toFixed(7)).toString();
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const channel=(k,short=false)=> k ? [1,2,3].filter(j=>k&(1<<(j-1))).map(j=>short?j:'M'+j).join(short?'+':' + ') : 'Carrier';
+const bitCount=k=>k.toString(2).split('1').length-1;
+const clamp=(x,low,high)=>Math.max(low,Math.min(x,high));
+let c,run,idx=60,pinned=null,currents=false,worker=null,awaiting=false,timer=null,ready=false;
+let axis,drawn=false,complete=0,allRequested=false;
+const cache=new Map();
+const period=i=>i*c.cycles/(c.steps-1);
+const time=i=>period(i)/c.drive;
+const currentFrame=()=>run.frames[idx];
+function reference(x) {
+  const a=figure[c.N];
+  if(x>13 || x<0) return null;
+  let l=0,h=a.length-1;
+  while(h-l>1) {const k=(h+l)>>1; if(a[k][0]<x)l=k;else h=k;}
+  return a[l][1]+(x-a[l][0])/(a[h][0]-a[l][0])*(a[h][1]-a[l][1]);
+}
+function error(text) {
+  $('alert').hidden=!text;
+  $('alert').textContent=text||'';
+}
+function prepared() {
+  $('configText').textContent=`${run.preset?'Table III preset':run.batch?'Batch model':'Custom model'}  ·  Ω/2π ${nice(c.drive)}\u00a0MHz  ·  ωz/2π ${nice(c.det)}\u00a0MHz  ·  cutoff ${c.nc}`;
+  $('cutoff').textContent=`${2*(c.nc+1)**c.N} states  ·  ${fnum(100*run.retained,5)}% initial weight retained${c.N===3 && c.nc<11?'  ·  Reduced cutoff (paper 11)':''}`;
+  $('seek').max=c.steps-1;
+  $('plot').setAttribute('aria-valuemax',c.cycles);
+  $('instrument').classList.toggle('three',c.N===3);
+  document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===c.N));
+  $('reset').disabled=run.preset && idx===0 && pinned===null && $('overlay').checked;
+}
+function updateStatus() {
+  $('status').textContent=run.failed?'Stopped · change parameters or reset':
+    !ready?'Diagonalizing the Hamiltonian…':
+    run.preset?`${c.steps} samples · Model ready`:
+    `${complete} / ${c.steps} states cached${awaiting?' · Calculating…':complete===c.steps?' · Ready':' · On demand'}`;
+}
+function requestFrame() {
+  if(!worker || awaiting || !ready || run.failed || complete===c.steps) return;
+  let target=idx;
+  if(currentFrame()) {
+    if(!allRequested && 2*(c.nc+1)**c.N>300) return;
+    for(let i=1;i<c.steps;i++){
+      target=(idx+i)%c.steps;
+      if(!run.frames[target])break;
+    }
+  }
+  awaiting=true;
+  worker.postMessage({index:target}); updateStatus();
+}
+function cancelWorker() {
+  if(worker) worker.terminate();
+  worker=null; awaiting=false;
+}
+function launch(config,start=0) {
+  stop();cancelWorker();error('');
+  c=structuredClone(config);idx=clamp(start,0,c.steps-1);pinned=null;allRequested=false;
+  const digest=JSON.stringify(c);
+  const preset=presets[c.N-1];
+  if(extra && JSON.stringify(extra.config)===digest){
+    run={...extra,batch:true,trace:extra.frames.map(f=>f.z)};
+  } else if(JSON.stringify(preset.config)===digest) {
+    run={...preset,preset:true,trace:preset.frames.map(f=>f.z)};
+  } else {
+    run=cache.get(digest)||{frames:Array(c.steps).fill(null),retained:c.nbar.reduce((v,m)=>v*(1-(m/(m+1))**(c.nc+1)),1)};
+  }
+  complete=run.frames.filter(Boolean).length;
+  ready=!!run.trace;
+  prepared();paintPlot();refresh();updateStatus();
+  if(complete===c.steps)return;
+  function failed(msg){
+    run.failed=true;stop();cancelWorker();updateStatus();refresh();
+    error(msg+' Try Quick cutoff in Parameters, or reset the preset.');
+  }
+  try{
+    const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+    const w=worker=new Worker(url); URL.revokeObjectURL(url);
+    w.onerror=e=>{if(w===worker)failed(e.message||'This browser blocked the local solver.');};
+    w.onmessage=({data})=>{
+      if(w!==worker)return;
+      if(data.error){failed(data.error);return;}
+      if(data.trace){
+        Object.assign(run,data);ready=true;paintPlot();refresh();
+      }else{
+        const {index,frame}=data;
+        if(!Number.isFinite(frame.z)||Math.abs(frame.z-run.trace[index])>1e-7){
+          failed('The spin and density-matrix checks disagree.');return;
+        }
+        run.frames[index]=frame;complete++;awaiting=false;
+        if(index===idx)refresh();
+        if(complete===c.steps){
+          cancelWorker();cache.set(digest,run);
+          if(cache.size>6)cache.delete(cache.keys().next().value);
+        }
+      }
+      requestFrame();updateStatus();
+    };
+    w.postMessage({config:c});
+  }catch(e){failed(e.message);}
+}
+function glyph(x,y,content,size=16,fill='#d3e4e6',extra=''){
+  return `<text x="${x}" y="${y}" text-anchor="middle" fill="${fill}" font-size="${size}" ${extra}>${content}</text>`;
+}
+function dot(x,y,r,fill,stroke,width=1){
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+}
+const line=(a,b,color,width,extra='')=>`<path d="M${a.join(' ')} L${b.join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" ${extra}/>`;
+function currentPositions() {
+  const order=c.N===1?[1,0]:c.N===2?[1,3,2,0]:[1,3,2,6,4,5,7,0];
+  const positions={1:[[113,150],[487,150]],2:[[110,150],[300,39],[490,150],[300,261]],
+    3:[[84,150],[145,66],[300,34],[455,66],[516,150],[455,234],[300,266],[145,234]]};
+  return order.map((k,i)=>[...positions[c.N][i],k]);
+}
+function drawGraph(f) {
+  const z=run.trace?.[idx], center=[300,150];
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Arial, sans-serif">
+  <g fill="none" stroke="#6996a3" opacity=".21"><ellipse cx="300" cy="150" rx="211" ry="113" stroke-dasharray="3 8"/>
+  <circle cx="300" cy="150" r="95" stroke-dasharray="1 7" stroke-width="2"/><circle cx="300" cy="150" r="75"/></g>`;
+  let nodes='';
+  if(!currents){
+    const points={1:[[106,150]],2:[[104,150],[496,150]],3:[[122,86],[478,86],[300,258]]}[c.N];
+    const combos=c.N===2?[[0,1,300,-60]]:[[0,1,300,-20],[0,2,90,265],[1,2,510,265]];
+    const edge=(x)=>18*Math.sqrt(Math.max(0,x));
+    if(f){
+      points.forEach((v,j)=>{if(f.mi[j]>1e-10)s+=line(center,v,palette.spin,edge(f.mi[j]));});
+      if(c.N>1)combos.forEach(([a,b,x,y],k)=>{
+        const value=f.mi[c.N+k];
+        if(value>1e-10)s+=`<path d="M${points[a].join(' ')}Q${x} ${y} ${points[b].join(' ')}" stroke="${palette.mode}" stroke-width="${edge(value)}" fill="none"/>`;
+      });
+    }
+    points.forEach(([x,y],j)=>{
+      nodes+=dot(x,y,37,'#173846','#9fc5cb',1.8)+glyph(x,y+7,freq[j],28,'white','font-family="Georgia,serif"');
+      const label=`${fnum(c.omega[j])} MHz`;
+      nodes+=j===2?glyph(x+107,y+6,label,17):glyph(x,y+(c.N===3?-51:62),label,17);
+    });
+    if(!f)nodes+=glyph(300,213,run.failed?'Calculation stopped':'Solving…',17);
+    $('graphKey').innerHTML=key(palette.spin,'Spin–mode')+key(palette.mode,'Mode–mode');
+  }else{
+    for(const [x,y,k] of currentPositions()){
+      const val=f?.curr[k]||0, color=val>=0?palette.up:palette.down;
+      const len=Math.hypot(x-300,y-150), ux=(x-300)/len,uy=(y-150)/len;
+      const point=r=>[300+r*ux,150+r*uy];
+      const width=14*Math.sqrt(Math.abs(val)/(Math.PI*c.drive));
+      const r1=50, r2=len-(Math.abs(ux)>.8?46:24);
+      const start=val>0?r2:r1,tip=val>0?r1:r2;
+      if(Math.abs(val)>1e-10){
+        const h=Math.min(16,7+width), w=4+width*.62;
+        const base=tip+(val>0?h:-h), [a,b]=point(base);
+        s+=line(point(start),point(base),color,width);
+        s+=`<path d="M${point(tip).join(' ')} L${a-uy*w} ${b+ux*w} L${a+uy*w} ${b-ux*w}Z" fill="${color}"/>`;
+      }
+      const col=Math.abs(val)>1e-10?color:'#76959e';
+      nodes+=`<rect x="${x-43}" y="${y-21}" width="86" height="42" rx="21" fill="#163643" stroke="${col}" stroke-width="1.5"/>`;
+      nodes+=glyph(x,y+6,bitCount(k)===1?freq[Math.log2(k)]:channel(k,true),k===0?17:20,'white');
+    }
+    if(!f) nodes+=glyph(300,209,run.failed?'Calculation stopped':'Solving…',17);
+    $('graphKey').innerHTML=key(palette.up,'Into ↑')+key(palette.down,'Out of ↑')+'<span>Joint flips counted once</span>';
+  }
+  s+=nodes+dot(300,150,46,'#102b36','#466472',5);
+  if(Number.isFinite(z)) s+=`<circle cx="300" cy="150" r="46" stroke="#f1ca82" fill="none" stroke-width="5" pathLength="100" stroke-dasharray="${clamp(50*(z+1),0,100)} 100" transform="rotate(-90 300 150)"/>`;
+  s+=glyph(300,143,'SPIN',14,'#bbd5dc','letter-spacing="1.6"')+glyph(300,168,signed(z,3),19,'white','font-family="monospace"')+'</svg>';
+  $('graph').innerHTML=s;
+  $('graph').setAttribute('aria-label',(currents?'Signed transition currents':'Pair correlations')+' at '+fnum(period(idx),3)+' periods. Central ring shows spin-up probability. Numerical values follow.');
+}
+function key(color,label){return `<span><i style="--key:${color}"></i>${label}</span>`;}
+function statistics(f) {
+  if(!f)return [null,null];
+  const vals=f.mi.slice(0,c.N).map(x=>Math.max(0,x)),w=sum(vals);
+  return [w>1e-9?w*w/sum(vals.map(x=>x*x)):null,w];
+}
+function metric(label,v,i,old){
+  const color=currents?(v>=0?'#008172':'#c35a30'):(i<c.N?'#087d7c':'#8562b4');
+  const percent=Number.isFinite(v)?100*Math.min(1,Math.abs(v)/(currents?Math.PI*c.drive:2)):0;
+  const width=currents?percent/2:percent, left=currents?(v<0?50-width:50):0;
+  const format=currents?signed:fnum;
+  return `<div class="metric ${pinned!==null?'pinned':''}"><span>${label}</span>
+    <div class="track ${currents?'signed':''}"><i style="width:${width}%;left:${left}%;background:${color}"></i></div>
+    <b>${format(v,4)}</b>${pinned!==null?`<em>${format(old,4)}</em>`:''}</div>`;
+}
+const stat=(key,value)=>`<div class="stat"><small>${key}</small><b>${value}</b></div>`;
+function readings(f){
+  const p=pinned===null?null:run.frames[pinned];
+  const [count,w]=statistics(f);
+  const unit=currents?'µs⁻¹':'bits';
+  $('tableTitle').innerHTML=(currents?'Probability currents':'Mutual information')+`<span>${unit}${p?' · now / pin':''}</span>`;
+  let rows='',info='';
+  if(currents){
+    const j=f?sum(f.curr):null;
+    $('summary').innerHTML=stat('dP↑/dt',signed(j))+stat('d⟨σz⟩/dt',signed(f?2*j:null))+stat('P↑',fnum(f?(f.z+1)/2:null));
+    const ids=Array.from({length:1<<c.N},(_,i)=>i).sort((a,b)=>bitCount(a)-bitCount(b)||a-b);
+    ids.forEach(i=>{rows+=metric(channel(i),f?.curr[i],i,p?.curr[i]);});
+    info='A positive channel increases P↑. The carrier leaves all phonon occupations unchanged.';
+  }else{
+    $('summary').innerHTML=stat('N<sub>corr</sub> · modes',fnum(count,2))+stat('I(spin : all)',fnum(f?.total))+stat('D<sub>eff</sub> · Eq. 5',fnum(run.deff));
+    const names=['Spin',...freq.slice(0,c.N)];
+    for(let i=0,k=0;i<names.length;i++)for(let j=i+1;j<names.length;j++,k++){
+      rows+=metric(names[i]+'  –  '+names[j],f?Math.max(0,f.mi[k]):null,k,p?Math.max(0,p.mi[k]):null);
+    }
+    info=`Spoke sum ${fnum(w)} bits. ${count==null?'Mode count needs a resolved correlation.':'A mode pair can share information without direct coupling.'}`;
+
+  }
+  $('rows').innerHTML=rows;
+  $('foot').textContent=p?`Pinned at ${fnum(period(pinned),3)} τS · ⟨σz⟩ ${signed(p.z)}. ${currents?'dP↑/dt '+signed(sum(p.curr))+' µs⁻¹':'Ncorr '+fnum(statistics(p)[0],2)+' · I(spin : all) '+fnum(p.total)+' bits'}.`:info;
+  if(run.degenerate&&!currents)$('foot').textContent+=' Degenerate energies make D_eff basis dependent.';
+}
+
+function paintPlot(){
+  const area=$('plot'), w=area.clientWidth,h=area.clientHeight;
+  const l=w<560?28:40,r=w-18,top=13,low=h-36,lg=w>=560;
+  const x=t=>l+(r-l)*t/c.cycles, y=z=>top+(low-top)*(1-z)/2;
+  axis={l,r,x,y,top,low};
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${w} ${h}">
+    <defs><clipPath id="window"><rect x="${l-1}" y="0" width="${r-l+2}" height="${low+3}"/></clipPath></defs>`;
+  for(const z of [-1,-.5,0,.5,1]){
+    s+=line([l,y(z)],[r,y(z)],z===0?'#a7b5b6':'#e0e7e5',1);
+    if(lg||Number.isInteger(z))s+=glyph(l-16,y(z)+4,z>0?'+'+z:z,12,'#586e73');
+  }
+  const increment=c.cycles===13?(lg?1:2):c.cycles/(lg?10:5);
+  for(let i=0;i*increment<=c.cycles+1e-10;i++){
+    const t=i*increment, a=x(t);
+    s+=line([a,top],[a,low],'#d6e0de',.7,'stroke-dasharray="3 4"')+glyph(a,low+19,+t.toFixed(3),12,'#53686e');
+  }
+  s+=glyph((l+r)/2,h-2,'Time  t / τS',11,'#435f63');
+  const path=(pairs,attr)=>`<path d="${pairs.map(([t,z],i)=>(i?'L':'M')+x(t).toFixed(2)+' '+y(z).toFixed(2)).join(' ')}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${attr}/>`;
+  s+='<g clip-path="url(#window)">';
+  if($('overlay').checked)s+=path(figure[c.N],'stroke="#cf6d2d" stroke-width="1.85" stroke-dasharray="5 3"');
+  if(run.trace)s+=path(Array.from(run.trace,(z,i)=>[period(i),z]),'stroke="#006e71" stroke-width="2.35"');
+  s+='</g><g id="cursor"></g></svg>';
+  area.innerHTML=s;drawn=true;
+  cursor();
+}
+function cursor(){
+  if(!drawn)return;
+  const {x,y,top,low}=axis;
+  const t=period(idx),v=x(t), z=run.trace?.[idx],ref=reference(t);
+  let s='';
+  if(pinned!==null) {
+    const xp=x(period(pinned));
+    s+=line([xp,top],[xp,low],'#965112',1.8,'stroke-dasharray="4 3"')+dot(xp,y(run.trace[pinned]),5,'#fff','#965112',2);
+  }
+  s+=line([v,top-5],[v,low+5],'#102f3a',1.6)+`<path d="M${v-5} 2h10l-5 7z" fill="#102f3a"/>`;
+  if($('overlay').checked && ref!==null)s+=dot(v,y(ref),4,'#fff','#c96726',2);
+  if(Number.isFinite(z))s+=dot(v,y(z),5.5,'#086f70','#fff',2);
+  $('cursor').innerHTML=s;
+  $('modelZ').textContent=signed(z);
+  $('refZ').textContent=$('overlay').checked?signed(ref):'';
+  $('plot').setAttribute('aria-valuenow',t);
+  $('plot').setAttribute('aria-valuetext',`${fnum(t,4)} bare periods, spin ${signed(z,4)}`);
+}
+function refresh(){
+  const f=currentFrame();
+  cursor();drawGraph(f);readings(f);
+  $('seek').value=idx;
+  $('seek').setAttribute('aria-valuetext',fnum(period(idx),4)+' Rabi periods');
+  $('tau').textContent=fnum(period(idx),3)+' τS';
+  $('us').textContent=fnum(time(idx),3)+' µs';
+  $('revival').hidden=pinned===null && !(c.N===2 && run.preset);
+  $('revival').disabled=pinned!==null && !f;
+  $('revival').textContent=pinned===null?'Compare revival':'Swap times';
+  $('pin').disabled=!f&&pinned===null;
+  $('pin').setAttribute('aria-pressed',pinned!==null);
+  $('pin').textContent=pinned===null?'Pin time':'Unpin';
+  $('prev').disabled=idx===0;$('next').disabled=idx===c.steps-1;
+  $('play').disabled=!!run.failed;
+  $('reset').disabled=run.preset && idx===0 && pinned===null && $('overlay').checked;
+}
+function move(i,auto=false){
+  if(!auto)stop();
+  idx=clamp(Math.round(i),0,c.steps-1);
+  refresh();requestFrame();updateStatus();
+}
+function scrub(e){
+  const pos=e.clientX-$('plot').getBoundingClientRect().left;
+  move((pos-axis.l)/(axis.r-axis.l)*(c.steps-1));
+}
+$('plot').onpointerdown=e=>{
+  if(e.button!==0)return;
+  $('plot').setPointerCapture(e.pointerId);scrub(e);
+};
+$('plot').onpointermove=e=>{if($('plot').hasPointerCapture(e.pointerId))scrub(e);};
+$('plot').onpointerup=e=>{if($('plot').hasPointerCapture(e.pointerId))$('plot').releasePointerCapture(e.pointerId);};
+$('seek').oninput=e=>move(+e.target.value);
+$('prev').onclick=()=>move(idx-1);
+$('next').onclick=()=>move(idx+1);
+$('revival').onclick=()=>{
+  stop();
+  if(pinned===null){ pinned=59; idx=60; }
+  else [idx,pinned]=[pinned,idx];
+  refresh();
+};
+$('pin').onclick=()=>{stop();pinned=pinned===null?idx:null;refresh();};
+$('overlay').onchange=()=>{paintPlot();refresh();};
+function playIcon(playing){
+  $('play').setAttribute('aria-label',playing?'Pause':'Play');
+  $('play').innerHTML=`<svg viewBox="0 0 20 20" width="19" height="19" fill="white" aria-hidden="true"><path d="${playing?'M4 3H8V17H4ZM12 3H16V17H12Z':'M5 2L18 10L5 18Z'}"/></svg>`;
+}
+function stop(){if(timer!==null)clearTimeout(timer);timer=null;playIcon(false);}
+function play(){
+  if(timer!==null){stop();return;}
+  if(idx===c.steps-1)move(0);
+  playIcon(true);
+  function step(){
+    if(currentFrame()){
+      if(idx===c.steps-1){stop();return;}
+      move(idx+1,true);
+    }
+    timer=setTimeout(step,1000/+$('speed').value);
+  }
+  timer=setTimeout(step,1000/+$('speed').value);
+}
+$('play').onclick=play;
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||['SELECT','INPUT'].includes(e.target.tagName))return;
+  const keys={ArrowLeft:idx-1,ArrowRight:idx+1,Home:0,End:c.steps-1};
+  if(e.key in keys){e.preventDefault();move(keys[e.key]);}
+  if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&!run.failed){e.preventDefault();play();}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+function view(mode){
+  currents=mode;
+  $('correlate').setAttribute('aria-pressed',!mode);
+  $('current').setAttribute('aria-pressed',mode);
+  refresh();
+}
+$('correlate').onclick=()=>view(false);
+$('current').onclick=()=>view(true);
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{
+  const n=+b.dataset.n;
+  launch(presets[n-1].config,Math.round(period(idx)*20));
+});
+$('reset').onclick=()=>{ $('overlay').checked=true;launch(presets[c.N-1].config,0); };
+$('info').onclick=()=>{stop();$('method').showModal();};
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const scalar=['drive','det','nc','cycles','steps','spin'], vectors=['omega','eta','nbar'];
+function fill(config) {
+  const n=config.N;
+  $('nc').max=[0,50,20,6][n];
+  $('presetHint').textContent=`${n} ${n===1?'ion':'ions'} · The orange Fig. 2(a) reference stays fixed. All frequencies are in MHz.`;
+  for(const name of scalar)$(name).value=config[name];
+  let cells='<span></span><span>ωⱼ/2π</span><span>ηⱼ</span><span>n̄ⱼ</span>';
+  for(let j=0;j<n;j++){
+    cells+=`<span>M${j+1}</span>`;
+    for(const [k,name] of vectors.entries()){
+      const label=['Frequency','Lamb–Dicke factor','Mean occupation'][k];
+      const min=[.001,-2,0][k],max=[20,2,20][k];
+      cells+=`<input type="number" step="any" min="${min}" max="${max}" required id="${name}${j}" aria-label="${label} of mode ${j+1}" value="${nice(config[name][j])}">`;
+    }
+  }
+  $('modes').innerHTML='<div class="modefields">'+cells+'</div>';
+  $('link').hidden=n===1;cost();
+}
+function settings(){
+  const cfg=structuredClone(presets[c.N-1].config);
+  for(const name of scalar)cfg[name]=+$(name).value;
+  for(const name of vectors)cfg[name]=cfg[name].map((x,i)=>{
+    const v=+$(name+i).value;
+    if(v===+nice(x))return x;
+    return v===+nice(c[name][i])?c[name][i]:v;
+  });
+  return cfg;
+}
+function cost(){
+  const cfg=settings(),size=2*(1+cfg.nc)**cfg.N;
+  const r=cfg.nbar.reduce((v,m)=>v*(1-(m/(1+m))**(cfg.nc+1)),1);
+  const preset=JSON.stringify(cfg)===JSON.stringify(presets[c.N-1].config);
+  $('cost').textContent=`${size} basis states · ${fnum(100*r,5)}% initial weight retained. ${preset?'Precomputed preset.':size>300?'Large basis. Custom frames can take seconds each. Use Quick cutoff for exploration.':'Runs locally in a background worker.'}${c.N===3?' Three-ion browser limit is 6. The paper lists 11.':''}${r<.95?' Significant initial population lies outside the basis.':''}${cfg.steps-1<cfg.cycles*12?' Sparse time grid. Fast motion may be missed.':''}`;
+}
+$('edit').onclick=()=>{stop();fill(c);$('settings').showModal();};
+$('form').oninput=cost;
+$('defaults').onclick=()=>fill(presets[c.N-1].config);
+$('link').onclick=()=>{
+  const f=+$('omega0').value,eta=+$('eta0').value, p=presets[c.N-1].config;
+  for(let j=1;j<c.N;j++){
+    $('omega'+j).value=nice(f*p.omega[j]/p.omega[0]);
+    $('eta'+j).value=nice(eta*p.eta[j]/p.eta[0]);
+  }
+  cost();
+};
+$('fast').onclick=()=>{$('nc').value=[0,15,7,3][c.N];cost();};
+$('form').onsubmit=e=>{
+  e.preventDefault();const cfg=settings(),target=Math.round(period(idx)*(cfg.steps-1)/cfg.cycles);
+  $('settings').close();launch(cfg,target);
+};
+function download(name,type,content){
+  const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+  a.href=url;a.download='clos-'+c.N+'ion-'+name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+$('save').onclick=()=>{
+  stop();$('export').showModal();
+  $('exportInfo').textContent=`${complete} of ${c.steps} snapshots are available. The CSV includes the model trace and the digitized reference at matched normalized times. JSON includes settings, diagnostics and nulls for uncached frames.`;
+  $('csv').disabled=$('json').disabled=!ready;
+  $('svg').disabled=!currentFrame();
+  $('calculate').hidden=complete===c.steps || !!run.failed;
+};
+$('calculate').onclick=()=>{allRequested=true;requestFrame();$('export').close();};
+$('csv').onclick=()=>{
+  const lines=['sample,t_over_tau,t_us,model_sigma_z,figure2a_digitized_ed'];
+  run.trace.forEach((v,i)=>lines.push([i,period(i),time(i),v,reference(period(i))].join(',')));
+  download('trace.csv','text/csv',lines.join('\n')+'\n');
+};
+$('json').onclick=()=>download('run.json','application/json',JSON.stringify({
+  model:'Clos et al. PRL 117, 170401, Eqs. 1-2, projected +30; ordinary MHz, us',
+  source:'https://arxiv.org/abs/1509.07712v2',solver:(run.preset||run.batch)?'SciPy':'local JS',
+  config:c,selected:idx,pinned,retained:run.retained,deff:run.deff,degenerate:!!run.degenerate,
+  mi:'bits; spin-mode spokes then unordered mode pairs in increasing index order',
+  total:'I(spin:all modes), bits',curr:'dP_up/dt per us, index = bitmask of changed modes, mode 1 is bit 0',
+  z:Array.from(run.trace),frames:run.frames},null,2));
+$('svg').onclick=()=>{
+  let svg=$('graph').innerHTML;
+  svg=svg.replace('<g ',`<rect width="600" height="300" fill="#0e2732"/><g `).replace('</svg>',
+    glyph(60,22,fnum(period(idx))+' τS',13)+glyph(508,291,currents?'Current · µs⁻¹':'Mutual information · bits',12)+'</svg>');
+  download('sample-'+idx+'.svg','image/svg+xml',svg);
+};
+if(extra)launch(extra.config,Math.round(3*(extra.config.steps-1)/extra.config.cycles));
+else launch(presets[1].config,60);
+new ResizeObserver(()=>paintPlot()).observe($('plot'));

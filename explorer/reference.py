@@ -103,7 +103,10 @@ def reference(config, indices):
         if abs(currents.sum() - slope) > 1e-9:
             raise ArithmeticError("current balance failed")
         frames.append(dict(t=t, z=z, mi=mi, total=total, curr=currents.tolist()))
-    return dict(deff=deff, retained=retained, frames=frames)
+    result = dict(deff=deff, retained=retained, frames=frames)
+    if np.min(np.diff(energies)) < 1e-10:
+        result["degenerate"] = True
+    return result
 
 
 def main():

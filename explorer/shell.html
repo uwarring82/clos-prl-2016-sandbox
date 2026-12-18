@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Spin–mode dynamics · Clos et al. (2016)</title>
+<style>@@STYLE@@</style>
+</head><body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 34 34" width="32" aria-hidden="true"><circle cx="17" cy="17" r="13" stroke="currentColor" fill="none"/><path d="M7 9L17 17L29 22M17 17L13 29" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="7" cy="9" r="3.5"/><circle cx="29" cy="22" r="3.5"/><circle cx="13" cy="29" r="3.5"/></g><circle cx="17" cy="17" r="4.3" fill="#dc723a"/></svg>Clos et al. <span>/</span> 2016</div>
+ <div class="tools"><button id="info">Methods</button><button id="save">Export</button>
+ <button id="edit" class="solid"><svg viewBox="0 0 20 20" width="17" aria-hidden="true"><path d="M1 5h18M1 15h18M6 2v6m8 4v6" stroke="currentColor" stroke-width="2"/></svg> Parameters</button></div>
+</header>
+<div class="hero"><h1>Spin–mode dynamics</h1>
+ <div class="switch" id="ions" role="group" aria-label="Ion presets">
+  <button data-n="1">1 ion</button><button data-n="2">2 ions</button><button data-n="3">3 ions</button>
+ </div>
+</div>
+<div class="meta"><span id="configText"></span><button id="reset">Reset preset</button></div>
+<div id="alert" role="alert" hidden></div>
+<section class="instrument" id="instrument">
+ <div class="visual">
+  <div class="switch" id="views" role="group" aria-label="Network view">
+   <button id="correlate" aria-pressed="true">Correlations</button><button id="current" aria-pressed="false">Probability currents</button>
+  </div>
+  <div id="graph" role="img"></div>
+  <div id="graphKey"></div>
+ </div>
+ <div class="values">
+  <div class="cap" id="tableTitle">Mutual information</div>
+  <div id="summary"></div>
+  <div id="rows"></div>
+  <div id="foot"></div>
+ </div>
+ <section class="trace">
+  <div class="tracehead">
+   <h2>Spin trace <span>⟨σ<sub>z</sub>⟩</span></h2>
+   <div class="legend"><span><i></i> Model <b id="modelZ"></b></span><label><input id="overlay" type="checkbox" checked><i></i> Fig. 2(a) <b id="refZ"></b></label></div>
+   <div class="compare"><button id="revival">Compare revival</button><button id="pin">Pin time</button></div>
+  </div>
+  <div id="plot" role="slider" tabindex="0" aria-label="Time in bare Rabi periods" aria-valuemin="0"></div>
+  <div class="controls">
+    <button id="play" class="solid" aria-label="Play"></button>
+    <button id="prev" aria-label="Previous sample">‹</button>
+    <button id="next" aria-label="Next sample">›</button>
+    <div class="time"><b id="tau"></b> <span id="us"></span></div>
+    <input id="seek" type="range" min="0" step="1" aria-label="Time sample">
+    <select id="speed" aria-label="Playback speed"><option value="4">0.25×</option><option value="8">0.5×</option><option value="16" selected>1×</option><option value="32">2×</option></select>
+  </div>
+  <div class="subline"><span>Drag the cursor or use ← → to step.</span><span id="status" role="status"></span></div>
+ </section>
+</section>
+<footer><span>Fig. 2(a) shows the digitized numerical curve from <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Clos et al., arXiv v2</a>. Network values come from the model.</span><span id="cutoff"></span></footer>
+</main>
+<dialog id="settings"><form id="form">
+ <div class="head"><h2>Model parameters</h2><button type="button" class="close" aria-label="Close">×</button></div>
+ <p id="presetHint"></p>
+ <div class="fields">
+  <label>Drive Ω/2π · MHz<input type="number" required id="drive" min="0.01" max="10" step="any"></label>
+  <label>Detuning ω<sub>z</sub>/2π · MHz<input type="number" required id="det" min="-10" max="10" step="any"></label>
+ </div>
+ <div class="hrow"><h3>Axial modes</h3><button type="button" id="link">Rebuild from mode 1</button></div>
+ <div id="modes"></div>
+ <p>Each mode has an independent frequency, Lamb–Dicke factor and thermal occupation. Rebuild uses end-ion ratios and keeps the first mode’s frequency and η.</p>
+ <div class="fields">
+  <label>Initial spin<select id="spin"><option value="1">↑ Up</option><option value="-1">↓ Down</option></select></label>
+  <label>Fock cutoff n<sub>c</sub><input type="number" id="nc" min="1" step="1" required></label>
+  <label>Duration · τ<sub>S</sub><input id="cycles" type="number" required min=".05" max="100" step="any"></label>
+  <label>Time samples<input id="steps" type="number" required min="2" max="2001" step="1"></label>
+ </div>
+ <p id="cost"></p>
+ <div class="hrow"><button id="fast" type="button">Quick cutoff</button><button id="defaults" type="button">Preset values</button><button type="submit" class="solid">Run model</button></div>
+</form></dialog>
+<dialog id="method"><div class="head"><h2>Reading the explorer</h2><button class="close" aria-label="Close methods">×</button></div>
+<h3>Trace and time</h3>
+<p>Drag on the plot, step with the arrow keys or play the model. Pin one sample to keep a second cursor and compare values at two times. Compare revival pins the rising side at 2.95 τ<sub>S</sub> and selects the falling side at 3.00 τ<sub>S</sub> in the two-ion preset. Their spin projections nearly coincide. Swap the times to inspect the two networks. The cursor snaps to simulated samples.</p>
+<p>The orange line follows the authors’ <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Fig. 2(a)</a> numerical artwork, digitized from the arXiv v2 PDF. The paper’s measured dots are excluded. It stays fixed at zero detuning for each ion count. The comparison uses the same normalized time t/τ<sub>S</sub>, where τ<sub>S</sub> = 2π/Ω. The clock in µs uses the model drive. Only the model supplies density matrices.</p>
+<h3>Correlations · bits</h3>
+<p>A spoke joins the spin and a mode. An arc joins two modes. Width scales with √I on a fixed scale. I(A:B) = S(A) + S(B) − S(AB) uses base-2 von Neumann entropies after tracing the mixed state. Both classical and quantum correlations contribute. An arc alone establishes neither direct coupling nor entanglement.</p>
+<p>For spokes wⱼ = I(spin:j), N<sub>corr</sub> = (Σwⱼ)² / Σwⱼ² measures their spread. It is undefined below 10⁻⁹ bit of total spoke weight. I(spin:all) includes correlations visible only jointly and need not equal the sum of spokes. D<sub>eff</sub> follows Eq. (5) with the model’s own eigenbasis and normalized mixture. It is fixed during each run and can depend on basis choices in degenerate subspaces.</p>
+<h3>Probability currents · µs⁻¹</h3>
+<p>Each marker names the modes whose occupations change in a spin flip. The carrier changes none. Joint changes count once. Arrows toward the spin increase P↑ and arrows away decrease it. They show signed contributions to spin population, without implying spatial particle or energy flow. Width scales with √(|J| / (Ω/2)). The central ring shows P↑ in both views. The central value is ⟨σ<sub>z</sub>⟩. Bars use a 2-bit scale for correlations and ±Ω/2 for currents, clipping at those limits. The table displays numerical values to four decimal places.</p>
+<p>In the spin–Fock basis J = (2/ℏ) Im(H<sub>xy</sub> ρ<sub>yx</sub>) for x spin up and y spin down. Summing channels gives dP↑/dt = ½ d⟨σ<sub>z</sub>⟩/dt. Opposing currents may cancel. A vanishing net slope does not imply decoupling.</p>
+<h3>Model and resolution</h3>
+<p>The simulation uses Eqs. (1–2), Table III calibrations and the sandbox’s equal-mass end-ion mode approximation. ηⱼ = 0.54 bⱼ √(ω₁/ωⱼ). The model uses ⟨σ<sub>z</sub>⟩ = +1 initially, matching the plotted curve and sandbox, with independent thermal modes. The optical preparation is described as ↓ in the paper. Reversing the spin labels also reverses the sign convention for detuning. Displacements are computed with 30 extra Fock levels then projected. The cutoff includes n = 0 through n<sub>c</sub>. Retained weight refers to the initial preparation only.</p>
+<p>Default cutoffs for 1, 2 and 3 ions are 20, 20 and 6. Table II lists 20, 20 and 11. The three-ion model is an interactive approximation. At 1, 3, 6.5 and 13 periods, raising its cutoff to 11 changed the spin projection by up to 0.0086, a pair weight by 0.0018 bits and a channel current by 0.029 µs⁻¹. These four comparisons do not bound errors elsewhere. The historical plotting inputs are incompletely known. The default models are independent predictions, and the reference and simulation can visibly differ. Increase time sampling and compare cutoffs before interpreting small features.</p>
+<p>Preset frames come from the complex SciPy solver. Parameter changes run a real-basis eigensolver on this device. Larger custom bases can take seconds per frame. Quick cutoff changes the truncation explicitly. Export includes settings and available samples.</p>
+<p><a href="https://doi.org/10.1103/PhysRevLett.117.170401" target="_blank" rel="noopener">Clos et al. (2016)</a> · <a href="https://arxiv.org/pdf/1508.07041#page=2" target="_blank" rel="noopener">Valdez et al., network disparity</a> · <a href="https://arxiv.org/pdf/1607.01331#page=2" target="_blank" rel="noopener">Schumacher et al., currents</a></p>
+</dialog>
+<dialog id="export"><div class="head"><h2>Export data</h2><button class="close" aria-label="Close export">×</button></div>
+<p id="exportInfo"></p><button id="calculate">Calculate all snapshots</button><div class="actions"><button id="json" class="solid">Run JSON</button><button id="csv">Trace CSV</button><button id="svg">Network SVG</button></div>
+</dialog>
+<script id="data" type="application/json">@@DATA@@</script>
+<script id="worker" type="text/plain">@@WORKER@@</script>
+<script>@@APP@@</script>
+</body></html>

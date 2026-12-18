@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ALLOW = json.loads((ROOT / "tools" / "scan_allow.json").read_text())
 SKIP_DIRS = {".git", "__pycache__", "private-inputs", "dist", "journal", ".desk"}  # journal/.desk are internal, not published  # dist: scanned explicitly as a target
 FORBIDDEN_PREFIXES = ("journal/", ".desk/", "private-inputs/", "page/dist/")  # must never be tracked
-TEXT_EXT = {".jsonl", ".py", ".md", ".json", ".txt", ".dat", ".csv", ".cff", ".html", ".svg",
+TEXT_EXT = {".jsonl", ".py", ".md", ".json", ".txt", ".dat", ".csv", ".cff", ".html", ".js", ".css", ".svg",
             ".yml", ".yaml", ".toml", ".sha256", ".cfg", ""}
 
 PATTERNS = {
