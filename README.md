@@ -29,11 +29,23 @@ python -I tools/verify_fig2_note.py
 [Run record](results/fig2_archive/2026-12-18.json) ·
 [DFN timestamp and verification](PROVENANCE.md#dfn-timestamp)
 
+## Compare with the authors’ figure paths
+
+[Issue #3](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3) ·
+[Comparison PDF](results/figures/Clos-2016-figure-comparison.pdf) ·
+[DFN-timestamped note](notes/2026-12-18-comparison.md) ·
+[Analysis script](experiments/clos_figure_check.py)
+
+Both one-ion curves in Fig. 2 favor a finite cutoff of 10 under the
+inferred settings. The comparison uses the authors’ arXiv v2 artwork.
+The original APS paths, sampling masks and readout conventions remain
+open. See the note for the pinned PDF digest and reproduction procedure.
+
 ## Disclaimers
 - Exploratory sandbox, **not peer reviewed**; results are scratch runs on one laptop unless marked otherwise.
 - Solver benchmarks use dense exact diagonalisation as their reference. The Fig. 2 archive replay compares against historical numerics. Neither establishes agreement with measured populations.
 - The anchor data below come from Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401, and the group's 2014-2016 work. Cite the paper, not this repository, for them.
-- Not included: the measured Fig. 3 points, the group's raw measurement archive, and any unpublished material.
+- Not included: the original measured Fig. 3 data files, the group's raw measurement archive, and any unpublished material.
 
 ## Anchor data (numerics/params/ref/)
 | File | Year | Figure | Kind | Source |

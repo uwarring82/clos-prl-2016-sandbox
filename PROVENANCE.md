@@ -52,3 +52,24 @@ The repository scan accepts the two binary timestamp objects by exact path
 and SHA-256 only. The allowlist also identifies the public source references.
 Keep this note and its evidence immutable. Give later findings a new dated
 note, run record and timestamp.
+
+### Figure comparison and later lab notes
+
+[Issue #3](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3)
+separates the comparison to the authors’ figure paths from the original
+numerical replay. OpenAI Codex prepared the [comparison](notes/2026-12-18-comparison.md),
+PDF, script and results on 18 December 2026 for human review. The report
+redraws the data. The source paper retains its original rights. PR #2
+and its DFN evidence remain unchanged.
+
+DFN granted the [comparison timestamp](notes/timestamps/2026-12-18-comparison.tsr)
+at **2026-12-18 11:53:30 UTC**. The [request](notes/timestamps/2026-12-18-comparison.tsq)
+contains a nonce and the SHA-256 imprint. Run
+`python -I tools/verify_notes.py 2026-12-18-comparison`. This offline
+verifier checks the response against the request and original Markdown
+at the signed time, pinning the DFN root listed above. It then verifies the
+manifest in the note. It does not check revocation online. Use the original
+revision if a hashed input later changes. The PDF was inspected visually
+and checked for attachments, active actions, links and metadata. The scanner
+accepts only its reviewed path and digest. Local supplemental rules were
+used with the public scanner because the private patterns were unavailable.
