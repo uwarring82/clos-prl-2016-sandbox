@@ -133,3 +133,23 @@ scanner allowlist adds only the two exact timestamp paths and digests.
 The public checks used supplemental local patterns because the original
 private configuration was unavailable. The same limitations as in the
 [DFN verification procedure](#dfn-timestamp) apply.
+
+### Figure 4 scaling sensitivity and paired July sweeps
+
+OpenAI Codex prepared the [scaling note](notes/2026-12-18-scaling.md)
+and [tests](numerics/test_fig4_scaling.py) for human review. The analysis
+and [derived results](results/scaling/) at `f3dcdd8` use the authors’
+arXiv v2 PDF and the public July tables. The pooling diagnostics and
+counterfactual horizontal shifts are new exploratory analyses. Each
+extracted symbol is identified by its drawing index in the pinned PDF.
+No raw experimental run or restricted notebook was added.
+
+DFN granted the [response](notes/timestamps/2026-12-18-scaling.tsr) at
+**2026-12-18 15:03:15 UTC**. The [request](notes/timestamps/2026-12-18-scaling.tsq)
+contains a nonce, the SHA-256 imprint and protocol fields. Use
+`python -I tools/verify_notes.py 2026-12-18-scaling` to verify the response,
+nonce, note and 15 manifest entries offline. The scanner allowlist adds
+only those two binary objects at their exact paths and digests. The public
+scanner used supplemental local patterns because the original private
+configuration was unavailable. The [timestamp limitations](#dfn-timestamp)
+apply to this record too.
