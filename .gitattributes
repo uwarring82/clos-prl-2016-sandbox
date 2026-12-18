@@ -44,3 +44,6 @@ numerics/test_spectral*.py text eol=lf
 notes/2026-12-18-spectral.md text eol=lf
 experiments/protocols/prediction.json text eol=lf
 notes/2026-12-18-forecast-plan.md text eol=lf
+experiments/forecast*.py text eol=lf
+notes/2026-12-18-forecast-lock.md text eol=lf
+results/forecast/*.json text eol=lf
