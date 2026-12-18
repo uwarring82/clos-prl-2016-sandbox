@@ -1,0 +1,211 @@
+{
+  "started_utc": "2026-12-18T15:54:27.199904+00:00",
+  "elapsed_s": 8.353262333999737,
+  "script_sha256": "54951a442dd718753222bc7164fbdf53d942aa5fbabedfd2e9a059b5dc370a06",
+  "run_sha256": "5876b66ab33289845a833dabec32e91b164f9947fc6a72398c5ca42f1c1fed64",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "exploratory": true,
+  "length": 48,
+  "cases": [
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "counts": {
+        "pairs": 3025,
+        "positive": 3,
+        "near_tie": 12,
+        "negative": 3010,
+        "positive_fraction": 0.0009917355371900827
+      },
+      "above_band": [
+        [
+          520,
+          0.0027876820988772533
+        ],
+        [
+          699,
+          0.002166482148018234
+        ],
+        [
+          1486,
+          0.0013402030454573999
+        ]
+      ],
+      "other_bands": [
+        {
+          "band": 0.0,
+          "pairs": 3025,
+          "positive": 6,
+          "near_tie": 0,
+          "negative": 3019,
+          "positive_fraction": 0.0019834710743801653
+        },
+        {
+          "band": 0.002,
+          "pairs": 3025,
+          "positive": 2,
+          "near_tie": 41,
+          "negative": 2982,
+          "positive_fraction": 0.0006611570247933885
+        }
+      ]
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "counts": {
+        "pairs": 3025,
+        "positive": 3,
+        "near_tie": 12,
+        "negative": 3010,
+        "positive_fraction": 0.0009917355371900827
+      },
+      "above_band": [
+        [
+          520,
+          0.002828025913983012
+        ],
+        [
+          699,
+          0.002212725054077491
+        ],
+        [
+          1486,
+          0.0013251954000744748
+        ]
+      ],
+      "other_bands": [
+        {
+          "band": 0.0,
+          "pairs": 3025,
+          "positive": 6,
+          "near_tie": 0,
+          "negative": 3019,
+          "positive_fraction": 0.0019834710743801653
+        },
+        {
+          "band": 0.002,
+          "pairs": 3025,
+          "positive": 2,
+          "near_tie": 41,
+          "negative": 2982,
+          "positive_fraction": 0.0006611570247933885
+        }
+      ]
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "counts": {
+        "pairs": 3025,
+        "positive": 3,
+        "near_tie": 12,
+        "negative": 3010,
+        "positive_fraction": 0.0009917355371900827
+      },
+      "above_band": [
+        [
+          520,
+          0.002787682129219815
+        ],
+        [
+          699,
+          0.002166482156285676
+        ],
+        [
+          1486,
+          0.001340203036285459
+        ]
+      ],
+      "other_bands": [
+        {
+          "band": 0.0,
+          "pairs": 3025,
+          "positive": 6,
+          "near_tie": 0,
+          "negative": 3019,
+          "positive_fraction": 0.0019834710743801653
+        },
+        {
+          "band": 0.002,
+          "pairs": 3025,
+          "positive": 2,
+          "near_tie": 41,
+          "negative": 2982,
+          "positive_fraction": 0.0006611570247933885
+        }
+      ]
+    },
+    {
+      "cutoff": 40,
+      "rate": 128,
+      "counts": {
+        "pairs": 3025,
+        "positive": 3,
+        "near_tie": 12,
+        "negative": 3010,
+        "positive_fraction": 0.0009917355371900827
+      },
+      "above_band": [
+        [
+          520,
+          0.0028280259447917566
+        ],
+        [
+          699,
+          0.0022127250624600636
+        ],
+        [
+          1486,
+          0.0013251953906722735
+        ]
+      ],
+      "other_bands": [
+        {
+          "band": 0.0,
+          "pairs": 3025,
+          "positive": 6,
+          "near_tie": 0,
+          "negative": 3019,
+          "positive_fraction": 0.0019834710743801653
+        },
+        {
+          "band": 0.002,
+          "pairs": 3025,
+          "positive": 2,
+          "near_tie": 41,
+          "negative": 2982,
+          "positive_fraction": 0.0006611570247933885
+        }
+      ]
+    }
+  ],
+  "ranges": [
+    {
+      "length": 12,
+      "minimum": -0.138016481359621,
+      "maximum": 0.10104876190331402,
+      "median": -0.026382205624447985
+    },
+    {
+      "length": 48,
+      "minimum": -0.0375559323809424,
+      "maximum": 0.0027876820988772533,
+      "median": -0.019243479753372872
+    },
+    {
+      "length": 192,
+      "minimum": -0.024855566348487235,
+      "maximum": -0.01032071533358292,
+      "median": -0.019169868265963896
+    },
+    {
+      "length": 768,
+      "minimum": -0.02068669485539054,
+      "maximum": -0.01704652843856108,
+      "median": -0.018386091884868783
+    }
+  ]
+}
