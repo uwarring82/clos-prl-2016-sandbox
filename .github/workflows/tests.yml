@@ -57,6 +57,9 @@ jobs:
           convergence=$(git log --diff-filter=A -1 --format=%H -- notes/timestamps/2026-12-19-mps-convergence.tsr)
           test -n "$convergence"
           verify_note "$convergence" 2026-12-19-mps-convergence
+          cap=$(git log --diff-filter=A -1 --format=%H -- notes/timestamps/2026-12-19-mps-cap96.tsr)
+          test -n "$cap"
+          verify_note "$cap" 2026-12-19-mps-cap96
           mps=$(git log --diff-filter=A -1 --format=%H -- notes/2026-12-19-mps.md)
           test -n "$mps"
           verify_note "$mps" 2026-12-19-mps
@@ -65,13 +68,14 @@ jobs:
           python -I explorer/build.py "$RUNNER_TEMP/check.html"
           cmp "$RUNNER_TEMP/check.html" explorer/index.html
       - run: python -m pip install numpy scipy playwright markdown
-      - name: Check that the convergence page points to the receipt revision
+      - name: Check the MPS follow-up pages against their receipt revisions
         run: |
           python -I tools/build_pages.py "$RUNNER_TEMP/preview"
-          stem=2026-12-19-mps-convergence
-          receipt=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
-          test -n "$receipt"
-          grep -Fq "/tree/$receipt\"" "$RUNNER_TEMP/preview/notes/$stem.html"
+          for stem in 2026-12-19-mps-convergence 2026-12-19-mps-cap96; do
+            receipt=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
+            test -n "$receipt"
+            grep -Fq "/tree/$receipt\"" "$RUNNER_TEMP/preview/notes/$stem.html"
+          done
       - name: Check both solvers and scientific regressions
         run: |
           node --test explorer/*.test.js
@@ -83,17 +87,3 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
-
-  cap96-receipt:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/study/mps-cap96'
-    runs-on: ubuntu-latest
-    permissions: {}
-    timeout-minutes: 3
-    steps:
-      - name: Request the DFN timestamp for the fixed 2026-12-19-mps-cap96 note
-        run: |
-          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgDXMF9sIfEpE63E9ANQiRVZ1pO29ekhojZV1idaeNlDYCCQDIGnEcvMFMWwEB/w==' | base64 --decode > note.tsq
-          openssl ts -query -in note.tsq -text
-          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
-          openssl ts -reply -in note.tsr -text
-          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"

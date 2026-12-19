@@ -54,10 +54,16 @@ small boxes agree with dense ED within 0.0017 (four ions) and 0.0008
 The cap increment from 48 to 64 still moves them by 0.002–0.003 after
 9 periods, below 5 × 10⁻⁴ before 6.5.
 
-[Cap 96](notes/2026-12-19-mps-cap96.md): raising the cap from 64 to 96 at
+[DFN-stamped cap-96 note](notes/2026-12-19-mps-cap96.md) ·
+[Receipt and verification](PROVENANCE.md#cap-96-timestamp)
+
+Raising the cap from 64 to 96 at
 0.05 periods changes the traces by at most 0.0016 (four ions) and 0.0015
 (five), down from 0.0022 and 0.0021. The five-ion difference from the
-typicality reference (up to 0.038) does not move with the cap.
+typicality reference (up to 0.038) changes little with the cap.
+Both cap increments exceed the 0.001 self-convergence criterion.
+The [trajectory audit design](bench/methods/phase_protocol.md) specifies how
+to assess the sampling contribution to this discrepancy.
 
 The follow-up also qualifies the [original benchmarks](notes/2026-12-19-methods.md).
 For the same draws at the two flagged times, the fifth-mode window changes

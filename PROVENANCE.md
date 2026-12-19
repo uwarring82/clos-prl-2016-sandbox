@@ -531,3 +531,26 @@ Claude (Anthropic) ran `bench/methods/run_mps.py` unchanged from `bcc02d3`
 at cap 96 with two substeps for four and five ions, and wrote
 `bench/methods/mps_cap96.py` and `notes/2026-12-19-mps-cap96.md` at the
 author's request. No earlier note, record or timestamp changes.
+
+### Cap-96 timestamp
+
+OpenAI Codex verified the 19 SHA-256 entries in the [original note](notes/2026-12-19-mps-cap96.md)
+at `030e3c2cb7ad` and reproduced `cap96.json` byte for byte from the saved runs.
+The note remains byte-identical. Its statement about the absence of a DFN
+request describes the initial revision.
+
+A [one-time job](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50537062134/job/155936242424)
+with no repository permissions submitted the fixed [request](notes/timestamps/2026-12-19-mps-cap96.tsq).
+DFN issued the [receipt](notes/timestamps/2026-12-19-mps-cap96.tsr) at
+**2026-12-19 20:39:38 UTC**. The [verification limits](#dfn-timestamp) apply.
+Use the [convergence verification commands](#convergence-timestamp) with
+`stem=2026-12-19-mps-cap96` to check the nonce, signature, note and
+manifest at the receipt revision. CI repeats this offline and checks the
+rendered link. The scanner records the exact request and receipt hashes.
+The private pattern file was unavailable, so the public scan used
+supplementary local patterns.
+
+The [trajectory audit design](bench/methods/phase_protocol.md) records
+the diagnostics before analysis of the recovered columns or propagation
+of the second five-ion ensemble. The archived gaps were already known.
+The cap-96 receipt covers the original note and its manifest only.
