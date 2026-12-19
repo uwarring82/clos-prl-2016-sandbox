@@ -444,3 +444,12 @@ exact timestamp digests. The original private patterns were unavailable.
 differs from the committed file, then renders every note under `notes/` to HTML
 and deploys to GitHub Pages. Notes link to code and data at the exact commit the
 site was built from. The rendering changes no note, manifest or timestamp file.
+
+## Solver benchmarks beyond three ions · 19 December 2026
+
+Claude (Anthropic) wrote `bench/methods/` (propagators, runs, report, cost
+model, tests) and `notes/2026-12-19-methods.md` at the author's request, on
+branch `bench/methods` from `ea03359`. The propagators use the pinned
+projected displacement from `numerics/clos_ed.py`; the pinned solver and all
+earlier notes are unchanged. Results in `bench/methods/results/` are single
+runs on a two-core cloud machine. The note carries no DFN timestamp.
