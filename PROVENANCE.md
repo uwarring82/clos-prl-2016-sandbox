@@ -317,3 +317,23 @@ The note binds 18 file hashes. Verify with
 only the exact request and response paths with SHA-256 digests.
 The public scanner used supplemental local patterns because the
 original private configuration was unavailable.
+
+### Residual variance at the seven 60-period peaks and one false alarm
+
+Starting from `dae466a`, OpenAI Codex used the signed [reversal study](notes/2026-12-18-reversal.md)
+to select eight starts at each of its three numerical settings. The
+[decomposition](experiments/residual.py), [independent replay](experiments/residual_check.py),
+[grid subtraction](experiments/residual_grid.py), [figure](results/residual/comparison.png)
+and tests are at `86e0a32`. The additional products were selected after
+inspection. The analysis is retrospective and preserves the earlier
+predictions. All numerical inputs are in this repository.
+
+DFN granted the [response](notes/timestamps/2026-12-18-residual.tsr)
+for the [request](notes/timestamps/2026-12-18-residual.tsq) covering the
+[lab note](notes/2026-12-18-residual.md) at **2026-12-18 20:32:51 UTC**.
+The note binds 21 file hashes. Verify with
+`python -I tools/verify_notes.py 2026-12-18-residual`. The
+[timestamp limits](#dfn-timestamp) apply. The scanner allowlist adds
+only the exact request and response paths with SHA-256 digests.
+The public scanner used supplemental local patterns because the
+original private configuration was unavailable.

@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-12-18T20:28:41.717342+00:00",
+  "elapsed_s": 6.9627174159977585,
+  "script_sha256": "443a5707b50bb82ae96e73ad5c21263839c474566f13cb42f70b44034e0ab2c8",
+  "run_sha256": "aba9e3831cbfa383035545e3ff5c2063380e743b41ae3c2c18a9f338c90075fb",
+  "source_sha256": "545e62795c169c111a790060aae6820804a16b2cbb62e30391bc085553b9686b",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "max_abs_error": 1.4886980537198724e-12,
+  "cases": [
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "starts": 8,
+      "leaders_checked": 80,
+      "extension_checked": 24,
+      "flips_checked": 84,
+      "max_abs_error": 2.5462965069777965e-13
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "starts": 8,
+      "leaders_checked": 80,
+      "extension_checked": 24,
+      "flips_checked": 83,
+      "max_abs_error": 2.574607194105738e-13
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "starts": 8,
+      "leaders_checked": 80,
+      "extension_checked": 24,
+      "flips_checked": 84,
+      "max_abs_error": 1.4886980537198724e-12
+    }
+  ]
+}

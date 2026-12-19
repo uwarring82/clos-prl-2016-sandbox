@@ -1,0 +1,312 @@
+{
+  "started_utc": "2026-12-18T20:27:39.934581+00:00",
+  "elapsed_s": 13.802272893000918,
+  "retrospective": true,
+  "script_sha256": "32cca3d85722fa7f3f589b59c3d826749e6c232a33fdcbd10437da2462d9dbec",
+  "reversal_sha256": "545e62795c169c111a790060aae6820804a16b2cbb62e30391bc085553b9686b",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "length": 60,
+  "start_divisions": 128,
+  "band": 0.001,
+  "pairs_with_last": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "cases": [
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "total": 385536,
+      "original": [
+        66,
+        15,
+        47,
+        14,
+        14,
+        26,
+        8
+      ],
+      "original_endpoint": -0.01749708947851658,
+      "frequency_kHz": [
+        29.290239646140748,
+        58.130919321133206,
+        41.370431252680376
+      ],
+      "without_29": {
+        "by_interval": [
+          25,
+          0,
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        "surviving": 49,
+        "intervals_hit": 2,
+        "new": 0,
+        "runs": [
+          {
+            "first": 120.140625,
+            "last": 120.328125,
+            "samples": 25,
+            "surviving": 25,
+            "peak_start": 120.2421875,
+            "peak_d": 0.0016282406844852493,
+            "original_d": 0.003501107215400645
+          },
+          {
+            "first": 122.65625,
+            "last": 122.8359375,
+            "samples": 24,
+            "surviving": 24,
+            "peak_start": 122.75,
+            "peak_d": 0.001669932586911671,
+            "original_d": 0.0029771692750089618
+          }
+        ],
+        "endpoint_d": -0.019166747327471922,
+        "closest_to_band": 9.537519704171625e-06
+      },
+      "without_three": {
+        "by_interval": [
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        "surviving": 15,
+        "intervals_hit": 1,
+        "new": 16,
+        "runs": [
+          {
+            "first": 122.6953125,
+            "last": 122.8046875,
+            "samples": 15,
+            "surviving": 15,
+            "peak_start": 122.75,
+            "peak_d": 0.0012727336089540797,
+            "original_d": 0.0029771692750089618
+          },
+          {
+            "first": 2476.171875,
+            "last": 2476.2890625,
+            "samples": 16,
+            "surviving": 0,
+            "peak_start": 2476.234375,
+            "peak_d": 0.0013681133709761983,
+            "original_d": -0.001106566213417537
+          }
+        ],
+        "endpoint_d": -0.019365681383194666,
+        "closest_to_band": 1.785433675427408e-05
+      },
+      "max_abs_error": 3.027189610094183e-12
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "total": 385536,
+      "original": [
+        66,
+        15,
+        46,
+        14,
+        15,
+        26,
+        8
+      ],
+      "original_endpoint": -0.017529715091207043,
+      "frequency_kHz": [
+        29.290239646140748,
+        58.130919321133206,
+        41.370431252680376
+      ],
+      "without_29": {
+        "by_interval": [
+          26,
+          0,
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        "surviving": 50,
+        "intervals_hit": 2,
+        "new": 0,
+        "runs": [
+          {
+            "first": 120.1328125,
+            "last": 120.328125,
+            "samples": 26,
+            "surviving": 26,
+            "peak_start": 120.234375,
+            "peak_d": 0.001627229922095963,
+            "original_d": 0.0035002885675110007
+          },
+          {
+            "first": 122.6484375,
+            "last": 122.828125,
+            "samples": 24,
+            "surviving": 24,
+            "peak_start": 122.7421875,
+            "peak_d": 0.0016682570958560516,
+            "original_d": 0.002976753984453684
+          }
+        ],
+        "endpoint_d": -0.01919821029589086,
+        "closest_to_band": 5.191130950320776e-06
+      },
+      "without_three": {
+        "by_interval": [
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        "surviving": 15,
+        "intervals_hit": 1,
+        "new": 16,
+        "runs": [
+          {
+            "first": 122.6875,
+            "last": 122.796875,
+            "samples": 15,
+            "surviving": 15,
+            "peak_start": 122.75,
+            "peak_d": 0.0012704068714655126,
+            "original_d": 0.002972335861327946
+          },
+          {
+            "first": 2476.1640625,
+            "last": 2476.28125,
+            "samples": 16,
+            "surviving": 0,
+            "peak_start": 2476.2265625,
+            "peak_d": 0.0013677823161947211,
+            "original_d": -0.0011077422944978932
+          }
+        ],
+        "endpoint_d": -0.019396573406654627,
+        "closest_to_band": 5.831658034082497e-06
+      },
+      "max_abs_error": 3.0156988017893127e-12
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "total": 385536,
+      "original": [
+        66,
+        15,
+        47,
+        14,
+        14,
+        26,
+        8
+      ],
+      "original_endpoint": -0.01749708970935049,
+      "frequency_kHz": [
+        29.290239646158458,
+        58.13091932112968,
+        41.370431252691034
+      ],
+      "without_29": {
+        "by_interval": [
+          25,
+          0,
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        "surviving": 49,
+        "intervals_hit": 2,
+        "new": 0,
+        "runs": [
+          {
+            "first": 120.140625,
+            "last": 120.328125,
+            "samples": 25,
+            "surviving": 25,
+            "peak_start": 120.2421875,
+            "peak_d": 0.0016282406850332554,
+            "original_d": 0.0035011072160191503
+          },
+          {
+            "first": 122.65625,
+            "last": 122.8359375,
+            "samples": 24,
+            "surviving": 24,
+            "peak_start": 122.75,
+            "peak_d": 0.0016699326119635205,
+            "original_d": 0.0029771692999883137
+          }
+        ],
+        "endpoint_d": -0.019166747558736486,
+        "closest_to_band": 9.537497201005628e-06
+      },
+      "without_three": {
+        "by_interval": [
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        "surviving": 15,
+        "intervals_hit": 1,
+        "new": 16,
+        "runs": [
+          {
+            "first": 122.6953125,
+            "last": 122.8046875,
+            "samples": 15,
+            "surviving": 15,
+            "peak_start": 122.75,
+            "peak_d": 0.0012727336340209727,
+            "original_d": 0.0029771692999883137
+          },
+          {
+            "first": 2476.171875,
+            "last": 2476.2890625,
+            "samples": 16,
+            "surviving": 0,
+            "peak_start": 2476.234375,
+            "peak_d": 0.0013681133868634343,
+            "original_d": -0.0011065661975754315
+          }
+        ],
+        "endpoint_d": -0.019365681614640806,
+        "closest_to_band": 1.7854313173692148e-05
+      },
+      "max_abs_error": 9.90951765089676e-12
+    }
+  ]
+}
