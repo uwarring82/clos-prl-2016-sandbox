@@ -73,3 +73,17 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
+
+  ed-receipt:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/study/purified-mps'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Obtain the public DFN receipt for the ED comparison
+        run: |
+          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgIGZ4Pa4wywgfCnmc6KXLgEp16XCDbUIFbjd+69pj7JACCQCSXOFumU/ulAEB/w==' | base64 --decode > note.tsq
+          openssl ts -query -in note.tsq -text
+          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
+          openssl ts -reply -in note.tsr -text
+          echo "DFN_ED_RESPONSE=$(base64 -w0 note.tsr)"
