@@ -6,7 +6,9 @@
   "spdx.org",
   "citation-file-format.github.io",
   "creativecommons.org",
-  "w3.org"
+  "w3.org",
+  "github.com",
+  "doku.tid.dfn.de"
  ],
  "filenames_like_domains": [
   "numpy.linalg",
@@ -27,10 +29,18 @@
  ],
  "emails": [],
  "path_prefixes": [],
- "tokens": [],
+ "tokens": [
+  "b7f1d7bea783d98119781ff2966b3939f9958346/",
+  "c42f4f2d834f8215e0fbdb331d3c886cbe209c96",
+  "com/uwarring82/iontrap-dynamics/blob/b7f1d7bea783d98119781ff2966b3939f9958346/legacy/clos"
+ ],
  "ipv4": [],
  "other": [
   "checkout@v4",
   "setup-python@v5"
- ]
+ ],
+ "timestamp_sha256": {
+  "notes/timestamps/2026-12-18-fig2-archive.tsq": "f2fff630b4a39e7eaa5308ded0681504220408a91ee69ede4b9710ce22f20b3e",
+  "notes/timestamps/2026-12-18-fig2-archive.tsr": "07cd91dbea0b604c4c359ad64def741832f369eb488fb37fb6ed4f848760769b"
+ }
 }
