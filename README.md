@@ -43,8 +43,7 @@ The purified matrix-product state (MPS) agrees with matched individual Fock
 trajectories within 0.000008 at three checkpoints per chain. Thermal
 convergence remains open. Raising the bond cap per spin component from
 32 to 40 changes the thermal spin trace by up to 0.0062 for four ions
-and 0.0079 for five. The next check should increase the cap at both
-0.1 and 0.05 bare periods per step while keeping the oscillator cutoffs fixed.
+and 0.0079 for five. The follow-up studies below keep the large-box cutoffs fixed.
 
 [DFN-stamped convergence follow-up](notes/2026-12-19-mps-convergence.md) ·
 [Receipt and verification](PROVENANCE.md#convergence-timestamp) ·
@@ -57,15 +56,24 @@ The cap increment from 48 to 64 still moves them by 0.002–0.003 after
 [DFN-stamped cap-96 note](notes/2026-12-19-mps-cap96.md) ·
 [Receipt and verification](PROVENANCE.md#cap-96-timestamp)
 
-Raising the cap from 64 to 96 at
-0.05 periods changes the traces by at most 0.0016 (four ions) and 0.0015
+Raising the cap from 64 to 96 at 0.05 periods changes the traces
+by at most 0.0016 (four ions) and 0.0015
 (five), down from 0.0022 and 0.0021. The five-ion difference from the
 typicality reference (up to 0.038) changes little with the cap.
 Both cap increments exceed the 0.001 self-convergence criterion.
-The [trajectory audit design](bench/methods/phase_protocol.md) specifies how
-to assess the sampling contribution to this discrepancy.
 
-The follow-up also qualifies the [original benchmarks](notes/2026-12-19-methods.md).
+[DFN-stamped trajectory audit](notes/2026-12-19-phases.md) ·
+[Comparison plot](bench/methods/results/phases/audit.png) ·
+[Design](bench/methods/phase_protocol.md) ·
+[Receipt and verification](PROVENANCE.md#trajectory-audit-timestamp)
+
+The original five-ion peak is compatible with phase sampling. In 100,000
+centered resamples of whole trajectories, 15.99% matched or exceeded that peak
+anywhere on the trace. With 16 fresh trajectories, the gap at the
+original peak time of 6.7 periods fell to 0.01349 (1.20 sampling SEs).
+The second seed leaves common numerical biases unresolved.
+
+The [earlier spectator audit](notes/2026-12-19-mps.md) also qualifies the [original benchmarks](notes/2026-12-19-methods.md).
 For the same draws at the two flagged times, the fifth-mode window changes
 the mean by less than 2 × 10⁻⁹. Sampling explains the large discrepancy in
 this comparison. The normalized square-root coordinate reproduces every

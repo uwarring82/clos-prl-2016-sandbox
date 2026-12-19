@@ -554,3 +554,32 @@ The [trajectory audit design](bench/methods/phase_protocol.md) records
 the diagnostics before analysis of the recovered columns or propagation
 of the second five-ion ensemble. The archived gaps were already known.
 The cap-96 receipt covers the original note and its manifest only.
+
+## Whole-trajectory phase audit · 19 December 2026
+
+OpenAI Codex recovered the original 80 phase trajectories from the
+archived inputs, ran 16 new five-ion trajectories and analyzed them
+under the [design](bench/methods/phase_protocol.md) at `077b0b046664`.
+The [audit](notes/2026-12-19-phases.md) at `9887bf8587a9` describes
+the numerical method, simulation limits, uncertainties, run environment
+and replay commands. It qualifies the interpretation of the original
+cap-96 note without modifying it. Code is MIT. Text, figure and
+simulation records are CC BY 4.0.
+
+### Trajectory audit timestamp
+
+A [one-time job](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50537762084/job/155938419077)
+with no repository permissions submitted the fixed [request](notes/timestamps/2026-12-19-phases.tsq).
+DFN issued the [receipt](notes/timestamps/2026-12-19-phases.tsr)
+at **2026-12-19 20:46:40 UTC**. The [verification limits](#dfn-timestamp)
+apply. Use the [convergence verification commands](#convergence-timestamp)
+with `stem=2026-12-19-phases` to check the nonce, signature, note and
+21 hashes at the receipt revision. The audit timestamp covers the
+completed study. The design has a separate earlier Git revision.
+
+CI verifies the receipt offline, checks the rendered verification link
+and tests the archived sampling statistics without repeating the large
+propagations. The scanner records the exact request and receipt hashes
+and the public link to the frozen benchmark plan. The public scan used
+supplementary local patterns because the original private configuration
+was unavailable.

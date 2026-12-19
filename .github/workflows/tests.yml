@@ -61,6 +61,9 @@ jobs:
           cap=$(git log --diff-filter=A -1 --format=%H -- notes/timestamps/2026-12-19-mps-cap96.tsr)
           test -n "$cap"
           verify_note "$cap" 2026-12-19-mps-cap96
+          phases=$(git log --diff-filter=A -1 --format=%H -- notes/timestamps/2026-12-19-phases.tsr)
+          test -n "$phases"
+          verify_note "$phases" 2026-12-19-phases
           mps=$(git log --diff-filter=A -1 --format=%H -- notes/2026-12-19-mps.md)
           test -n "$mps"
           verify_note "$mps" 2026-12-19-mps
@@ -72,7 +75,7 @@ jobs:
       - name: Check the MPS follow-up pages against their receipt revisions
         run: |
           python -I tools/build_pages.py "$RUNNER_TEMP/preview"
-          for stem in 2026-12-19-mps-convergence 2026-12-19-mps-cap96; do
+          for stem in 2026-12-19-mps-convergence 2026-12-19-mps-cap96 2026-12-19-phases; do
             receipt=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
             test -n "$receipt"
             grep -Fq "/tree/$receipt\"" "$RUNNER_TEMP/preview/notes/$stem.html"
@@ -88,17 +91,3 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
-
-  phases-receipt:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/study/mps-cap96'
-    runs-on: ubuntu-latest
-    permissions: {}
-    timeout-minutes: 3
-    steps:
-      - name: Request the DFN timestamp for the fixed 2026-12-19-phases note
-        run: |
-          printf '%s' 'MEMCAQEwMTANBglghkgBZQMEAgEFAAQgexHBNDs+I21JAUDdlBTDhDVs/OQCdVDz5zi5P4RWPx4CCCdVq7QQq1kOAQH/' | base64 --decode > note.tsq
-          openssl ts -query -in note.tsq -text
-          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
-          openssl ts -reply -in note.tsr -text
-          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"
