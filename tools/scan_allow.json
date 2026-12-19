@@ -63,7 +63,8 @@
  "other": [
   "checkout@v4",
   "setup-python@v5",
-  "setup-node@v4"
+  "setup-node@v4",
+  "rho@SZ"
  ],
  "timestamp_sha256": {
   "notes/timestamps/2026-12-19-explorer.tsq": "5d2498932b135f916465539c43ec24ad5fd04487221f2fd815b103c14fe2c122",
@@ -133,5 +134,9 @@
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
+ },
+ "julia_sha256": {
+  "bench/spin/tree/Manifest.toml": "f3fa31e46ab488671f80bab42274b4de6d930de6a05e52456ad3d8276d7e57ef",
+  "bench/spin/tree/Project.toml": "2311fbc4159832e3e3c84336a1c5bb42e2ce73288044c42cb945545bc9243348"
  }
 }

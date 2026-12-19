@@ -84,15 +84,17 @@ def draw(out, ref, traces):
                             ls="--" if k=="tree" else "-") for k in traces)
         fig.legend(handles=items, loc="upper left", bbox_to_anchor=(.05,.925),
                    ncol=len(items), frameon=False, handlelength=2.3, columnspacing=2)
-    fig, grid = plt.subplots(2, 3, figsize=(14.5,6.45), sharex="col", sharey="row",
-                             gridspec_kw={"height_ratios":[1.45,1]})
+    tree_panel = "tree" in traces
+    heights = [1.45,1,.85] if tree_panel else [1.45,1]
+    fig, grid = plt.subplots(len(heights), 3, figsize=(14.5,8.5 if tree_panel else 6.45),
+                             sharex="col", sharey="row", gridspec_kw={"height_ratios":heights})
     fig.subplots_adjust(left=.065, right=.985, bottom=.14, top=.77, hspace=.16, wspace=.105)
     fig.text(.055,.939,"One ion  /  Signed detuning test", fontsize=18, weight="bold")
     legend(fig)
     x = np.asarray(ref["x"])
     for col, key in enumerate(CASES):
-        a,b = grid[:,col]
-        for ax in (a,b):
+        a,b = grid[:2,col]
+        for ax in grid[:,col]:
             setup(ax)
             ax.set_xlim(0,13)
             ax.set_xticks([0,2,4,6,8,10,12])
@@ -102,11 +104,17 @@ def draw(out, ref, traces):
         a.plot(x,ref[key],color=INK,lw=1.6)
         for k, trace in traces.items():
             a.plot(x,trace[key], color=colors[k], lw=1.4, ls="--" if k=="tree" else "-")
-            b.plot(x,np.subtract(trace[key], ref[key]),lw=1.35,color=colors[k])
-        b.set_xlabel("Bare Rabi periods")
+            err = np.subtract(trace[key], ref[key])
+            if k=="tree":
+                grid[2,col].plot(x,err*1e6,lw=1.35,color=colors[k])
+            else:
+                b.plot(x,err,lw=1.35,color=colors[k])
+        grid[-1,col].set_xlabel("Bare Rabi periods")
     grid[0,0].set_ylabel("Spin expectation  ⟨σz⟩")
-    grid[1,0].set_ylabel("Prediction − ED")
-    fig.text(.055,.028,"Shading marks the physical range [−1, 1]. All 131 samples per trace are shown without clipping.",color=SLATE)
+    grid[1,0].set_ylabel("NIBA − ED")
+    if tree_panel:
+        grid[2,0].set_ylabel("Tree − ED  (×10⁻⁶)")
+    fig.text(.055,.031,"Shading marks the physical range [−1, 1]. All 131 samples are shown. The bottom row resolves differences on the scale of one part per million." if tree_panel else "All 131 samples are shown.",color=SLATE)
     write(fig, "signed.png")
     fig,grid=plt.subplots(2,2,figsize=(14.5,7.15), sharex="col",sharey="row",
                          gridspec_kw={"height_ratios":[1.5,1]})
@@ -114,8 +122,8 @@ def draw(out, ref, traces):
     fig.text(.055,.94,"One ion  /  Zero-detuning archive and measurements",fontsize=18,weight="bold")
     legend(fig,True)
     for col,key in enumerate(NATIVE):
-        a,b = grid[:,col]
-        for ax in (a,b):
+        a,b = grid[:2,col]
+        for ax in grid[:,col]:
             setup(ax)
             ax.set_xlim(-.34,14.95)
         a.set_title(["201 historical numerical values","100 measurements · 99 forward times"][col],

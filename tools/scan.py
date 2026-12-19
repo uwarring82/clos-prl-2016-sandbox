@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ALLOW = json.loads((ROOT / "tools" / "scan_allow.json").read_text())
 SKIP_DIRS = {".git", "__pycache__", "private-inputs", "dist", "journal", ".desk"}  # journal/.desk are internal, not published  # dist: scanned explicitly as a target
 FORBIDDEN_PREFIXES = ("journal/", ".desk/", "private-inputs/", "page/dist/")  # must never be tracked
-TEXT_EXT = {".jsonl", ".py", ".md", ".json", ".txt", ".dat", ".csv", ".cff", ".html", ".js", ".css", ".svg",
+TEXT_EXT = {".jl", ".jsonl", ".py", ".md", ".json", ".txt", ".dat", ".csv", ".cff", ".html", ".js", ".css", ".svg",
             ".yml", ".yaml", ".toml", ".sha256", ".cfg", ""}
 
 PATTERNS = {
@@ -76,6 +76,9 @@ def allowed(kind, text):
 
 def scan_text(name, text):
     hits = []
+    # Public Julia package identifiers in the two reviewed, byte-pinned files.
+    julia_pin = ALLOW.get("julia_sha256", {}).get(name)
+    julia_lock = julia_pin and hashlib.sha256(text.encode("utf-8")).hexdigest() == julia_pin
     for lineno, line in enumerate(text.splitlines(), 1):
         for kind, rx in PATTERNS.items():
             for m in rx.finditer(line):
@@ -90,6 +93,13 @@ def scan_text(name, text):
                 if (kind == "ipv6" and name.endswith(".py")
                         and line[max(m.start()-1, 0):m.end()+1] == "[::2]"):
                     continue
+                if julia_lock and kind == "long_token":
+                    if (re.fullmatch(r"[a-f0-9]{40}", t) and
+                            line in (f'project_hash = "{t}"', f'git-tree-sha1 = "{t}"')):
+                        continue
+                    if (re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", t) and
+                            re.fullmatch(r'\s*[a-zA-Z0-9_]+ = "' + t + '"', line)):
+                        continue
                 if not allowed(kind, t):
                     hits.append((name, lineno, kind, t[:60]))
     for lineno, line in enumerate(text.splitlines(), 1):
