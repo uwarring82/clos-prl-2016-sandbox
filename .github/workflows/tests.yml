@@ -83,3 +83,17 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
+
+  spin-plan-receipt:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/plan/spin-benchmarks'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Request the DFN timestamp for the fixed spin benchmark plan
+        run: |
+          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgSUWZ772MOjXj1xngRskrerG1ONwYb/RUztxJPmnl49wCCQD+xhTdtxPrZQEB/w==' | base64 --decode > note.tsq
+          openssl ts -query -in note.tsq -text
+          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
+          openssl ts -reply -in note.tsr -text
+          echo "DFN_SPIN_PLAN_RESPONSE=$(base64 -w0 note.tsr)"

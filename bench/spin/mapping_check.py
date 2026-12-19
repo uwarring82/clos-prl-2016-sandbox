@@ -6,7 +6,9 @@ Lab frame (numerics/clos_ed.py), ordinary MHz:
 With V = |up><up| + |dn><dn| (x) D, V (s+ D) V^dag = s+, the up branch keeps its bath
 untouched and the down branch sees the displaced oscillators:
     H''/h = Om/2 sx + wz/2 sz + sum_j w_j n_j
-            + |dn><dn| (x) sum_j [ w_j eta_j i(a_j^dag - a_j) + w_j eta_j^2 ].
+            + |dn><dn| (x) sum_j [ -w_j eta_j i(a_j^dag - a_j) + w_j eta_j^2 ].
+For D = exp(+i eta x), the direct transform uses sign=-1 in mapped().
+The sign=+1 control applies bath parity. Both keep the bias on the down branch.
 The initial state |up> (x) rho_thermal is unchanged by V, so the bath starts in its own
 thermal state and couples linearly through the projector S = |dn><dn|. <sz>(t) is the
 same in both frames. Influence-functional methods then need only the correlation function
