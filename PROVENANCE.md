@@ -524,3 +524,11 @@ The scan used supplementary patterns because the original private file
 was unavailable. The two existing matches on the MathJax script URL in
 `tools/build_pages.py` were reviewed against the parent. The URL and
 domain rules are unchanged.
+
+## Plan for alternative spin-dynamics methods · 19 December 2026
+
+Claude (Anthropic) wrote `notes/2026-12-19-spin-benchmark-plan.md` and
+`bench/spin/mapping_check.py` at the author's request, on branch
+`plan/spin-benchmarks` from `bcc02d3`. The check compares the pinned dense
+solver with an independently built spin–boson form; no benchmark of the
+proposed methods has been run.

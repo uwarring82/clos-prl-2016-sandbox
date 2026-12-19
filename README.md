@@ -54,6 +54,12 @@ small boxes agree with dense ED within 0.0017 (four ions) and 0.0008
 The cap increment from 48 to 64 still moves them by 0.002–0.003 after
 9 periods, below 5 × 10⁻⁴ before 6.5.
 
+[Plan for alternative spin-dynamics methods](notes/2026-12-19-spin-benchmark-plan.md):
+an exact map to a spin–boson form, checked against dense ED to 10⁻¹²
+for one ion, lets influence-functional and tree tensor-network methods
+be tested against the same references. Pass criteria are fixed before
+any run.
+
 The follow-up also qualifies the [original benchmarks](notes/2026-12-19-methods.md).
 For the same draws at the two flagged times, the fifth-mode window changes
 the mean by less than 2 × 10⁻⁹. Sampling explains the large discrepancy in
