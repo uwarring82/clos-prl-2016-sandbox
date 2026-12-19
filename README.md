@@ -19,6 +19,7 @@ three ions, exports and the higher-cutoff calculation.
 ## Repository layout
 
 - `numerics/`: pinned copy of the reproduction code (see PROVENANCE.md). Accuracy reference for benchmarks: dense ED, not the paper.
+- [Frozen two-ion prediction](notes/2026-12-19-spin-result.md) · Adding the early information ratio reduced held-out error by 1.13%, below the prespecified threshold. [Plan](notes/2026-12-19-spin-plan.md) · [Forecasts](notes/2026-12-19-spin-lock.md) · [Handoff](notes/2026-12-19-spin-handoff.md)
 - [Spin–mode correlation network](notes/spin-mode-network.md) · A thought experiment on what a time-dependent graph can reveal during a spin revival.
 - `notes/`: plans and brainstorms. `experiments/`, `bench/`: new work.
 - Source project: "clos-prl-2016" on the University of Freiburg GitLab (sign-in required).

@@ -10,6 +10,21 @@
 - 1ion_wz0_num_nc20.dat and old_{1,2,3}ion_nums.txt: the group's 2015/16 numerics (Fock cutoff nc=20 for the Fig. 2 trace) used as comparison references by the source project. Not output of the new ED code in this repository.
 - Rights: published figure data from the PRL; the licence statement for these files is in README.md (CC BY 4.0 as offered by the author, to be confirmed by the rights holders where they differ).
 
+## Two-ion prediction study · 19 December 2026
+
+OpenAI Codex prepared a [prospective protocol](notes/2026-12-19-spin-plan.md)
+at `264672367e28`, a [forecast lock](notes/2026-12-19-spin-lock.md) at
+`5a8086ed78a2` and the [scored result](notes/2026-12-19-spin-result.md).
+All three have separate DFN requests, replies and manifests. The study
+uses the complex Hamiltonian and presets from `7309e8d`. Its deterministic
+training and evaluation grid excludes the original exploratory scan.
+See [replay instructions](results/spin-prediction/README.md). Code is MIT,
+new results and notes CC BY 4.0. The scanner accepted each timestamp by
+path and SHA-256. Supplementary local patterns were used because the
+original private file was unavailable. The receipts demonstrate existence
+of digests by issuance. The committed order and calculation record are
+separate evidence for the temporal design.
+
 ## Changes after the pin
 - bench/harness.py: first draft by an AI model (a university-hosted GPT-class chat model, build job 2026-12-18 10:55), reviewed and run by Claude Sonnet 5.5; sha256 prefix 49faab4e. Spec: fixed physics w1=0.724 MHz, eta1=0.54, Om=0.73 MHz, wz=0, nbar=0.8, mode frequencies and amplitudes from numerics/chain.py for every N (a solver benchmark, not a reproduction of the paper's N-dependent parameters).
 - bench/results.md and results.jsonl: first run 2026-12-18, N=1,2, nc=6,10, Mac (arm64), `python -I bench/harness.py --N 1 2 --nc 6 10 --methods mf_exact mf_sampled`. Peak MiB is the whole subprocess (about 68 MiB is the Python+numpy baseline). Matrix-free is 10^3 to 10^4 times slower than dense at these small dimensions (Python loop over times and Fock states); error against dense ED: exact mode <= 5e-6 (omitted probability cutoff 1e-6), sampled mode (R=20) 0.06-0.24.
