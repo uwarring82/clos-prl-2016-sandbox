@@ -73,3 +73,17 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
+
+  convergence-receipt:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/study/mps-convergence'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Request a DFN receipt for the unmodified convergence note at 11aa654
+        run: |
+          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgUd0Yvq2rfY1X2+S1TOBkA5QpE9nDigLIA00/AeC4cAUCCQDVpp9sqjb4OAEB/w==' | base64 --decode > note.tsq
+          openssl ts -query -in note.tsq -text
+          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
+          openssl ts -reply -in note.tsr -text
+          echo "DFN_CONV_RESPONSE=$(base64 -w0 note.tsr)"
