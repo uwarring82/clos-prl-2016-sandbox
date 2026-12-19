@@ -1,5 +1,7 @@
 # clos-prl-2016-sandbox
 
+**Public review site: [uwarring82.github.io/clos-prl-2016-sandbox](https://uwarring82.github.io/clos-prl-2016-sandbox/)** · the [spin–mode explorer](https://uwarring82.github.io/clos-prl-2016-sandbox/explorer/) and every lab note, rebuilt from `main` on each push by [`tools/build_pages.py`](tools/build_pages.py). Comments are welcome as GitHub issues.
+
 [Research handoff](HANDOFF.md) · [Two-detuning test](notes/2026-12-18-transfer.md) · [Variance residuals](notes/2026-12-18-residual.md) · [Missed reversals](notes/2026-12-18-reversal.md) · [Start-phase scan](notes/2026-12-18-phase.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
 
 [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)

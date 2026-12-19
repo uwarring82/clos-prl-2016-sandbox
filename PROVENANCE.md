@@ -435,3 +435,12 @@ the rebuilt offline file. Verify with
 The two earlier notes verify at their original revisions. The scanner
 allowlist includes GitHub source links, the Node setup action and the
 exact timestamp digests. The original private patterns were unavailable.
+
+## Public review site · 19 December 2026
+
+`tools/build_pages.py` and `.github/workflows/pages.yml` were written by Claude
+(Anthropic) at the author's request after the consolidation of PRs #2–#18 into
+`main`. The workflow rebuilds `explorer/index.html` and refuses to publish if it
+differs from the committed file, then renders every note under `notes/` to HTML
+and deploys to GitHub Pages. Notes link to code and data at the exact commit the
+site was built from. The rendering changes no note, manifest or timestamp file.
