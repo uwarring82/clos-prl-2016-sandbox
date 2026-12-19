@@ -524,3 +524,10 @@ The scan used supplementary patterns because the original private file
 was unavailable. The two existing matches on the MathJax script URL in
 `tools/build_pages.py` were reviewed against the parent. The URL and
 domain rules are unchanged.
+
+## MPS at bond cap 96 · 19 December 2026
+
+Claude (Anthropic) ran `bench/methods/run_mps.py` unchanged from `bcc02d3`
+at cap 96 with two substeps for four and five ions, and wrote
+`bench/methods/mps_cap96.py` and `notes/2026-12-19-mps-cap96.md` at the
+author's request. No earlier note, record or timestamp changes.
