@@ -574,3 +574,31 @@ offline and verifies the link in the rendered plan. The scan allowlist
 records the two timestamp digests, the plan and timestamp path stems,
 and the two package documentation hosts. The original private patterns
 were unavailable, so the scan used supplementary local patterns.
+
+## One-ion method benchmarks · 19 December 2026
+
+OpenAI Codex executed the [frozen protocol](notes/2026-12-19-spin-benchmark-plan.md)
+on a shared cloud host and prepared the [stage-0 report](notes/2026-12-19-spin-one.md)
+for human review. See the [reproduction guide](bench/spin/README.md).
+The underlying records are in `8fcb7ead14c0` (NIBA and reference controls),
+`4e595d9bfe12` (Julia tree and common scores) and `9b390df25a8f`
+(OQuPy, partial records, resource stops and diagnostics). The method-specific
+settings were written locally before each candidate evaluation. The
+short-window OQuPy diagnostics and higher-memory retries followed the
+initial resource stops. Only local compute was used for the numerical
+results. Repository automation checks the records and the rendered links.
+
+DFN granted the [request](notes/timestamps/2026-12-19-spin-one.tsq) at
+**2026-12-19 19:49:05 UTC**. The [receipt](notes/timestamps/2026-12-19-spin-one.tsr)
+and 91 hashes can be verified at the receipt revision using
+`python -I tools/verify_notes.py 2026-12-19-spin-one`. Only the fixed query
+was submitted. The [verification limits](#dfn-timestamp) apply.
+
+The scanner reads Julia files as text. It recognizes package identifiers
+and tree hashes only on matching metadata lines in two byte-pinned
+Julia package files. The added exceptions also cover the public method
+reference host, relative protocol path, a matrix product expression
+and exact timestamp paths and digests. The changed files were screened
+with supplementary patterns because the original private patterns were
+unavailable. The original software dependencies retain their own licences.
+New code is MIT. The new notes, plots and derived data use CC BY 4.0.

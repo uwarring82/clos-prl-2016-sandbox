@@ -54,6 +54,16 @@ small boxes agree with dense ED within 0.0017 (four ions) and 0.0008
 The cap increment from 48 to 64 still moves them by 0.002–0.003 after
 9 periods, below 5 × 10⁻⁴ before 6.5.
 
+[One-ion benchmark results](notes/2026-12-19-spin-one.md) ·
+[Traces and residuals](bench/spin/results/stage0/signed.png) ·
+[Native archive and measurements](bench/spin/results/stage0/native.png) ·
+[Code and records](bench/spin/README.md)
+
+Julia tree TDVP agreed with dense ED within 1.37 × 10⁻⁶ at all three
+detunings. NIBA failed at every detuning. Full-memory TEMPO and PT-TEMPO
+ran out of their assigned memory before the full trace was available.
+The measurement residual remained about 0.160 RMS for the nominal model.
+
 [Spin benchmark plan](notes/2026-12-19-spin-benchmark-plan.md) ·
 [DFN receipt and verification](PROVENANCE.md#spin-benchmark-protocol-freeze)
 
