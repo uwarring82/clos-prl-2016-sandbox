@@ -479,3 +479,14 @@ paths and their digests, plus the author's existing Pages host in the
 README. The changed files were screened using supplementary
 local patterns because the private scanner configuration was unavailable.
 New code is MIT. New text, figures and numerical results are CC BY 4.0.
+
+## MPS convergence follow-up and archived review · 19 December 2026
+
+Claude (Anthropic) ran `bench/methods/run_mps.py` unchanged from `e40ae08`
+at caps 48 and 64 (one and two substeps) and cap 40 (two substeps), plus two
+small-box settings, and wrote `bench/methods/mps_convergence.py` and
+`notes/2026-12-19-mps-convergence.md` at the author's request. The folder
+`review/2026-12-19-independent/` archives the independent review of
+`concept/spin-mode-network` at `7309e8d`: the review text exported from
+Claude Docs and the scripts and outputs behind it, with repository-relative
+paths. No earlier note, record or timestamp changes.

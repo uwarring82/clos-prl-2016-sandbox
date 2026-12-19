@@ -30,7 +30,8 @@ is still rising at both times. All network values come from the simulation.
 
 [Guide and export conventions](explorer/README.md) ·
 [Review of the original branch](notes/2026-12-19-review.md) ·
-[Corrections and verification](notes/2026-12-19-explorer.md)
+[Corrections and verification](notes/2026-12-19-explorer.md) ·
+[Independent review files](review/2026-12-19-independent/README.md)
 
 ## Four- and five-ion dynamics
 
@@ -44,6 +45,13 @@ convergence remains open. Raising the bond cap per spin component from
 32 to 40 changes the thermal spin trace by up to 0.0062 for four ions
 and 0.0079 for five. The next check should increase the cap at both
 0.1 and 0.05 bare periods per step while keeping the oscillator cutoffs fixed.
+
+[Convergence follow-up](notes/2026-12-19-mps-convergence.md) ·
+[Change plot](bench/methods/results/mps/convergence.png): at cap 64 the
+small boxes agree with dense ED within 0.0017 (four ions) and 0.0008
+(five), and halving the step changes the large-box traces by at most 0.0010.
+The cap increment from 48 to 64 still moves them by 0.002–0.003 after
+9 periods, below 5 × 10⁻⁴ before 6.5.
 
 The follow-up also qualifies the [original benchmarks](notes/2026-12-19-methods.md).
 For the same draws at the two flagged times, the fifth-mode window changes
