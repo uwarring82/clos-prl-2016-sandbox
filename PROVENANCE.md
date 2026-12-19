@@ -532,3 +532,45 @@ Claude (Anthropic) wrote `notes/2026-12-19-spin-benchmark-plan.md` and
 `plan/spin-benchmarks` from `bcc02d3`. The check compares the pinned dense
 solver with an independently built spin–boson form; no benchmark of the
 proposed methods has been run.
+
+### Spin benchmark protocol freeze
+
+OpenAI Codex revised the draft at `fa10b22799c1` for the author's full
+one-ion comparison and Julia choice. The [frozen protocol](notes/2026-12-19-spin-benchmark-plan.md)
+at `5005cc0e958b` adopts the suggested ±0.700 MHz for one and two ions.
+The archived ±0.500 MHz check remains unchanged. Only the module
+docstring of the mapping script changed to distinguish bath parity from
+the sign of detuning. The executable syntax tree was checked against
+the draft. No candidate benchmark or new reference simulation was run
+for this revision.
+
+The protocol specifies a 0.003 accuracy target. The last MPS cap
+increment informs investigation of the reference. It cannot raise
+the accuracy target. The measured and retrospective residuals are
+reported separately. The complete native time grids were checked
+before the freeze. The nominal predictions at ±0.700 MHz remain to be
+computed.
+
+DFN granted the [request](notes/timestamps/2026-12-19-spin-benchmark-plan.tsq)
+at **2026-12-19 19:11:05 UTC**. The [signed receipt](notes/timestamps/2026-12-19-spin-benchmark-plan.tsr)
+establishes existence of the plan digest by issuance. It cannot certify
+the order of execution elsewhere. The [verification limits](#dfn-timestamp)
+apply. To verify the receipt, nonce, plan digest and all 19 input hashes,
+use a checkout with full history.
+
+```sh
+set -eu
+stem=2026-12-19-spin-benchmark-plan
+rev=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
+test -n "$rev"
+dir=$(mktemp -d)
+git worktree add --detach "$dir" "$rev"
+python -I "$dir/tools/verify_notes.py" "$stem"
+git worktree remove "$dir"
+```
+
+A one-time job sent the fixed timestamp query. CI checks the receipt
+offline and verifies the link in the rendered plan. The scan allowlist
+records the two timestamp digests, the plan and timestamp path stems,
+and the two package documentation hosts. The original private patterns
+were unavailable, so the scan used supplementary local patterns.

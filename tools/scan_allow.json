@@ -125,7 +125,9 @@
   "notes/timestamps/2026-12-19-mps.tsq": "ccec92f700595c48ae2bd3af7975b960b5fc8450e0f7002e062fe2ace658e736",
   "notes/timestamps/2026-12-19-mps.tsr": "7b9d45d38f89535de522c3158f974b96811a323e3823ea65322235646024c8e3",
   "notes/timestamps/2026-12-19-mps-convergence.tsq": "fe23c95f2dc6ca0e4eb39e3fc8f29e4c91693813eaa4626643d7781c15a65f3f",
-  "notes/timestamps/2026-12-19-mps-convergence.tsr": "a77675a1f9de22cd17f2074c212272177dc66125db5fdf9097d0ab9e27e03e37"
+  "notes/timestamps/2026-12-19-mps-convergence.tsr": "a77675a1f9de22cd17f2074c212272177dc66125db5fdf9097d0ab9e27e03e37",
+  "notes/timestamps/2026-12-19-spin-benchmark-plan.tsq": "700213310cb9c3c108819b39c6c86c9236eb79e3b4d42909e1e28c3651f7b8f1",
+  "notes/timestamps/2026-12-19-spin-benchmark-plan.tsr": "44d13e554ef3e400ceb9f510844bb4cf0d584cf5efbcae411e11bd3726bb4d44"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"

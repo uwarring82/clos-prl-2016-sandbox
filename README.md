@@ -55,6 +55,8 @@ The cap increment from 48 to 64 still moves them by 0.002–0.003 after
 9 periods, below 5 × 10⁻⁴ before 6.5.
 
 [Spin benchmark plan](notes/2026-12-19-spin-benchmark-plan.md) ·
+[DFN receipt and verification](PROVENANCE.md#spin-benchmark-protocol-freeze)
+
 The one-ion study includes the full numerical archive and measured trace
 at zero detuning. Test the sign convention at ±0.700 MHz for one and two
 ions against separate dense references. The tree implementation uses Julia
