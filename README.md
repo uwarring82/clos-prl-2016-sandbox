@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Five-ion comparison](results/population/population.png)
+[Research handoff](HANDOFF.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Scaling plot](results/scaling/scaling.png)
 
 Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401:
 effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
@@ -104,6 +104,25 @@ unidentified.
 ```sh
 python -I tools/verify_notes.py 2026-12-18-population
 python -I experiments/population_plot.py new-plot.png
+```
+
+## How much does the population convention affect Fig. 4(b)?
+
+With the original 51 symbols at effective dimension up to 25, the
+pooled power-law exponent changes from 0.533 to 0.548 when the five-ion
+extrapolation uses ordinary thermal probabilities. A common slope with
+a separate intercept per ion count gives exponents near 0.21 in both
+cases. All points above 25 are five-ion observations. These are
+descriptive checks of the authors’ arXiv v2 figure.
+
+[DFN-stamped note](notes/2026-12-18-scaling.md) ·
+[Scaling plot](results/scaling/scaling.png) ·
+[58 symbols](results/scaling/fig4.json) ·
+[July comparison](results/scaling/july.json)
+
+```sh
+python -I experiments/fig4_scaling.py
+python -I tools/verify_notes.py 2026-12-18-scaling
 ```
 
 ## Disclaimers
