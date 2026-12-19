@@ -68,3 +68,12 @@ No corresponding raw trace was used for two or three ions.
 OpenAI Codex prepared this extraction on 18 December 2026. Cite the
 paper for the underlying numerical curves. The source publication
 retains its own copyright and licence.
+
+## Use and redistribution
+
+The comparison data in `figure.json` and the copy in the standalone
+HTML derive from the authors’ vector artwork. This repository makes
+no independent licence grant covering the source artwork. Cite the
+authors and retain the extraction provenance. Confirmation of any
+separate terms for redistribution of those derived curves remains open.
+The original solver caches do not use the artwork for propagation.

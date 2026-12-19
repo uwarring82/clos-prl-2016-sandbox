@@ -56,3 +56,20 @@ revision. For the earlier network manifest, check out `0364d79` in a
 separate worktree and run its verification command there. The previous
 note, timestamp, baseline preset files, digitized reference and historical
 numerics are unchanged.
+
+## 19 December 2026 · Explorer review and corrections
+
+[Consolidated assessment](notes/2026-12-19-review.md) ·
+[Correction record](notes/2026-12-19-explorer.md) ·
+[DFN request](notes/timestamps/2026-12-19-explorer.tsq) ·
+[Signed response](notes/timestamps/2026-12-19-explorer.tsr)
+
+OpenAI Codex prepared the assessment from the supplied reviews, checked the
+historical replay and made the interface, export and test changes. The ZIP
+referenced by digest in the assessment was supplied for review and stays
+outside the repository. The correction record binds the new checks and
+the rebuilt offline file. Verify with
+`python -I tools/verify_notes.py 2026-12-19-explorer` at this revision.
+The two earlier notes verify at their original revisions. The scanner
+allowlist includes GitHub source links, the Node setup action and the
+exact timestamp digests. The original private patterns were unavailable.

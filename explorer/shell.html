@@ -18,30 +18,38 @@
  </div>
 </div>
 <div class="meta"><span id="configText"></span><button id="reset">Reset preset</button></div>
+<div class="scope">
+ <span><strong>Model prediction</strong> · Bare spin–Fock basis</span>
+ <span id="cutoff"></span>
+</div>
+<div id="cutoffWarning" hidden></div>
 <div id="alert" role="alert" hidden></div>
 <section class="instrument" id="instrument">
  <div class="visual">
   <div class="switch" id="views" role="group" aria-label="Network view">
-   <button id="correlate" aria-pressed="true">Correlations</button><button id="entangle" aria-pressed="false">Entanglement</button><button id="current" aria-pressed="false"><span class="long">Probability </span>Currents</button>
+   <button id="correlate" aria-pressed="true">Correlations</button><button id="entangle" aria-pressed="false">Entanglement</button><button id="current" aria-pressed="false"><span class="long">Transition </span>Currents</button>
   </div>
   <div id="graph" role="img"></div>
   <div id="graphKey"></div>
+  <div id="graphNote"></div>
  </div>
  <div class="values">
   <div class="cap" id="tableTitle">Mutual information</div>
   <div id="summary"></div>
   <div id="rows"></div>
   <div id="foot"></div>
+  <div id="deff" hidden></div>
  </div>
  <section class="trace">
   <div class="tracehead">
    <h2>Spin trace <span>⟨σ<sub>z</sub>⟩</span></h2>
-   <div class="legend"><span><i></i> Model <b id="modelZ"></b></span><label><input id="overlay" type="checkbox" checked><i></i> Fig. 2(a) <b id="refZ"></b></label></div>
+   <div class="legend"><span><i></i> Model <b id="modelZ"></b></span><label><input id="overlay" type="checkbox" checked><i></i> Fig. 2(a) ED <b id="refZ"></b></label><span id="difference">Model − ED <b id="residual"></b></span></div>
    <div class="compare"><button id="revival">Compare revival</button><button id="pin">Pin time</button></div>
   </div>
+  <div class="traceNote">Fig. 2(a) shows the digitized exact-diagonalization (ED) line at zero detuning. Only the model supplies the graph.</div>
   <div id="plot" role="slider" tabindex="0" aria-label="Time in bare Rabi periods" aria-valuemin="0"></div>
   <div id="entStrip" hidden>
-   <div class="striphead"><strong>Spin vs all modes</strong>
+   <div class="striphead"><strong>Spin vs all modes · bipartite</strong>
     <span><i></i> Log negativity</span><span><i class="band"></i> <span id="formationKey">Formation bounds</span></span>
    </div>
    <div id="entPlot" role="img" aria-label="Logarithmic negativity and lower and upper bounds on entanglement of formation over the same time range"></div>
@@ -57,7 +65,7 @@
   <div class="subline"><span>Drag the cursor or use ← → to step.</span><span id="status" role="status"></span></div>
  </section>
 </section>
-<footer><span>Fig. 2(a) shows the digitized numerical curve from <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Clos et al., arXiv v2</a>. Network values come from the model.</span><span id="cutoff"></span></footer>
+<footer><span>Fig. 2(a) reference from <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Clos et al., arXiv v2</a>. Experimental points are excluded.</span><a href="https://doi.org/10.1103/PhysRevLett.117.170401" target="_blank" rel="noopener">Phys. Rev. Lett. 117, 170401</a></footer>
 </main>
 <dialog id="settings"><form id="form">
  <div class="head"><h2>Model parameters</h2><button type="button" class="close" aria-label="Close">×</button></div>
@@ -80,23 +88,25 @@
 </form></dialog>
 <dialog id="method"><div class="head"><h2>Reading the explorer</h2><button class="close" aria-label="Close methods">×</button></div>
 <h3>Trace and time</h3>
-<p>Drag on the plot, step with the arrow keys or play the model. Pin one sample to keep a second cursor and compare values at two times. Compare revival pins the rising side at 2.95 τ<sub>S</sub> and selects the falling side at 3.00 τ<sub>S</sub> in the two-ion preset. Their spin projections nearly coincide. Swap the times to inspect the two networks. The cursor snaps to simulated samples.</p>
-<p>The orange line follows the authors’ <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Fig. 2(a)</a> numerical artwork, digitized from the arXiv v2 PDF. The paper’s measured dots are excluded. It stays fixed at zero detuning for each ion count. The comparison uses the same normalized time t/τ<sub>S</sub>, where τ<sub>S</sub> = 2π/Ω. The clock in µs uses the model drive. Only the model supplies density matrices.</p>
+<p>Drag on the plot, step with the arrow keys or play the model. Pin one sample to keep a second cursor and compare values at two times. Compare revival pins the rising side at 2.95 τ<sub>S</sub> and selects the falling side at 3.00 τ<sub>S</sub> in the two-ion preset. Their spin projections nearly coincide around a model maximum near 2.977 periods. Compare the opposing channel currents. The reference line is rising at both times. Changing parameters may move the maximum. Swap the times to inspect the two networks. The cursor snaps to simulated samples.</p>
+<p>The orange line follows the authors’ <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Fig. 2(a)</a> numerical artwork, digitized from the arXiv v2 PDF. The paper’s measured dots are excluded. It stays fixed at zero detuning for each ion count. The comparison uses the same normalized time t/τ<sub>S</sub>, where τ<sub>S</sub> = 2π/Ω. The clock in µs uses the model drive. Model − ED subtracts the linearly interpolated reference from the model at this cursor position. Even an exact match in spin projection cannot identify a joint state. Both time and the sign of the initial spin matter when comparing custom settings.</p>
 <h3>Correlations · bits</h3>
 <p>A spoke joins the spin and a mode. An arc joins two modes. Width scales with √I on a fixed scale. I(A:B) = S(A) + S(B) − S(AB) uses base-2 von Neumann entropies after tracing the mixed state. Both classical and quantum correlations contribute. An arc alone establishes neither direct coupling nor entanglement.</p>
-<p>For spokes wⱼ = I(spin:j), N<sub>corr</sub> = (Σwⱼ)² / Σwⱼ² measures their spread. It is undefined below 10⁻⁹ bit of total spoke weight. I(spin:all) includes correlations visible only jointly and need not equal the sum of spokes. D<sub>eff</sub> follows Eq. (5) with the model’s own eigenbasis and normalized mixture. It is fixed during each run and can depend on basis choices in degenerate subspaces.</p>
+<p>With wⱼ = I(spin:j), the effective MI spoke count N<sub>corr</sub> = (Σwⱼ)² / Σwⱼ² measures evenness. Two equally weak spokes count as two, just like equally strong spokes. We leave the count undefined for a sum ≤ 10⁻⁹ bit. I(spin:all) includes correlations visible only jointly and need not equal the sum of spokes. D<sub>eff</sub> follows Eq. (5) with the model’s own eigenbasis and normalized mixture. It is fixed during each run and can depend on basis choices in degenerate subspaces. A single resolved spoke gives N<sub>corr</sub> = 1 even when several energy eigenstates participate. No general relationship to equilibration has been established.</p>
 <h3>Entanglement of the simulated state</h3>
-<p>Choose <b>Entanglement</b> to weight each edge by logarithmic negativity E<sub>N</sub> = log₂ ‖ρ<sup>T<sub>A</sub></sup>‖₁. Trace out all other subsystems first, then partially transpose one member of the pair. A resolved positive value certifies entanglement in the truncated model. Zero can miss entanglement with positive partial transpose. Entanglement is one form of nonclassical correlation.</p>
-<p>The second plot uses the spin versus all modes together. The teal curve gives E<sub>N</sub> for that partition. In general, pairwise weights cannot be summed to recover it. The shaded interval bounds entanglement of formation E<sub>F</sub> in ebits. E<sub>N</sub> is a separate quantity and may fall outside this interval. The band represents mathematical bounds within the model. It excludes measurement uncertainty and cutoff error. The numerical interval is rounded outwards.</p>
+<p>Choose <b>Entanglement</b> to weight each edge by logarithmic negativity E<sub>N</sub> = log₂ ‖ρ<sup>T<sub>A</sub></sup>‖₁. Trace out all other subsystems first, then partially transpose one member of the pair. A resolved positive value certifies entanglement in the truncated model. An unresolved signal leaves separability open. Even an exactly positive partial transpose can miss entanglement in 2 × 4 and larger spin–mode systems. Entanglement is one form of nonclassical correlation.</p>
+<p>The second plot uses the spin versus all modes together. This bipartition cannot certify genuine multipartite entanglement. For example, a GHZ state has unit joint log negativity and zero pairwise values. So does a mixture of two oppositely phased Bell states of the spin and mode 1 with equal weights and orthogonal labels in mode 2, which is separable across mode 2 versus the rest. The teal curve gives E<sub>N</sub> for that partition. In general, pairwise weights cannot be summed to recover it. The shaded interval bounds entanglement of formation E<sub>F</sub> in ebits. E<sub>N</sub> is a separate quantity and may fall outside this interval. The band represents mathematical bounds within the model. It excludes measurement uncertainty and cutoff error. Readouts round the interval outwards. Overlapping intervals cannot order the two formation values. An equal mixture of |00⟩ and |11⟩ has one bit of mutual information and zero entanglement. Decomposing that same state into Bell states gives an upper bound of one ebit.</p>
 <p>E<sub>F</sub> minimizes the average spin entropy over all pure-state ensembles of the joint state. We use the propagated thermal Fock ensemble for an upper bound and the marginal entropies as caps. The lower bound is the maximum of zero, S(spin) − S(total), S(modes) − S(total) and h₂((1 − √(1 − x²))/2), where x = 2<sup>E<sub>N</sub></sup> − 1 and h₂ is binary entropy. With every initial occupation set to zero the joint state is pure, so E<sub>F</sub> equals the spin entropy exactly.</p>
-<p>Edge width scales with √E<sub>N</sub> on a fixed scale within this view. The edge and display threshold for E<sub>N</sub> is 10⁻⁹. Values below it are shown as zero. Smaller resolved values use scientific notation. Gaps in custom traces mark samples awaiting calculation. In Export select Calculate all snapshots to fill the gaps. Check sensitivity to the Fock cutoff before interpreting weak edges.</p>
+<p>Edge width scales with √E<sub>N</sub> on a fixed scale within this view. The edge and display threshold for E<sub>N</sub> is 10⁻⁹. Below-threshold pairs have a dashed link and a “&lt;” readout. The dash “—” means unavailable. Values smaller than 10⁻¹² in the entanglement calculation are suppressed as numerical noise. Neither threshold is an error bound. Gaps in custom traces mark samples awaiting calculation. In Export select Calculate all snapshots to fill the gaps. Check sensitivity to the Fock cutoff before interpreting weak edges.</p>
 <p><a href="https://arxiv.org/abs/quant-ph/0102117" target="_blank" rel="noopener">Vidal &amp; Werner</a> · <a href="https://arxiv.org/pdf/quant-ph/0511155#page=3" target="_blank" rel="noopener">Chen et al., Eq. (13)</a> · <a href="https://arxiv.org/abs/1203.4719" target="_blank" rel="noopener">Carlen &amp; Lieb</a></p>
-<h3>Probability currents · µs⁻¹</h3>
-<p>Each marker names the modes whose occupations change in a spin flip. The carrier changes none. Joint changes count once. Arrows toward the spin increase P↑ and arrows away decrease it. They show signed contributions to spin population, without implying spatial particle or energy flow. Width scales with √(|J| / (Ω/2)). The central ring shows P↑ in all three views. The central value is ⟨σ<sub>z</sub>⟩. Bars use a 2-bit scale for correlations, 1 for logarithmic negativity and ±Ω/2 for currents, clipping at those limits. The table displays rounded values. Exports retain numerical precision.</p>
-<p>In the spin–Fock basis J = (2/ℏ) Im(H<sub>xy</sub> ρ<sub>yx</sub>) for x spin up and y spin down. Summing channels gives dP↑/dt = ½ d⟨σ<sub>z</sub>⟩/dt. Opposing currents may cancel. A vanishing net slope does not imply decoupling.</p>
+<h3>Transition-channel currents · µs⁻¹</h3>
+<p>Each marker names the modes whose occupations change in a spin flip. The carrier changes none. Joint changes count once. Arrows toward the spin increase P↑ and arrows away decrease it. They show signed contributions to spin population, without implying spatial particle or energy flow. Width scales with √(|J| / (Ω/2)). The central ring shows P↑ in all three views. The central value is ⟨σ<sub>z</sub>⟩. Bar scales are 2 bits for mutual information, 1 for log negativity and ±Ω/2 for currents. An orange tick indicates clipping. The network hides currents with |J| below 10⁻¹⁰ µs⁻¹ and dashes correlations below 10⁻¹⁰ bit. The table displays rounded values. Exports retain numerical precision.</p>
+<p>In the spin–Fock basis J = (2/ℏ) Im(H<sub>xy</sub> ρ<sub>yx</sub>) for x spin up and y spin down. Summing channels gives dP↑/dt = ½ d⟨σ<sub>z</sub>⟩/dt. Opposing currents may cancel. At a turning point the net slope vanishes even with active channels. Pairwise marginals can miss the phase needed to compute the slope. For instance, (|↑,0,0⟩ ± i|↓,1,1⟩)/√2 give identical pair marginals and opposite slopes for a nonzero real flip element.</p>
+<h3>What depends on the basis?</h3>
+<p>All panels use internal spin and bare vibrational modes. A spin-conditioned displacement changes this partition when the transformed factors are read as dressed subsystems. In the ideal polaron representation the spin flip is carrier-only, yet the same spin projection and total current are preserved. Mode rankings and individual channels refer to the displayed choice of subsystems.</p>
 <h3>Model and resolution</h3>
-<p>The simulation uses Eqs. (1–2), Table III calibrations and the sandbox’s equal-mass end-ion mode approximation. ηⱼ = 0.54 bⱼ √(ω₁/ωⱼ). The model uses ⟨σ<sub>z</sub>⟩ = +1 initially, matching the plotted curve and sandbox, with independent thermal modes. The optical preparation is described as ↓ in the paper. Reversing the spin labels also reverses the sign convention for detuning. Displacements are computed with 30 extra Fock levels then projected. The cutoff includes n = 0 through n<sub>c</sub>. Retained weight refers to the initial preparation only.</p>
-<p>Default cutoffs for 1, 2 and 3 ions are 20, 20 and 6. Table II lists 20, 20 and 11. The three-ion model is an interactive approximation. At 1, 3, 6.5 and 13 periods, raising its cutoff to 11 changed the spin projection by up to 0.0086, a pairwise mutual information by 0.0018 bits and a channel current by 0.029 µs⁻¹. These four comparisons do not bound errors elsewhere. The historical plotting inputs are incompletely known. The default models are independent predictions, and the reference and simulation can visibly differ. Increase time sampling and compare cutoffs before interpreting small features.</p>
+<p>Presets use Eqs. (1–2), Table III calibrations and the equal-mass end-ion mode approximation. ηⱼ = 0.54 bⱼ √(ω₁/ωⱼ). The model uses ⟨σ<sub>z</sub>⟩ = +1 initially, matching the plotted curve and sandbox, with independent thermal modes. The optical preparation is described as ↓ in the paper. Reversing the spin labels also reverses the sign convention for detuning. Displacements are computed with 30 extra Fock levels then projected. The cutoff includes n = 0 through n<sub>c</sub>. Each initial thermal distribution is renormalized inside that cutoff. Retained weight refers to the initial preparation only.</p>
+<p>Default cutoffs for 1, 2 and 3 ions are 20, 20 and 6. Table II lists 20, 20 and 11. The three-ion model is an interactive approximation. At 1, 3, 6.5 and 13 periods, raising its cutoff to 11 changed the spin projection by up to 0.0086, a pairwise mutual information by 0.0018 bits and a channel current by 0.029 µs⁻¹. These four comparisons do not bound errors elsewhere. The original plotting inputs remain uncertain. A <a href="https://github.com/uwarring82/clos-prl-2016-sandbox/pull/2" target="_blank" rel="noopener">one-ion archive replay</a> uses a finite displacement at cutoff 10 and inferred settings. It is a separate calculation. The default models are independent predictions, and the reference and simulation can visibly differ. Increase time sampling and compare cutoffs before interpreting small features.</p>
 <p>Preset frames come from the complex SciPy solver. Parameter changes run a real-basis eigensolver on this device. Larger custom bases can take seconds per frame. Quick cutoff changes the truncation explicitly. Export includes settings and available samples.</p>
 <p><a href="https://doi.org/10.1103/PhysRevLett.117.170401" target="_blank" rel="noopener">Clos et al. (2016)</a> · <a href="https://arxiv.org/pdf/1508.07041#page=2" target="_blank" rel="noopener">Valdez et al., network disparity</a> · <a href="https://arxiv.org/pdf/1607.01331#page=2" target="_blank" rel="noopener">Schumacher et al., currents</a></p>
 </dialog>

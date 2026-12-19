@@ -13,14 +13,16 @@ Open the loopback address on that computer in a browser.
 1. Select **2 ions** and **Compare revival**. The pin is at 2.95 bare
    periods and the cursor is at 3.00. These grid points nearly coincide in
    spin polarization. The numbers in brown belong to the pin.
-2. Select **Probability currents**. The net spin-up probability current
-   changes sign. Compare the carrier with the mode 2 contribution. A
+2. Select **Currents**. The samples bracket a simulated maximum near
+   2.977 periods. Compare the falling carrier term with the negative
+   contribution from transitions changing only mode 2. A
    joint flip appears once under the full set of changed modes.
 3. **Swap times** interchanges the pin and cursor. Drag the plot, step with
    arrow keys, use the slider or play. The cursor snaps to samples. Pinning
    preserves a second time within the same simulation.
-4. Switch to **Correlations** to compare spokes, outer arcs, the effective
-   number of correlated modes and spin information shared with all modes.
+4. Switch to **Correlations** to compare spokes, outer arcs, the evenness
+   of spin–mode MI and the joint information shared with all modes. The
+   separate Eq. (5) value counts energy participation for the entire run.
    The central number is the spin projection. The gold ring is the spin-up
    probability. [Definitions and counterexample](../notes/spin-mode-network.md).
 5. At 3.00 periods, switch to **Entanglement**. The spin shares more
@@ -35,14 +37,23 @@ the [digitized ED artwork](FIGURE.md) in the author's version of
 [Fig. 2(a)](https://arxiv.org/pdf/1509.07712#page=3). Each ion count has
 a fixed reference from 0 to 13 periods. Spin measurements cannot determine
 the individual edges, entanglement or currents. All depend on the assumed
-joint state.
+joint state. **Model − ED** compares the spin projections at equal
+normalized time. At 3.00 periods this is about −0.06842 for two ions.
+The reference is rising at both comparison times. Both the bitmask
+currents and subsystem diagnostics use the bare spin–Fock basis.
+A spin-conditioned displacement can change the subsystem assignment
+while preserving the spin projection. See the [scientific review](../notes/2026-12-19-review.md)
+and [regression tests](test_review.py).
 
 ## What the entanglement view can establish
 
 Each edge uses the base-2 logarithm of the trace norm after partial
 transpose of a reduced pair. A positive value certifies entanglement
-in the finite model. Zero can leave entanglement undetected. The display
-suppresses values below 10⁻⁹. Weak edges can also depend on the Fock cutoff.
+in the finite model. A dashed edge means unresolved. The display
+suppresses log negativities below 10⁻⁹. Even exactly zero can leave
+entanglement undetected for a spin with four or more oscillator levels.
+Spin versus all modes is a bipartition and cannot certify genuine
+multipartite entanglement. Weak edges can also depend on the Fock cutoff.
 The numerical checks at 2.95 and 3.00 periods illustrate this for three ions.
 
 For the spin versus all modes, the thermal mixture generally admits
@@ -50,8 +61,9 @@ many decompositions. The lower bound combines coherent information and
 the partial-transpose bound for a qubit coupled to a larger system.
 The propagated Fock ensemble gives an upper bound. With all initial mean
 occupations zero, the state stays pure and formation equals spin entropy.
-The band represents the range between the two calculated bounds. It does
-not include experimental or truncation errors. The readout rounds the
+The band represents the range between the two calculated bounds. It can
+be loose. It excludes experimental and truncation errors. Overlapping
+intervals do not order two mixed-state formation values. The readout rounds the
 endpoints outwards. See the [derivation and checks](../notes/2026-12-18-entanglement.md).
 
 ## Model controls and limits
@@ -94,6 +106,12 @@ Both exports include pairwise and joint logarithmic negativities
 (`ef` in ebits). CSV leaves these fields blank for uncached frames.
 **Network SVG** records the current graph.
 
+JSON, CSV and SVG record the chosen partition, thermal normalization,
+cutoff context and spin convention. The CSV keeps its original columns
+and appends context, the two cutoff-11 spot checks where available and
+the model-minus-reference residual. The full run and its bitmask currents
+are available in JSON. The SVG embeds metadata for the selected graph.
+
 ## Optional three-ion calculation at the paper's cutoff
 
 Install Python 3.12 with NumPy and SciPy. In the repository root run
@@ -116,7 +134,9 @@ It does not certify the full trace.
 
 Run from the root with Python, SciPy, NumPy and Node. The browser test
 also needs the Python Playwright package and its Firefox executable.
-Set `FIREFOX_BIN` only if you have a separate Playwright Firefox installation.
+Install Firefox with `python -m playwright install firefox`. Set `FIREFOX_BIN`
+for a separate Playwright Firefox installation or `CHROMIUM_BIN` to test
+a local Chromium executable instead.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -125,6 +145,7 @@ cmp check.html explorer/index.html
 node --test explorer/*.test.js
 python -I explorer/test_reference.py
 python -I explorer/test_entanglement.py
+python -I explorer/test_review.py
 python -I explorer/highcut.py --self-test
 python -I explorer/check_ui.py
 python -I explorer/convergence.py > cutoff-check.json

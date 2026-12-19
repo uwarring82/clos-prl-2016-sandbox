@@ -1,5 +1,8 @@
 name: tests
 on: [push, pull_request]
+permissions:
+  contents: read
+
 jobs:
   unit:
     runs-on: ubuntu-latest
@@ -10,3 +13,51 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install numpy scipy matplotlib pytest
       - run: cd numerics && python -m pytest -q
+
+  explorer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify the explorer DFN notes at their recorded revisions
+        run: |
+          verify_note() {
+            local dir="$RUNNER_TEMP/$2"
+            git worktree add --detach "$dir" "$1"
+            python -I "$dir/tools/verify_notes.py" "$2"
+            git diff --exit-code "$1" HEAD -- "notes/$2.md" "notes/timestamps/$2.tsq" "notes/timestamps/$2.tsr"
+            git worktree remove "$dir"
+          }
+          verify_note 0364d7938cf3 2026-12-18-network
+          verify_note 7309e8d3ace7 2026-12-18-entanglement
+          first=$(git log --diff-filter=A -1 --format=%H -- notes/2026-12-19-explorer.md)
+          test -n "$first"
+          verify_note "$first" 2026-12-19-explorer
+      - name: Compare the standalone file byte for byte
+        run: |
+          python -I explorer/build.py "$RUNNER_TEMP/check.html"
+          cmp "$RUNNER_TEMP/check.html" explorer/index.html
+      - run: python -m pip install numpy scipy playwright
+      - name: Check both solvers and scientific regressions
+        run: |
+          node --test explorer/*.test.js
+          python -I explorer/test_reference.py
+          python -I explorer/test_entanglement.py
+          python -I explorer/test_review.py
+          python -I explorer/highcut.py --self-test
+      - name: Exercise the offline instrument in Firefox
+        run: |
+          python -m playwright install --with-deps firefox
+          python -I explorer/check_ui.py

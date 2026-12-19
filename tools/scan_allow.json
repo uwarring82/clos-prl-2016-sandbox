@@ -6,7 +6,8 @@
   "spdx.org",
   "citation-file-format.github.io",
   "creativecommons.org",
-  "w3.org"
+  "w3.org",
+  "github.com"
  ],
  "filenames_like_domains": [
   "numpy.linalg",
@@ -33,9 +34,12 @@
  ],
  "other": [
   "checkout@v4",
-  "setup-python@v5"
+  "setup-python@v5",
+  "setup-node@v4"
  ],
  "timestamp_sha256": {
+  "notes/timestamps/2026-12-19-explorer.tsq": "5d2498932b135f916465539c43ec24ad5fd04487221f2fd815b103c14fe2c122",
+  "notes/timestamps/2026-12-19-explorer.tsr": "cc4662dffea6b4a0b78adf87524cdcbac40a852aee967dd620fa964abdc3c70a",
   "notes/timestamps/2026-12-18-network.tsq": "a41ba9da2e4c8084908a184240f5315f5811695a64eb3211bb439607e335119e",
   "notes/timestamps/2026-12-18-network.tsr": "46a7e573c52f6d974c56d94cf74496fa39a1a6e754ec7f5b6b5176bb72cd3b07",
   "notes/timestamps/2026-12-18-entanglement.tsq": "f4e838f54d0ed4cf4536255f1349380237ce63cac81c8dd789025218774b86aa",

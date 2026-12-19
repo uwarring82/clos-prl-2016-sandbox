@@ -283,6 +283,42 @@ dialog .actions{flex-wrap:wrap}
  #views button,#views button:last-child{font-size:12px;padding-inline:5px}
  .isEnt .metric.pinned{grid-template-columns:1fr 68px 68px}
  .isEnt #summary .stat b{font-size:19px}
+}
+.scope{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 20px;margin:0 2px 11px;font-size:13px;color:var(--muted)}
+.scope strong{color:var(--teal)}
+#cutoffWarning{color:#813d11;background:#fff2df;padding:8px 13px;border-left:3px solid #bd551e;border-radius:4px;margin-bottom:12px;font-size:14px}
+#graphKey{flex-wrap:wrap;gap:4px 18px;padding:0 10px}
+#graphKey .dashed{background:transparent;height:0;border-bottom:2px dashed #9bb6bf}
+#graphNote{margin:8px 18px 0;color:#d2e6e9;text-align:center;font-size:13px;text-wrap:balance}
+#deff{padding:9px 10px;margin-top:12px;font-size:13px;line-height:1.45;color:#455d66;border-radius:6px;background:#eff3f2}
+.track.clipRight i{border-right:3px solid #d47237}
+.track.clipLeft i{border-left:3px solid #d47237}
+.traceNote{font-size:13px;color:var(--muted);margin:7px 0 0}
+.legend{flex-wrap:wrap;gap:5px 16px}
+#residual{min-width:70px}
+.cap span{white-space:nowrap}
+@media(min-width:861px){
+ .tracehead{gap:8px 16px}
+ .metric{grid-template-columns:108px 1fr 85px}
+ .metric.pinned{grid-template-columns:104px 1fr 79px 79px}
+}
+@media(max-width:620px){
+ .scope{margin-bottom:8px}
+ .scope,#graphNote,#cutoffWarning,.traceNote,#deff{font-size:12px}
+ #graphKey{gap:5px 9px;padding:0 5px}
+ #graphKey span{gap:4px}
+ .metric{grid-template-columns:100px 1fr 70px}
+ .metric.pinned{grid-template-columns:95px 1fr 68px 68px}
+ .legend{gap:4px 8px}
+ #difference{flex-basis:100%}
+ .striphead{gap:2px 12px}
+ .isEnt #summary .stat b{font-size:clamp(18px,5vw,21px)}
+}
+@media(max-width:385px){
+ .metric.pinned{grid-template-columns:1fr 68px 68px}
+ .cap span{font-size:11px}
+ #summary{gap:8px}
+ #summary small{font-size:11px}
 }</style>
 </head><body>
 <main>
@@ -297,30 +333,38 @@ dialog .actions{flex-wrap:wrap}
  </div>
 </div>
 <div class="meta"><span id="configText"></span><button id="reset">Reset preset</button></div>
+<div class="scope">
+ <span><strong>Model prediction</strong> · Bare spin–Fock basis</span>
+ <span id="cutoff"></span>
+</div>
+<div id="cutoffWarning" hidden></div>
 <div id="alert" role="alert" hidden></div>
 <section class="instrument" id="instrument">
  <div class="visual">
   <div class="switch" id="views" role="group" aria-label="Network view">
-   <button id="correlate" aria-pressed="true">Correlations</button><button id="entangle" aria-pressed="false">Entanglement</button><button id="current" aria-pressed="false"><span class="long">Probability </span>Currents</button>
+   <button id="correlate" aria-pressed="true">Correlations</button><button id="entangle" aria-pressed="false">Entanglement</button><button id="current" aria-pressed="false"><span class="long">Transition </span>Currents</button>
   </div>
   <div id="graph" role="img"></div>
   <div id="graphKey"></div>
+  <div id="graphNote"></div>
  </div>
  <div class="values">
   <div class="cap" id="tableTitle">Mutual information</div>
   <div id="summary"></div>
   <div id="rows"></div>
   <div id="foot"></div>
+  <div id="deff" hidden></div>
  </div>
  <section class="trace">
   <div class="tracehead">
    <h2>Spin trace <span>⟨σ<sub>z</sub>⟩</span></h2>
-   <div class="legend"><span><i></i> Model <b id="modelZ"></b></span><label><input id="overlay" type="checkbox" checked><i></i> Fig. 2(a) <b id="refZ"></b></label></div>
+   <div class="legend"><span><i></i> Model <b id="modelZ"></b></span><label><input id="overlay" type="checkbox" checked><i></i> Fig. 2(a) ED <b id="refZ"></b></label><span id="difference">Model − ED <b id="residual"></b></span></div>
    <div class="compare"><button id="revival">Compare revival</button><button id="pin">Pin time</button></div>
   </div>
+  <div class="traceNote">Fig. 2(a) shows the digitized exact-diagonalization (ED) line at zero detuning. Only the model supplies the graph.</div>
   <div id="plot" role="slider" tabindex="0" aria-label="Time in bare Rabi periods" aria-valuemin="0"></div>
   <div id="entStrip" hidden>
-   <div class="striphead"><strong>Spin vs all modes</strong>
+   <div class="striphead"><strong>Spin vs all modes · bipartite</strong>
     <span><i></i> Log negativity</span><span><i class="band"></i> <span id="formationKey">Formation bounds</span></span>
    </div>
    <div id="entPlot" role="img" aria-label="Logarithmic negativity and lower and upper bounds on entanglement of formation over the same time range"></div>
@@ -336,7 +380,7 @@ dialog .actions{flex-wrap:wrap}
   <div class="subline"><span>Drag the cursor or use ← → to step.</span><span id="status" role="status"></span></div>
  </section>
 </section>
-<footer><span>Fig. 2(a) shows the digitized numerical curve from <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Clos et al., arXiv v2</a>. Network values come from the model.</span><span id="cutoff"></span></footer>
+<footer><span>Fig. 2(a) reference from <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Clos et al., arXiv v2</a>. Experimental points are excluded.</span><a href="https://doi.org/10.1103/PhysRevLett.117.170401" target="_blank" rel="noopener">Phys. Rev. Lett. 117, 170401</a></footer>
 </main>
 <dialog id="settings"><form id="form">
  <div class="head"><h2>Model parameters</h2><button type="button" class="close" aria-label="Close">×</button></div>
@@ -359,23 +403,25 @@ dialog .actions{flex-wrap:wrap}
 </form></dialog>
 <dialog id="method"><div class="head"><h2>Reading the explorer</h2><button class="close" aria-label="Close methods">×</button></div>
 <h3>Trace and time</h3>
-<p>Drag on the plot, step with the arrow keys or play the model. Pin one sample to keep a second cursor and compare values at two times. Compare revival pins the rising side at 2.95 τ<sub>S</sub> and selects the falling side at 3.00 τ<sub>S</sub> in the two-ion preset. Their spin projections nearly coincide. Swap the times to inspect the two networks. The cursor snaps to simulated samples.</p>
-<p>The orange line follows the authors’ <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Fig. 2(a)</a> numerical artwork, digitized from the arXiv v2 PDF. The paper’s measured dots are excluded. It stays fixed at zero detuning for each ion count. The comparison uses the same normalized time t/τ<sub>S</sub>, where τ<sub>S</sub> = 2π/Ω. The clock in µs uses the model drive. Only the model supplies density matrices.</p>
+<p>Drag on the plot, step with the arrow keys or play the model. Pin one sample to keep a second cursor and compare values at two times. Compare revival pins the rising side at 2.95 τ<sub>S</sub> and selects the falling side at 3.00 τ<sub>S</sub> in the two-ion preset. Their spin projections nearly coincide around a model maximum near 2.977 periods. Compare the opposing channel currents. The reference line is rising at both times. Changing parameters may move the maximum. Swap the times to inspect the two networks. The cursor snaps to simulated samples.</p>
+<p>The orange line follows the authors’ <a href="https://arxiv.org/pdf/1509.07712#page=3" target="_blank" rel="noopener">Fig. 2(a)</a> numerical artwork, digitized from the arXiv v2 PDF. The paper’s measured dots are excluded. It stays fixed at zero detuning for each ion count. The comparison uses the same normalized time t/τ<sub>S</sub>, where τ<sub>S</sub> = 2π/Ω. The clock in µs uses the model drive. Model − ED subtracts the linearly interpolated reference from the model at this cursor position. Even an exact match in spin projection cannot identify a joint state. Both time and the sign of the initial spin matter when comparing custom settings.</p>
 <h3>Correlations · bits</h3>
 <p>A spoke joins the spin and a mode. An arc joins two modes. Width scales with √I on a fixed scale. I(A:B) = S(A) + S(B) − S(AB) uses base-2 von Neumann entropies after tracing the mixed state. Both classical and quantum correlations contribute. An arc alone establishes neither direct coupling nor entanglement.</p>
-<p>For spokes wⱼ = I(spin:j), N<sub>corr</sub> = (Σwⱼ)² / Σwⱼ² measures their spread. It is undefined below 10⁻⁹ bit of total spoke weight. I(spin:all) includes correlations visible only jointly and need not equal the sum of spokes. D<sub>eff</sub> follows Eq. (5) with the model’s own eigenbasis and normalized mixture. It is fixed during each run and can depend on basis choices in degenerate subspaces.</p>
+<p>With wⱼ = I(spin:j), the effective MI spoke count N<sub>corr</sub> = (Σwⱼ)² / Σwⱼ² measures evenness. Two equally weak spokes count as two, just like equally strong spokes. We leave the count undefined for a sum ≤ 10⁻⁹ bit. I(spin:all) includes correlations visible only jointly and need not equal the sum of spokes. D<sub>eff</sub> follows Eq. (5) with the model’s own eigenbasis and normalized mixture. It is fixed during each run and can depend on basis choices in degenerate subspaces. A single resolved spoke gives N<sub>corr</sub> = 1 even when several energy eigenstates participate. No general relationship to equilibration has been established.</p>
 <h3>Entanglement of the simulated state</h3>
-<p>Choose <b>Entanglement</b> to weight each edge by logarithmic negativity E<sub>N</sub> = log₂ ‖ρ<sup>T<sub>A</sub></sup>‖₁. Trace out all other subsystems first, then partially transpose one member of the pair. A resolved positive value certifies entanglement in the truncated model. Zero can miss entanglement with positive partial transpose. Entanglement is one form of nonclassical correlation.</p>
-<p>The second plot uses the spin versus all modes together. The teal curve gives E<sub>N</sub> for that partition. In general, pairwise weights cannot be summed to recover it. The shaded interval bounds entanglement of formation E<sub>F</sub> in ebits. E<sub>N</sub> is a separate quantity and may fall outside this interval. The band represents mathematical bounds within the model. It excludes measurement uncertainty and cutoff error. The numerical interval is rounded outwards.</p>
+<p>Choose <b>Entanglement</b> to weight each edge by logarithmic negativity E<sub>N</sub> = log₂ ‖ρ<sup>T<sub>A</sub></sup>‖₁. Trace out all other subsystems first, then partially transpose one member of the pair. A resolved positive value certifies entanglement in the truncated model. An unresolved signal leaves separability open. Even an exactly positive partial transpose can miss entanglement in 2 × 4 and larger spin–mode systems. Entanglement is one form of nonclassical correlation.</p>
+<p>The second plot uses the spin versus all modes together. This bipartition cannot certify genuine multipartite entanglement. For example, a GHZ state has unit joint log negativity and zero pairwise values. So does a mixture of two oppositely phased Bell states of the spin and mode 1 with equal weights and orthogonal labels in mode 2, which is separable across mode 2 versus the rest. The teal curve gives E<sub>N</sub> for that partition. In general, pairwise weights cannot be summed to recover it. The shaded interval bounds entanglement of formation E<sub>F</sub> in ebits. E<sub>N</sub> is a separate quantity and may fall outside this interval. The band represents mathematical bounds within the model. It excludes measurement uncertainty and cutoff error. Readouts round the interval outwards. Overlapping intervals cannot order the two formation values. An equal mixture of |00⟩ and |11⟩ has one bit of mutual information and zero entanglement. Decomposing that same state into Bell states gives an upper bound of one ebit.</p>
 <p>E<sub>F</sub> minimizes the average spin entropy over all pure-state ensembles of the joint state. We use the propagated thermal Fock ensemble for an upper bound and the marginal entropies as caps. The lower bound is the maximum of zero, S(spin) − S(total), S(modes) − S(total) and h₂((1 − √(1 − x²))/2), where x = 2<sup>E<sub>N</sub></sup> − 1 and h₂ is binary entropy. With every initial occupation set to zero the joint state is pure, so E<sub>F</sub> equals the spin entropy exactly.</p>
-<p>Edge width scales with √E<sub>N</sub> on a fixed scale within this view. The edge and display threshold for E<sub>N</sub> is 10⁻⁹. Values below it are shown as zero. Smaller resolved values use scientific notation. Gaps in custom traces mark samples awaiting calculation. In Export select Calculate all snapshots to fill the gaps. Check sensitivity to the Fock cutoff before interpreting weak edges.</p>
+<p>Edge width scales with √E<sub>N</sub> on a fixed scale within this view. The edge and display threshold for E<sub>N</sub> is 10⁻⁹. Below-threshold pairs have a dashed link and a “&lt;” readout. The dash “—” means unavailable. Values smaller than 10⁻¹² in the entanglement calculation are suppressed as numerical noise. Neither threshold is an error bound. Gaps in custom traces mark samples awaiting calculation. In Export select Calculate all snapshots to fill the gaps. Check sensitivity to the Fock cutoff before interpreting weak edges.</p>
 <p><a href="https://arxiv.org/abs/quant-ph/0102117" target="_blank" rel="noopener">Vidal &amp; Werner</a> · <a href="https://arxiv.org/pdf/quant-ph/0511155#page=3" target="_blank" rel="noopener">Chen et al., Eq. (13)</a> · <a href="https://arxiv.org/abs/1203.4719" target="_blank" rel="noopener">Carlen &amp; Lieb</a></p>
-<h3>Probability currents · µs⁻¹</h3>
-<p>Each marker names the modes whose occupations change in a spin flip. The carrier changes none. Joint changes count once. Arrows toward the spin increase P↑ and arrows away decrease it. They show signed contributions to spin population, without implying spatial particle or energy flow. Width scales with √(|J| / (Ω/2)). The central ring shows P↑ in all three views. The central value is ⟨σ<sub>z</sub>⟩. Bars use a 2-bit scale for correlations, 1 for logarithmic negativity and ±Ω/2 for currents, clipping at those limits. The table displays rounded values. Exports retain numerical precision.</p>
-<p>In the spin–Fock basis J = (2/ℏ) Im(H<sub>xy</sub> ρ<sub>yx</sub>) for x spin up and y spin down. Summing channels gives dP↑/dt = ½ d⟨σ<sub>z</sub>⟩/dt. Opposing currents may cancel. A vanishing net slope does not imply decoupling.</p>
+<h3>Transition-channel currents · µs⁻¹</h3>
+<p>Each marker names the modes whose occupations change in a spin flip. The carrier changes none. Joint changes count once. Arrows toward the spin increase P↑ and arrows away decrease it. They show signed contributions to spin population, without implying spatial particle or energy flow. Width scales with √(|J| / (Ω/2)). The central ring shows P↑ in all three views. The central value is ⟨σ<sub>z</sub>⟩. Bar scales are 2 bits for mutual information, 1 for log negativity and ±Ω/2 for currents. An orange tick indicates clipping. The network hides currents with |J| below 10⁻¹⁰ µs⁻¹ and dashes correlations below 10⁻¹⁰ bit. The table displays rounded values. Exports retain numerical precision.</p>
+<p>In the spin–Fock basis J = (2/ℏ) Im(H<sub>xy</sub> ρ<sub>yx</sub>) for x spin up and y spin down. Summing channels gives dP↑/dt = ½ d⟨σ<sub>z</sub>⟩/dt. Opposing currents may cancel. At a turning point the net slope vanishes even with active channels. Pairwise marginals can miss the phase needed to compute the slope. For instance, (|↑,0,0⟩ ± i|↓,1,1⟩)/√2 give identical pair marginals and opposite slopes for a nonzero real flip element.</p>
+<h3>What depends on the basis?</h3>
+<p>All panels use internal spin and bare vibrational modes. A spin-conditioned displacement changes this partition when the transformed factors are read as dressed subsystems. In the ideal polaron representation the spin flip is carrier-only, yet the same spin projection and total current are preserved. Mode rankings and individual channels refer to the displayed choice of subsystems.</p>
 <h3>Model and resolution</h3>
-<p>The simulation uses Eqs. (1–2), Table III calibrations and the sandbox’s equal-mass end-ion mode approximation. ηⱼ = 0.54 bⱼ √(ω₁/ωⱼ). The model uses ⟨σ<sub>z</sub>⟩ = +1 initially, matching the plotted curve and sandbox, with independent thermal modes. The optical preparation is described as ↓ in the paper. Reversing the spin labels also reverses the sign convention for detuning. Displacements are computed with 30 extra Fock levels then projected. The cutoff includes n = 0 through n<sub>c</sub>. Retained weight refers to the initial preparation only.</p>
-<p>Default cutoffs for 1, 2 and 3 ions are 20, 20 and 6. Table II lists 20, 20 and 11. The three-ion model is an interactive approximation. At 1, 3, 6.5 and 13 periods, raising its cutoff to 11 changed the spin projection by up to 0.0086, a pairwise mutual information by 0.0018 bits and a channel current by 0.029 µs⁻¹. These four comparisons do not bound errors elsewhere. The historical plotting inputs are incompletely known. The default models are independent predictions, and the reference and simulation can visibly differ. Increase time sampling and compare cutoffs before interpreting small features.</p>
+<p>Presets use Eqs. (1–2), Table III calibrations and the equal-mass end-ion mode approximation. ηⱼ = 0.54 bⱼ √(ω₁/ωⱼ). The model uses ⟨σ<sub>z</sub>⟩ = +1 initially, matching the plotted curve and sandbox, with independent thermal modes. The optical preparation is described as ↓ in the paper. Reversing the spin labels also reverses the sign convention for detuning. Displacements are computed with 30 extra Fock levels then projected. The cutoff includes n = 0 through n<sub>c</sub>. Each initial thermal distribution is renormalized inside that cutoff. Retained weight refers to the initial preparation only.</p>
+<p>Default cutoffs for 1, 2 and 3 ions are 20, 20 and 6. Table II lists 20, 20 and 11. The three-ion model is an interactive approximation. At 1, 3, 6.5 and 13 periods, raising its cutoff to 11 changed the spin projection by up to 0.0086, a pairwise mutual information by 0.0018 bits and a channel current by 0.029 µs⁻¹. These four comparisons do not bound errors elsewhere. The original plotting inputs remain uncertain. A <a href="https://github.com/uwarring82/clos-prl-2016-sandbox/pull/2" target="_blank" rel="noopener">one-ion archive replay</a> uses a finite displacement at cutoff 10 and inferred settings. It is a separate calculation. The default models are independent predictions, and the reference and simulation can visibly differ. Increase time sampling and compare cutoffs before interpreting small features.</p>
 <p>Preset frames come from the complex SciPy solver. Parameter changes run a real-basis eigensolver on this device. Larger custom bases can take seconds per frame. Quick cutoff changes the truncation explicitly. Export includes settings and available samples.</p>
 <p><a href="https://doi.org/10.1103/PhysRevLett.117.170401" target="_blank" rel="noopener">Clos et al. (2016)</a> · <a href="https://arxiv.org/pdf/1508.07041#page=2" target="_blank" rel="noopener">Valdez et al., network disparity</a> · <a href="https://arxiv.org/pdf/1607.01331#page=2" target="_blank" rel="noopener">Schumacher et al., currents</a></p>
 </dialog>
@@ -953,11 +999,30 @@ const clamp=(x,low,high)=>Math.max(low,Math.min(x,high));
 let c,run,idx=60,pinned=null,currents=false,worker=null,awaiting=false,timer=null,ready=false;
 let axis,drawn=false,complete=0,allRequested=false;
 let entangled=false;
-const threshold=1e-9;
-function neg(value,d=4){
+const threshold=1e-9, pairFloor=1e-10;
+const limit=()=>entangled?threshold:pairFloor;
+function valueText(value,d=4,cut=limit(),withSign=currents){
   if(!Number.isFinite(value))return '—';
-  if(value<threshold)return fnum(0,d);
-  return value<.5*10**-d?value.toExponential(1):fnum(value,d);
+  if(Math.abs(value)<cut)return cut===threshold?'<10⁻⁹':'<10⁻¹⁰';
+  if(Math.abs(value)<.5*10**-d)return (withSign&&value>0?'+':'')+value.toExponential(1);
+  return (withSign?signed:fnum)(value,d);
+}
+const neg=(value,d=4)=>valueText(value,d,threshold,false);
+const scale=()=>currents?Math.PI*c.drive:entangled?1:2;
+function stroke(value){
+  if(currents)return 14*Math.sqrt(Math.abs(value)/scale());
+  return (entangled?34:18)*Math.sqrt(Math.max(0,value));
+}
+function widthKey(){
+  // Drawing and key share one SVG coordinate system at every viewport size.
+  const unit=currents?'µs⁻¹':entangled?'LN':'bit';
+  const ticks=currents?[scale()/16,scale()/4]:entangled?[.01,.1]:[.1,.5];
+  return glyph(76,324,'Width  ∝  √'+(currents?'|J|':entangled?'LN':'I'),18)+
+    ticks.map((t,i)=>{
+      const x=166+204*i;
+      return line([x,318],[x+49,318],'#d3e4e6',stroke(t))+
+        glyph(x+122,324,(currents?t.toPrecision(3):t)+' '+unit,18);
+    }).join('');
 }
 const pure=()=>c.nbar.every(x=>x===0);
 function formation(f){
@@ -981,9 +1046,18 @@ function error(text) {
   $('alert').hidden=!text;
   $('alert').textContent=text||'';
 }
+function warning(){
+  if(c.N===3 && c.nc<11)return 'Qualitative · Reduced cutoff. Full-trace convergence is unverified. Weak pairs and currents can change.';
+  if(c.N===3)return 'Full-trace convergence is unverified. Check weak pairs and currents at higher cutoffs.';
+  if(run.retained<.999)return 'Less than 99.9% of the initial weight is retained. Check sensitivity to the cutoff.';
+  return '';
+}
+const checks=()=>c.N===3 && run.preset?highCheck:{};
 function prepared() {
-  $('configText').textContent=`${run.preset?'Table III preset':run.batch?'Batch model':'Custom model'}  ·  Ω/2π ${nice(c.drive)}\u00a0MHz  ·  ωz/2π ${nice(c.det)}\u00a0MHz  ·  cutoff ${c.nc}`;
+  $('configText').textContent=`${run.preset?'Nominal preset':run.batch?'Batch model':'Custom model'}  ·  Ω/2π ${nice(c.drive)}\u00a0MHz  ·  ωz/2π ${nice(c.det)}\u00a0MHz  ·  cutoff ${c.nc}`;
   $('cutoff').textContent=`${2*(c.nc+1)**c.N} states  ·  ${fnum(100*run.retained,5)}% initial weight retained${c.N===3 && c.nc<11?'  ·  Reduced cutoff (paper 11)':''}`;
+  $('cutoffWarning').textContent=warning();
+  $('cutoffWarning').hidden=!warning();
   $('seek').max=c.steps-1;
   $('plot').setAttribute('aria-valuemax',c.cycles);
   $('instrument').classList.toggle('three',c.N===3);
@@ -1075,20 +1149,24 @@ function currentPositions() {
 }
 function drawGraph(f) {
   const z=run.trace?.[idx], center=[300,150];
-  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Arial, sans-serif">
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" font-family="Arial, sans-serif">
   <g fill="none" stroke="#6996a3" opacity=".21"><ellipse cx="300" cy="150" rx="211" ry="113" stroke-dasharray="3 8"/>
   <circle cx="300" cy="150" r="95" stroke-dasharray="1 7" stroke-width="2"/><circle cx="300" cy="150" r="75"/></g>`;
   let nodes='';
   if(!currents){
     const points={1:[[106,150]],2:[[104,150],[496,150]],3:[[122,86],[478,86],[300,258]]}[c.N];
     const combos=c.N===2?[[0,1,300,-60]]:[[0,1,300,-20],[0,2,90,265],[1,2,510,265]];
-    const weights=entangled?f?.ln:f?.mi, limit=entangled?threshold:1e-10;
-    const edge=x=>(entangled?34:18)*Math.sqrt(Math.max(0,x));
+    const weights=entangled?f?.ln:f?.mi;
+    // Unavailable frames have no edges. An unresolved pair gets a dashed guide.
+    function edge(path,value,color){
+      const attrs=value<limit()?'stroke="#8199a1" stroke-width="1.25" stroke-dasharray="4 6"':
+        `stroke="${color}" stroke-width="${stroke(value)}"`;
+      return `<path d="${path}" fill="none" ${attrs}/>`;
+    }
     if(weights){
-      points.forEach((v,j)=>{if(weights[j]>=limit)s+=line(center,v,palette.spin,edge(weights[j]));});
+      points.forEach((v,j)=>{s+=edge(`M${center} L${v}`,weights[j],palette.spin);});
       if(c.N>1)combos.forEach(([a,b,x,y],k)=>{
-        const value=weights[c.N+k];
-        if(value>=limit)s+=`<path d="M${points[a].join(' ')}Q${x} ${y} ${points[b].join(' ')}" stroke="${palette.mode}" stroke-width="${edge(value)}" fill="none"/>`;
+        s+=edge(`M${points[a]}Q${x} ${y} ${points[b]}`,weights[c.N+k],palette.mode);
       });
     }
     points.forEach(([x,y],j)=>{
@@ -1098,31 +1176,35 @@ function drawGraph(f) {
     });
     if(!f)nodes+=glyph(300,213,run.failed?'Calculation stopped':'Solving…',17);
     $('graphKey').innerHTML=key(palette.spin,'Spin–mode')+(c.N>1?key(palette.mode,'Mode–mode'):'')+
-      (entangled?'<span>Width ∝ √E<sub>N</sub></span>':'');
+      '<span><i class="dashed"></i>Unresolved</span>';
+    $('graphNote').textContent=entangled?
+      'Positive log negativity detects entanglement. Unresolved pairs may still be entangled.':
+      'Mutual information includes classical and quantum correlations. An arc alone cannot establish direct coupling.';
   }else{
     for(const [x,y,k] of currentPositions()){
       const val=f?.curr[k]||0, color=val>=0?palette.up:palette.down;
       const len=Math.hypot(x-300,y-150), ux=(x-300)/len,uy=(y-150)/len;
       const point=r=>[300+r*ux,150+r*uy];
-      const width=14*Math.sqrt(Math.abs(val)/(Math.PI*c.drive));
+      const width=stroke(val);
       const r1=50, r2=len-(Math.abs(ux)>.8?46:24);
       const start=val>0?r2:r1,tip=val>0?r1:r2;
-      if(Math.abs(val)>1e-10){
+      if(Math.abs(val)>=pairFloor){
         const h=Math.min(16,7+width), w=4+width*.62;
         const base=tip+(val>0?h:-h), [a,b]=point(base);
         s+=line(point(start),point(base),color,width);
         s+=`<path d="M${point(tip).join(' ')} L${a-uy*w} ${b+ux*w} L${a+uy*w} ${b-ux*w}Z" fill="${color}"/>`;
       }
-      const col=Math.abs(val)>1e-10?color:'#76959e';
+      const col=Math.abs(val)>=pairFloor?color:'#76959e';
       nodes+=`<rect x="${x-43}" y="${y-21}" width="86" height="42" rx="21" fill="#163643" stroke="${col}" stroke-width="1.5"/>`;
-      nodes+=glyph(x,y+6,bitCount(k)===1?freq[Math.log2(k)]:channel(k,true),k===0?17:20,'white');
+      nodes+=glyph(x,y+6,channel(k,bitCount(k)>1),k===0?17:20,'white');
     }
     if(!f) nodes+=glyph(300,209,run.failed?'Calculation stopped':'Solving…',17);
     $('graphKey').innerHTML=key(palette.up,'Into ↑')+key(palette.down,'Out of ↑')+'<span>Joint flips counted once</span>';
+    $('graphNote').textContent='Boxes group spin flips by which occupations change. Arrows track spin-up probability.';
   }
   s+=nodes+dot(300,150,46,'#102b36','#466472',5);
   if(Number.isFinite(z)) s+=`<circle cx="300" cy="150" r="46" stroke="#f1ca82" fill="none" stroke-width="5" pathLength="100" stroke-dasharray="${clamp(50*(z+1),0,100)} 100" transform="rotate(-90 300 150)"/>`;
-  s+=glyph(300,143,'SPIN',14,'#bbd5dc','letter-spacing="1.6"')+glyph(300,168,signed(z,3),19,'white','font-family="monospace"')+'</svg>';
+  s+=glyph(300,143,'SPIN',14,'#bbd5dc','letter-spacing="1.6"')+glyph(300,168,signed(z,3),19,'white','font-family="monospace"')+widthKey()+'</svg>';
   $('graph').innerHTML=s;
   $('graph').setAttribute('aria-label',(currents?'Signed transition currents':entangled?'Pairwise logarithmic negativity':'Pair correlations')+' at '+fnum(period(idx),3)+' periods. Central ring shows spin-up probability. Numerical values follow.');
 }
@@ -1134,38 +1216,43 @@ function statistics(f) {
 }
 function metric(label,v,i,old){
   const color=currents?(v>=0?'#008172':'#c35a30'):(i<c.N?'#087d7c':'#8562b4');
-  const percent=Number.isFinite(v)&&(!entangled||v>=threshold)?100*Math.min(1,Math.abs(v)/(currents?Math.PI*c.drive:entangled?1:2)):0;
+  const percent=Number.isFinite(v)&&Math.abs(v)>=limit()?100*Math.min(1,Math.abs(v)/scale()):0;
   const width=currents?percent/2:percent, left=currents?(v<0?50-width:50):0;
-  const format=currents?signed:entangled?neg:fnum;
+  const clip=Math.abs(v)>scale()?(v<0?'clipLeft':'clipRight'):'';
   return `<div class="metric ${pinned!==null?'pinned':''}"><span>${label}</span>
-    <div class="track ${currents?'signed':''}"><i style="width:${width}%;left:${left}%;background:${color}"></i></div>
-    <b>${format(v,4)}</b>${pinned!==null?`<em>${format(old,4)}</em>`:''}</div>`;
+    <div class="track ${currents?'signed':''} ${clip}" title="Bar scale ${currents?'±':''}${nice(scale())}${clip?' · clipped':''}"><i style="width:${width}%;left:${left}%;background:${color}"></i></div>
+    <b>${valueText(v)}</b>${pinned!==null?`<em>${valueText(old)}</em>`:''}</div>`;
 }
 const stat=(key,value)=>`<div class="stat"><small>${key}</small><b>${value}</b></div>`;
 function readings(f){
   const p=pinned===null?null:run.frames[pinned];
   const [count,w]=statistics(f);
   const unit=currents?'µs⁻¹':entangled?'base 2':'bits';
-  $('tableTitle').innerHTML=(currents?'Probability currents':entangled?'Log negativity':'Mutual information')+`<span>${unit}${p?' · now / pin':''}</span>`;
+  $('deff').hidden=currents||entangled;
+  $('tableTitle').innerHTML=(currents?'Transition channels':entangled?'Log negativity':'Mutual information')+`<span>${unit}${p?' · now / pin':''}</span>`;
   let rows='',info='';
   if(currents){
     const j=f?sum(f.curr):null;
     $('summary').innerHTML=stat('dP↑/dt',signed(j))+stat('d⟨σz⟩/dt',signed(f?2*j:null))+stat('P↑',fnum(f?(f.z+1)/2:null));
     const ids=Array.from({length:1<<c.N},(_,i)=>i).sort((a,b)=>bitCount(a)-bitCount(b)||a-b);
     ids.forEach(i=>{rows+=metric(channel(i),f?.curr[i],i,p?.curr[i]);});
-    info='A positive channel increases P↑. The carrier leaves all phonon occupations unchanged.';
+    info='The carrier leaves all occupations unchanged. Opposing currents can cancel at a maximum.';
+    if(c.N===2 && run.preset && [59,60].includes(idx))info='The model peaks near 2.977 periods. Compare the falling carrier term with the negative M2 channel.';
   }else{
     if(entangled){
-      $('summary').innerHTML=stat('E<sub>N</sub> · spin vs all',neg(f?.lnAll,3))+
+      $('summary').innerHTML=stat('LN · spin vs all',neg(f?.lnAll,3))+
         stat('E<sub>F</sub> '+(pure()?'· pure state':'bounds')+' · ebits',formation(f));
       info=!f?'The joint and pairwise values require the full simulated state.':
-        c.N===3 && run.preset && highCheck[idx]?
-          `At cutoff 11 the joint value is ${neg(highCheck[idx].joint,4)} and a weak spin–ω₂ edge appears (${neg(highCheck[idx].mode2,5)}).`:
-        f.lnAll>=threshold && f.ln.every(v=>v<threshold)?'Spin vs all is entangled. No pair is resolved at this cutoff.':
-        'Positive values certify entanglement in the model. Zero can leave entanglement undetected.';
+        'This cut cannot certify genuine multipartite entanglement.'+(pure()?'':' Formation bounds can be loose.');
+      const check=checks();
+      for(const i of new Set([idx,pinned])){
+        if(check[i])info+=` At ${fnum(period(i),2)} periods, cutoff 11 gives joint LN ${neg(check[i].joint)} and spin–ω₂ LN ${neg(check[i].mode2,5)}.`;
+      }
     }else{
-      $('summary').innerHTML=stat('N<sub>corr</sub> · modes',fnum(count,2))+stat('I(spin : all)',fnum(f?.total))+stat('D<sub>eff</sub> · Eq. 5',fnum(run.deff));
-      info=`Spoke sum ${fnum(w)} bits. ${count==null?'Mode count needs a resolved correlation.':'A mode pair can share information without direct coupling.'}`;
+      $('summary').innerHTML=stat('MI spoke count',fnum(count,2))+stat('Spoke sum · bits',fnum(w))+stat('Joint MI · bits',fnum(f?.total));
+      info='The count measures how evenly the spin shares MI across modes. Joint MI uses all modes together.';
+      $('deff').innerHTML=`Fixed energy participation · D<sub>eff</sub> ${fnum(run.deff)} (Eq. 5).`+
+        (run.degenerate?' Degenerate energies make D_eff basis dependent.':'');
     }
     const names=['Spin',...freq.slice(0,c.N)];
     const weights=entangled?'ln':'mi';
@@ -1176,12 +1263,11 @@ function readings(f){
   $('rows').innerHTML=rows;
   if(p){
     const pinInfo=currents?'dP↑/dt '+signed(sum(p.curr))+' µs⁻¹':entangled?
-      'Joint E_N '+neg(p.lnAll,3)+' · E_F '+formation(p)+' ebits':
-      'Ncorr '+fnum(statistics(p)[0],2)+' · I(spin : all) '+fnum(p.total)+' bits';
-    info=`Pinned at ${fnum(period(pinned),3)} τS · ⟨σz⟩ ${signed(p.z)}. ${pinInfo}.`;
+      'Joint LN '+neg(p.lnAll,3)+' · Formation '+formation(p)+' ebits':
+      'MI spoke count '+fnum(statistics(p)[0],2)+' · I(spin : all) '+fnum(p.total)+' bits';
+    info+=` Pinned at ${fnum(period(pinned),3)} τS · ⟨σz⟩ ${signed(p.z)}. ${pinInfo}.`;
   }
   $('foot').textContent=info;
-  if(run.degenerate&&!currents&&!entangled)$('foot').textContent+=' Degenerate energies make D_eff basis dependent.';
 }
 
 function paintPlot(){
@@ -1217,7 +1303,7 @@ function drawStrip(){
   const area=$('entPlot'), w=area.clientWidth,h=area.clientHeight;
   const {x,l,r}=axis, y=v=>h-12-v*(h-22);
   axis.ey=y;
-  $('formationKey').textContent=pure()?'Formation · pure':'Formation bounds';
+  $('formationKey').textContent=pure()?'Formation · pure':'Formation bounds · ebits';
   let s=`<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${w} ${h}">`;
   for(const z of [0,.5,1]){
     s+=line([l,y(z)],[r,y(z)],'#d6e0de',1)+glyph(l-16,y(z)+4,z,12,'#586e73');
@@ -1276,6 +1362,8 @@ function cursor(){
   $('cursor').innerHTML=s;
   $('modelZ').textContent=signed(z);
   $('refZ').textContent=$('overlay').checked?signed(ref):'';
+  $('difference').hidden=!$('overlay').checked;
+  $('residual').textContent=$('overlay').checked?signed(residual(z,idx),5):'';
   $('plot').setAttribute('aria-valuenow',t);
   $('plot').setAttribute('aria-valuetext',`${fnum(t,4)} bare periods, spin ${signed(z,4)}`);
 }
@@ -1431,26 +1519,57 @@ function download(name,type,content){
 }
 $('save').onclick=()=>{
   stop();$('export').showModal();
-  $('exportInfo').textContent=`${complete} of ${c.steps} snapshots are available. CSV includes both spin traces and the entanglement diagnostics. Missing snapshots leave blank fields. JSON includes settings, diagnostics and nulls for uncached frames.`;
+  $('exportInfo').textContent=`${complete} of ${c.steps} snapshots are available. CSV includes both spin traces, the residual and entanglement diagnostics. Missing snapshots leave blank fields. JSON includes all diagnostics and nulls for uncached frames. Each format records conventions and cutoff context.`;
   $('csv').disabled=$('json').disabled=!ready;
   $('svg').disabled=!currentFrame();
   $('calculate').hidden=complete===c.steps || !!run.failed;
 };
 $('calculate').onclick=()=>{allRequested=true;requestFrame();$('export').close();};
+function conventions(){
+  return {
+    frame:'Bare spin–Fock basis',
+    spin:'Spin up = +1. Signed detuning enters the up block as +det/2 and down as −det/2.',
+    geometry:run.preset?'Equal-mass end ion. Single-ion η scale 0.54.':'Explicit mode frequencies and η values.',
+    thermal:'Independent geometric distributions renormalized on levels 0 through cutoff.',
+    displacement:'Projected exponential with 30 extra levels',
+    reference:'Digitized zero-detuning Fig. 2(a) ED from arXiv:1509.07712v2. Only the model supplies the graph.',
+    residual:'Model minus digitized ED at equal normalized time. Unavailable beyond 13 periods.',
+    cutoffChecks:'Preset spot checks at cutoff 11 keyed by sample. Joint and spin–mode 2 LN only.',
+    thresholds:'Dashed MI below 1e-10 bit and LN below 1e-9. Arrows hidden below 1e-10 per µs.'
+  };
+}
+function context(){
+  return {config:c,selected:idx,pinned,retained:run.retained,deff:run.deff,degenerate:!!run.degenerate,
+    conventions:conventions(),warning:warning(),cutoffChecks:checks()};
+}
+function residual(z,i){
+  const ref=reference(period(i));
+  return ref===null?null:z-ref;
+}
 $('csv').onclick=()=>{
   const pairs=[];
   for(let i=0;i<c.N;i++)for(let j=i+1;j<=c.N;j++)pairs.push('logneg_'+(i?'m'+i:'spin')+'_m'+j);
-  const lines=[['sample','t_over_tau','t_us','model_sigma_z','logneg_spin_all','ef_low_ebit','ef_high_ebit',...pairs,'figure2a_digitized_ed'].join(',')];
+  const defs=conventions();
+  const meta={frame:defs.frame,cutoff:c.nc,retained:run.retained,warning:warning(),spin:c.spin,
+    detuning_MHz:c.det,drive_MHz:c.drive,eta:c.eta.join(' '),omega_MHz:c.omega.join(' '),nbar:c.nbar.join(' '),
+    thermal:defs.thermal,geometry:defs.geometry,spin_convention:defs.spin,displacement:defs.displacement,
+    reference:defs.reference};
+  // CSV mode vectors are space-separated in frequency-index order.
+  const values=Object.values(meta).map(v=>typeof v==='string'?'"'+v.replaceAll('"','""')+'"':v);
+  const checksBySample=checks();
+  const lines=[['sample','t_over_tau','t_us','model_sigma_z','logneg_spin_all','ef_low_ebit','ef_high_ebit',
+    ...pairs,'figure2a_digitized_ed',...Object.keys(meta),'nc11_ln_spin_all','nc11_ln_spin_m2','model_minus_figure2a'].join(',')];
   run.trace.forEach((v,i)=>{
-    const f=run.frames[i];
-    lines.push([i,period(i),time(i),v,f?.lnAll,f?.ef[0],f?.ef[1],...(f?.ln||pairs.map(()=>null)),reference(period(i))].join(','));
+    const f=run.frames[i],check=checksBySample[i];
+    lines.push([i,period(i),time(i),v,f?.lnAll,f?.ef[0],f?.ef[1],...(f?.ln||pairs.map(()=>null)),
+      reference(period(i)),...values,check?.joint,check?.mode2,residual(v,i)].join(','));
   });
   download('trace.csv','text/csv',lines.join('\n')+'\n');
 };
 $('json').onclick=()=>download('run.json','application/json',JSON.stringify({
   model:'Clos et al. PRL 117, 170401, Eqs. 1-2, projected +30; ordinary MHz, us',
   source:'https://arxiv.org/abs/1509.07712v2',solver:(run.preset||run.batch)?'SciPy':'local JS',
-  config:c,selected:idx,pinned,retained:run.retained,deff:run.deff,degenerate:!!run.degenerate,
+  ...context(),residual:Array.from(run.trace,residual),
   mi:'bits; spin-mode spokes then unordered mode pairs in increasing index order',
   ln:'Logarithmic negativity, base 2, same pair order as mi',
   lnAll:'Logarithmic negativity, base 2, spin versus all modes',
@@ -1458,10 +1577,25 @@ $('json').onclick=()=>download('run.json','application/json',JSON.stringify({
   total:'I(spin:all modes), bits',curr:'dP_up/dt per us, index = bitmask of changed modes, mode 1 is bit 0',
   z:Array.from(run.trace),frames:run.frames},null,2));
 $('svg').onclick=()=>{
-  let svg=$('graph').innerHTML.replace('viewBox="0 0 600 300"','viewBox="0 0 600 334"');
-  svg=svg.replace('<g ',`<rect width="600" height="334" fill="#0e2732"/><g `).replace('</svg>',
-    glyph(60,324,fnum(period(idx))+' τS',13)+glyph(490,324,currents?'Current · µs⁻¹':entangled?'Log negativity · base 2':'Mutual information · bits',12)+'</svg>');
-  download('sample-'+idx+'.svg','image/svg+xml',svg);
+  const svg=$('graph').firstElementChild.cloneNode(true);
+  const meta=document.createElementNS(svg.namespaceURI,'metadata');
+  const label=currents?'Transition channels · µs⁻¹':entangled?'Log negativity · base 2':'Mutual information · bits';
+  const diff=residual(run.trace[idx],idx), check=checks()[idx];
+  meta.textContent=JSON.stringify({...context(),view:label,residual:diff});
+  const details=[
+    `${label}  ·  ${fnum(period(idx))} τS  ·  ${conventions().frame}`,
+    `Model  ·  cutoff ${c.nc}  ·  ${fnum(100*run.retained,5)}% retained  ·  Model − ED ${signed(diff,5)}`,
+    currents?'Each box groups flips by the occupations changed.': 'Dashed links are unresolved at the display threshold.',
+    warning(),
+    check?`Cutoff 11 spot check  ·  joint LN ${neg(check.joint)}  ·  spin–M2 LN ${neg(check.mode2,5)}`:''
+  ].filter(Boolean);
+  const height=350+details.length*22;
+  svg.setAttribute('viewBox',`0 0 600 ${height}`);
+  svg.insertAdjacentHTML('afterbegin',`<rect width="600" height="${height}" fill="#0e2732"/>`);
+  svg.insertAdjacentHTML('beforeend',details.map((row,i)=>glyph(300,356+i*22,row.replaceAll('<','&lt;'),row===warning()?11:14,
+    row===warning()?'#ffd69b':'#d3e4e6')).join(''));
+  svg.prepend(meta);
+  download('sample-'+idx+'.svg','image/svg+xml',new XMLSerializer().serializeToString(svg));
 };
 if(extra)launch(extra.config,Math.round(3*(extra.config.steps-1)/extra.config.cycles));
 else launch(presets[1].config,60);

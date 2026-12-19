@@ -5,16 +5,25 @@ Small, readable notebooks and scripts; every result carries a provenance line (c
 
 ## Interactive spin–mode explorer
 
-Download [the standalone HTML](explorer/index.html) with the GitHub download
-button and open the saved file in a browser. Start with **Compare revival**
-and toggle **Probability currents**. At the same instant, compare
-**Correlations** with **Entanglement**. The modes switch rank when
-the edge weight changes from mutual information to logarithmic negativity
-at three periods in the two-ion preset. See the [calculation and its
-limits](notes/2026-12-18-entanglement.md). The orange reference follows the
-numerical lines in Fig. 2(a). The movable network uses a separate simulation.
-The [local guide](explorer/README.md) covers parameter changes for one to
-three ions, exports and the higher-cutoff calculation.
+[Download the standalone instrument](explorer/index.html) with the GitHub
+download button, then open the saved HTML in a browser. Start with **Compare
+revival** in the two-ion preset. At 2.95 and 3.00 periods the simulated spin
+projections nearly coincide. The digitized numerical curve from Fig. 2(a)
+is still rising at both times. All network values come from the simulation.
+
+- Compare **Correlations** and **Entanglement**. Mode 2 leads by total
+  mutual information while mode 1 leads by logarithmic negativity in the
+  bare spin–Fock partition. The spin versus all modes is a bipartition.
+- Switch to **Currents**. Near the simulated peak at 2.977 periods, the
+  carrier and transitions changing only mode 2 almost cancel. The arrows
+  represent contributions to spin-up probability.
+- Treat the three-ion browser model at cutoff 6 as qualitative. Weak links
+  and currents are sensitive to truncation. MI spoke counts measure
+  evenness. Their value as predictors of equilibration remains open.
+
+[Guide and export conventions](explorer/README.md) ·
+[Review of the original branch](notes/2026-12-19-review.md) ·
+[Corrections and verification](notes/2026-12-19-explorer.md)
 
 ## Repository layout
 
@@ -27,7 +36,7 @@ Code: MIT. Text and figures: CC BY 4.0 (see LICENSE and LICENSE-text). Cite via 
 
 ## Disclaimers
 - Exploratory sandbox, **not peer reviewed**; results are scratch runs on one laptop unless marked otherwise.
-- New results here are regression pins and benchmarks against dense exact diagonalisation, **not** agreement with the paper. The N=1 Fig. 2 residual against the 2015 numerics (about 0.095 rms) is unexplained.
+- New results here are regression pins and benchmarks against dense exact diagonalisation, **not** agreement with the paper. The nominal N=1 baseline differs from the 2015 numerical archive by 0.09466 RMS. A [retrospective replay](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/2) matches the 201 points with a finite oscillator at cutoff 10 and inferred settings. The original invocation remains unidentified.
 - The anchor data below come from Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401, and the group's 2014-2016 work. Cite the paper, not this repository, for them.
 - Not included: the measured Fig. 3 points, the group's raw measurement archive, and any unpublished material.
 
@@ -43,4 +52,4 @@ Columns of the old_* files are omega_z (MHz), mean mu, fluctuation delta, as rea
 
 ## Licences
 - Code: MIT, see [LICENSE](LICENSE).
-- Text, figures and the anchor data files: CC BY 4.0, see [LICENSE-text](LICENSE-text). The underlying publication keeps its own copyright and licence.
+- Text, figures and the anchor data files: CC BY 4.0, see [LICENSE-text](LICENSE-text). The underlying publication retains its own terms. See [the reference-line provenance](explorer/FIGURE.md) for the scope of the digitized comparison.
