@@ -273,3 +273,27 @@ The [timestamp limits](#dfn-timestamp) apply. The scanner allowlist
 adds the six exact timestamp paths and digests. The public scanner
 used supplemental local patterns. The original private configuration
 was unavailable.
+
+### Whole-period and fractional starts at 60 and 72 periods
+
+OpenAI Codex prepared this comparison for human review. The previous
+integer counts and 60-period scan around start 120 were known. The
+[protocol](notes/2026-12-18-phase-plan.md) and [settings](experiments/protocols/phase.json)
+were fixed on GitHub at `2d7a7ec` before the full fractional-start
+scan. DFN issued the [protocol response](notes/timestamps/2026-12-18-phase-plan.tsr)
+for its [request](notes/timestamps/2026-12-18-phase-plan.tsq)
+at **2026-12-18 17:08:20 UTC**.
+
+The [full scan](results/phase/run.json), [exploratory offset bounds](results/phase/shifts.json)
+and [plot](results/phase/comparison.png) are at `344695c`.
+They use the existing one-ion model and no new experimental data.
+DFN issued the [results response](notes/timestamps/2026-12-18-phase.tsr)
+for the [request](notes/timestamps/2026-12-18-phase.tsq) covering the
+[results note](notes/2026-12-18-phase.md) at **2026-12-18 17:16:09 UTC**.
+
+Run `python -I tools/verify_notes.py 2026-12-18-phase-plan 2026-12-18-phase`
+to verify both notes and their 14 manifest entries each. The
+[timestamp limits](#dfn-timestamp) apply. The scanner allowlist adds
+only four exact timestamp paths with SHA-256 digests. The public
+scanner used supplemental local patterns. The original private
+configuration was unavailable.
