@@ -479,3 +479,23 @@ paths and their digests, plus the author's existing Pages host in the
 README. The changed files were screened using supplementary
 local patterns because the private scanner configuration was unavailable.
 New code is MIT. New text, figures and numerical results are CC BY 4.0.
+
+## Dense ED and purified MPS timings · 19 December 2026
+
+OpenAI Codex prepared the [comparison and handoff](notes/2026-12-19-ed-mps.md)
+for human review. The solver revision was `e40ae085d8c8`. The [single-run
+records](bench/methods/results/ed_mps.jsonl) and the [replay
+script](bench/methods/compare_ed_mps.py) are in `41057e792d9e`. Peak RSS
+includes the Linux process. These are contemporary timings. The historical
+MATLAB runtime remains unknown.
+
+A one-time job sent a fixed [digest request](notes/timestamps/2026-12-19-ed-mps.tsq)
+to DFN, which granted the [receipt](notes/timestamps/2026-12-19-ed-mps.tsr)
+at **2026-12-19 18:44:55 UTC**. The permanent workflow verifies the
+receipt offline at the revision introducing the note. Run
+`python -I tools/verify_notes.py 2026-12-19-ed-mps` there to check the
+nonce, note digest and 14 file hashes. The [verification limits](#dfn-timestamp)
+apply. The scanner allowlist adds only these two timestamp paths with
+their exact digests. The changed files were screened with supplementary
+local patterns because the original private configuration was unavailable.
+New code is MIT. New text and timing records are CC BY 4.0.

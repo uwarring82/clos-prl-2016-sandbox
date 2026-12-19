@@ -45,6 +45,12 @@ convergence remains open. Raising the bond cap per spin component from
 and 0.0079 for five. The next check should increase the cap at both
 0.1 and 0.05 bare periods per step while keeping the oscillator cutoffs fixed.
 
+The [timing comparison and handoff](notes/2026-12-19-ed-mps.md) include
+the four run records and replay instructions. At the tabulated cutoffs,
+MPS ran 1.37× faster for four ions and 5.78× faster for five in single
+runs against the current dense solver. The methods have different
+numerical accuracy. The original MATLAB runtime remains unknown.
+
 The follow-up also qualifies the [original benchmarks](notes/2026-12-19-methods.md).
 For the same draws at the two flagged times, the fifth-mode window changes
 the mean by less than 2 × 10⁻⁹. Sampling explains the large discrepancy in
