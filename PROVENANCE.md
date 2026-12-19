@@ -247,3 +247,29 @@ to check both notes and their 13 and 14 manifest entries.
 only the four timestamp paths with exact hashes. Supplemental local
 patterns were used with the public scanner. The original private
 configuration was unavailable.
+
+### Fixed three-beat predictions at four additional durations
+
+OpenAI Codex prepared this test for human review. The previous
+12- and 48-period spectral records and 3,072-period SDs were known.
+DFN issued separate timestamps for the protocol, the numerical
+predictions and the scored results.
+
+| Note | Revision | UTC on 18 December 2026 | Request | Response | Files in manifest |
+|---|---|---|---|---|---:|
+| [Protocol](notes/2026-12-18-forecast-plan.md) | `0687759` | 16:52:41 | [TSQ](notes/timestamps/2026-12-18-forecast-plan.tsq) | [TSR](notes/timestamps/2026-12-18-forecast-plan.tsr) | 12 |
+| [Numerical predictions](notes/2026-12-18-forecast-lock.md) | `6042523` | 16:54:23 | [TSQ](notes/timestamps/2026-12-18-forecast-lock.tsq) | [TSR](notes/timestamps/2026-12-18-forecast-lock.tsr) | 8 |
+| [Results](notes/2026-12-18-forecast.md) | `653ef00` | 16:59:43 | [TSQ](notes/timestamps/2026-12-18-forecast.tsq) | [TSR](notes/timestamps/2026-12-18-forecast.tsr) | 18 |
+
+Revision `54456c9` contains the [scores](results/forecast/scores.json),
+[exploratory scan](results/forecast/miss.json), [plot](results/forecast/comparison.png)
+and tests. Scoring reads the [stamped predictions](results/forecast/predictions.json)
+at `6042523`. The start-time scan follows the scoring run. All
+observations are from simulations. The original signed inputs remain
+unchanged.
+
+Run `python -I tools/verify_notes.py 2026-12-18-forecast-plan 2026-12-18-forecast-lock 2026-12-18-forecast`.
+The [timestamp limits](#dfn-timestamp) apply. The scanner allowlist
+adds the six exact timestamp paths and digests. The public scanner
+used supplemental local patterns. The original private configuration
+was unavailable.

@@ -1,10 +1,9 @@
 # Clos PRL 2016 research handoff · 18 December 2026
 
-**Spectral comparison complete.** The [results note](notes/2026-12-18-spectral.md)
-and [plot](results/spectral/comparison.png) link the change in
-fluctuation ordering to the different attenuation of three beats.
-Human review and integration are pending. A follow-up could test
-whether these same three terms predict the spread at other durations.
+**Three-beat prediction test complete.** The [scores](notes/2026-12-18-forecast.md)
+meet the prespecified spread goal at all four new lengths. A separate
+SD proxy misses a rare 60-period reversal. Human review and integration
+are pending. The next question is how much whole-period starts miss.
 
 ## Verify the remote state before branching
 
@@ -13,8 +12,10 @@ The research stack was open on main at `d9a2e69`. The five earlier
 [PR #8 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50325889835)
 passed at `3239af7`. [PR #9 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50330469456)
 passed at `372bdf5`. [PR #10 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50332960816)
-passed at `da33264`. The [spectral protocol CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50336427124)
-passed at `60e6f6f`. Fetch current refs and check for intervening work.
+passed at `da33264`. [PR #11 CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50338112061)
+passed at `3310bc3`. Both the [forecast protocol](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50343011709)
+and [numerical prediction](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50343294724)
+checkpoints passed CI. Fetch current refs and check for intervening work.
 Preserve signed files at their checkpoints. The linked PRs depend on
 the preceding rows.
 
@@ -28,11 +29,11 @@ the preceding rows.
 | [#8](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/8) · independent review | review/fig4-independent | `3239af7` |
 | [#9](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/9) · observation windows | study/one-ion-windows | `372bdf5` |
 | [#10](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/10) · paired windows | study/paired-windows | `da33264` |
-| [Spectral study](notes/2026-12-18-spectral.md) | study/spectral-windows | `60e6f6f` plan, `c6b5f41` analysis, `292b0e9` evidence |
+| [#11](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/11) · spectral decomposition | study/spectral-windows | `3310bc3` |
+| [Forecast](notes/2026-12-18-forecast.md) | study/three-beat-prediction | `0687759` plan, `6042523` predictions, `54456c9` analysis, `653ef00` evidence |
 
-The [spectral evidence](https://github.com/uwarring82/clos-prl-2016-sandbox/commit/292b0e9)
-includes the thirteenth DFN response and passed [CI](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50337757802).
-The local suite passed 57 tests
+The [results revision](https://github.com/uwarring82/clos-prl-2016-sandbox/commit/653ef00)
+contains the sixteenth DFN response. The local suite passed 63 tests
 and three subtests. Python, NumPy, SciPy, Matplotlib, pytest and OpenSSL 3
 suffice for the offline checks.
 
@@ -46,9 +47,11 @@ python -I tools/verify_notes.py 2026-12-18-comparison 2026-12-18-fig3 2026-12-18
 python -I tools/verify_notes.py 2026-12-18-windows-plan 2026-12-18-windows
 python -I tools/verify_notes.py 2026-12-18-paired-plan 2026-12-18-paired
 python -I tools/verify_notes.py 2026-12-18-spectral-plan 2026-12-18-spectral
-python -I experiments/spectral_study.py > replay.json
-python -I experiments/spectral_check.py > check.json
-python -I experiments/spectral_plot.py replay.png
+python -I tools/verify_notes.py 2026-12-18-forecast-plan 2026-12-18-forecast-lock 2026-12-18-forecast
+python -I experiments/forecast.py > predictions.json
+python -I experiments/forecast_score.py > scores.json
+python -I experiments/forecast_miss.py > miss.json
+python -I experiments/forecast_plot.py replay.png
 (cd numerics && python -m pytest -q)
 ```
 
@@ -59,6 +62,15 @@ The original private configuration was unavailable.
 
 ## Conclusions to carry forward
 
+- [Forecast](results/forecast/comparison.png). The [predictions](results/forecast/predictions.json)
+  for 24, 36, 60 and 72 periods underestimated spread by 1.62% to
+  3.58%. These lengths share 3,001 centers. The mean absolute relative
+  error is 2.63% against 28.29% for the inverse-length baseline.
+  [Actual reversal counts](results/forecast/scores.json) were 673, 477,
+  one and zero. The [local scan](results/forecast/miss.json) around
+  the 60-period miss at start 120 gave 41 positives in 129 samples.
+  The neighborhood was chosen after scoring. It includes the miss.
+  The samples overlap. Do not extrapolate its fraction.
 - [Spectral comparison](results/spectral/run.json). At matched centers
   the spread of the variance difference drops by a factor of 6.33
   from 12 to 48 periods. A 28.84 kHz contribution loses a factor of 12.45 in
@@ -103,23 +115,22 @@ The original private configuration was unavailable.
 
 ## Suggested bounded follow-up
 
-1. Review the [frozen protocol](notes/2026-12-18-spectral-plan.md),
-   [finite sums](experiments/spectral.py) and [independent calculation](experiments/spectral_check.py).
-   Keep the signed covariance shares distinct from a fit or an
-   intervention on the Hamiltonian.
-2. Consider a separate prospective check at 24, 36, 60 and 72 bare
-   Rabi periods. Use the same three +0.70 MHz beats (28.84, 12.08
-   and 16.76 kHz) at every length without re-ranking. Fix centers,
-   the forecast of the spread from those three terms, comparison
-   metrics, numerical resolution and tolerances before computing.
-   A finite window can suppress a beat and then pass more of it
-   again. Test this possibility without presuming monotonic decay.
-3. Score the prediction against complete time-domain traces. Keep
-   spread and rare reversals separate. A model that captures most of
-   the spread may still miss the largest excursions. The samples
-   overlap and the long reference remains finite. Preserve the 82
-   versus 92 point ambiguity. A one-ion calculation cannot establish
-   a five-ion mechanism. Use a separate branch, tests, [DFN records](PROVENANCE.md#dfn-timestamp)
+1. Review the [protocol](notes/2026-12-18-forecast-plan.md),
+   [frozen forecast](notes/2026-12-18-forecast-lock.md) and
+   [scoring program](experiments/forecast_score.py). Verify that
+   target-window values only enter scoring. Keep the forecasts fixed.
+2. Consider a separate start-phase sensitivity study at 60 and 72
+   periods across the whole trace. The integer-start results and the
+   119 to 121 local scan at 60 are known. Before calculating further,
+   specify the anchor range, fractional offsets and common endpoints.
+   Avoid giving the last whole-period start more weight or wrapping
+   samples past the trace. Keep the two detunings on a common clock.
+3. Compare the number of positive starts, their contiguous time
+   intervals and the largest SD contrast as the offset grid is refined.
+   Check the SD threshold and cadence separately. A zero count on one
+   grid need not exclude subperiod reversals. Keep the historical 82
+   versus 92 point choice and five-ion interpretation open. Preserve
+   signed records. Use a separate branch, tests, [DFN records](PROVENANCE.md#dfn-timestamp)
    and an updated handoff.
 
 Keep [#3](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3)

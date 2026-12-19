@@ -1,6 +1,8 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
+[Research handoff](HANDOFF.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
+
+[Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
 
 Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401:
 effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
@@ -205,6 +207,30 @@ python -I experiments/spectral_study.py > replay.json
 python -I experiments/spectral_check.py
 python -I experiments/spectral_plot.py replay.png
 python -I tools/verify_notes.py 2026-12-18-spectral-plan 2026-12-18-spectral
+```
+
+## Can three beats predict the spread at other durations?
+
+At 24, 36, 60 and 72 bare Rabi periods the three fixed beats predict
+the spread of the one-ion variance difference across 3,001 matched
+positions with 2.63% mean absolute relative error. The inverse-length
+baseline gives 28.29%. The separate SD proxy misses the only 60-period
+reversal on this grid. We recorded the numerical predictions before
+scoring. The local scan around the miss was exploratory.
+
+[Protocol](notes/2026-12-18-forecast-plan.md) ·
+[Frozen predictions](notes/2026-12-18-forecast-lock.md) ·
+[Results and limitations](notes/2026-12-18-forecast.md) ·
+[Figure](results/forecast/comparison.png) ·
+[Scores](results/forecast/scores.json) · [Local scan](results/forecast/miss.json)
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I tools/verify_notes.py 2026-12-18-forecast-plan 2026-12-18-forecast-lock 2026-12-18-forecast
+python -I experiments/forecast.py > predictions.json
+python -I experiments/forecast_score.py > scores.json
+python -I experiments/forecast_miss.py > miss.json
+python -I experiments/forecast_plot.py replay.png
 ```
 
 ## Disclaimers
