@@ -1,0 +1,1690 @@
+{
+  "started_utc": "2026-12-18T20:45:01.992245+00:00",
+  "elapsed_s": 24.027343509995262,
+  "replay_complete_utc": "2026-12-18T20:45:13.227124+00:00",
+  "prediction_commit": "cfb099d",
+  "lock_sha256": "ccc32af1fee549d075282e10b4547ceefa62560a66720135f5cbb903c9033c0d",
+  "script_sha256": "798cd0093ebbaa780b8b50aacc054e8f02405dfa4d5f5be2fd857eb9589c1923",
+  "predictions_sha256": "0d5772b2668893300a70f2d390a1a2aa58f70d676dfc7c8047e10046c11d7bdf",
+  "settings": {
+    "base": "c5c3a9e",
+    "unit": "bare Rabi period",
+    "previous_block": [
+      1,
+      3073
+    ],
+    "test_block": [
+      3073,
+      6145
+    ],
+    "lengths": [
+      60,
+      72
+    ],
+    "divisions": 128,
+    "detuning_MHz": [
+      0.0,
+      0.7
+    ],
+    "cutoff_rate": [
+      [
+        30,
+        64
+      ],
+      [
+        30,
+        128
+      ],
+      [
+        40,
+        64
+      ]
+    ],
+    "primary_setting": [
+      30,
+      64
+    ],
+    "ranking": [
+      "-abs(c)",
+      "frequency",
+      "i",
+      "j"
+    ],
+    "budgets": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "primary_k": 32,
+    "power_target": 0.9999,
+    "band": 0.001,
+    "min_precision": 0.9,
+    "min_recall": 0.9,
+    "min_interval_recall": 0.8,
+    "tolerance": 1e-08
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "primary_decision": "fail",
+  "cases": [
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "lengths": [
+        {
+          "length": 60,
+          "actual": {
+            "counts": [
+              383718,
+              1636,
+              182
+            ],
+            "positive_fraction": 0.00047207005312084995,
+            "runs": [
+              {
+                "first": 3260.1328125,
+                "last": 3260.671875,
+                "samples": 70,
+                "peak": {
+                  "start": 3260.5234375,
+                  "d": 0.0016832904853703035
+                }
+              },
+              {
+                "first": 4703.6484375,
+                "last": 4703.7109375,
+                "samples": 9,
+                "peak": {
+                  "start": 4703.6796875,
+                  "d": 0.0011335015295718676
+                }
+              },
+              {
+                "first": 4778.9375,
+                "last": 4779.2421875,
+                "samples": 40,
+                "peak": {
+                  "start": 4779.0546875,
+                  "d": 0.00196467612732687
+                }
+              },
+              {
+                "first": 4780.3671875,
+                "last": 4780.59375,
+                "samples": 30,
+                "peak": {
+                  "start": 4780.4921875,
+                  "d": 0.001762368253465485
+                }
+              },
+              {
+                "first": 4780.8671875,
+                "last": 4781.1171875,
+                "samples": 33,
+                "peak": {
+                  "start": 4781.0,
+                  "d": 0.002333410033780847
+                }
+              }
+            ],
+            "minimum": {
+              "start": 5021.2578125,
+              "d": -0.040403958354929326
+            },
+            "maximum": {
+              "start": 4781.0,
+              "d": 0.002333410033780847
+            },
+            "spread": 0.004752841684735835,
+            "endpoint_d": -0.024181292999755688,
+            "closest_to_band": 3.158560304425753e-07,
+            "labels_sha256": "5d8b181beb2e699d74b066e6ef6a4ba9dbb8cbadd33ebfa407f8e4e4e32a5a20"
+          },
+          "verification": {
+            "checked_pairs": 385537,
+            "max_error_zero_positive_difference": [
+              2.0797252808790745e-12,
+              5.435984995472154e-12,
+              6.727840506925986e-12
+            ],
+            "direct_positions": 28,
+            "max_direct_error": 5.551115123125783e-17
+          },
+          "models": [
+            {
+              "k": 0,
+              "matrix": [
+                [
+                  383718,
+                  0,
+                  0
+                ],
+                [
+                  1636,
+                  0,
+                  0
+                ],
+                [
+                  182,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 182,
+              "precision": null,
+              "recall": 0.0,
+              "hits_per_actual_run": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": 0.0,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -6.7235192171343e-05,
+              "rmse": 0.002471201149103558,
+              "max_absolute_error": 0.008490549388720015,
+              "spread_relative_error": -0.04000203377013234,
+              "meets_condition": false
+            },
+            {
+              "k": 8,
+              "matrix": [
+                [
+                  383070,
+                  648,
+                  0
+                ],
+                [
+                  591,
+                  991,
+                  54
+                ],
+                [
+                  0,
+                  142,
+                  40
+                ]
+              ],
+              "hits": 40,
+              "false_alarms": 54,
+              "misses": 142,
+              "precision": 0.425531914893617,
+              "recall": 0.21978021978021978,
+              "hits_per_actual_run": [
+                0,
+                0,
+                24,
+                0,
+                16
+              ],
+              "hits_per_predicted_run": [
+                0,
+                0,
+                24,
+                16,
+                0
+              ],
+              "runs_hit": 2,
+              "interval_recall": 0.4,
+              "wholly_false_runs": 3,
+              "predicted_fraction": 0.000243816401062417,
+              "mean_signed_error": 0.0002596810996195786,
+              "rmse": 0.0011105991951027108,
+              "max_absolute_error": 0.0037515205854234956,
+              "spread_relative_error": -0.008266778656009555,
+              "meets_condition": false
+            },
+            {
+              "k": 16,
+              "matrix": [
+                [
+                  383379,
+                  339,
+                  0
+                ],
+                [
+                  320,
+                  1301,
+                  15
+                ],
+                [
+                  0,
+                  32,
+                  150
+                ]
+              ],
+              "hits": 150,
+              "false_alarms": 15,
+              "misses": 32,
+              "precision": 0.9090909090909091,
+              "recall": 0.8241758241758241,
+              "hits_per_actual_run": [
+                70,
+                0,
+                29,
+                23,
+                28
+              ],
+              "hits_per_predicted_run": [
+                0,
+                70,
+                29,
+                23,
+                28
+              ],
+              "runs_hit": 4,
+              "interval_recall": 0.8,
+              "wholly_false_runs": 1,
+              "predicted_fraction": 0.00042797559760956175,
+              "mean_signed_error": -5.607229356653005e-05,
+              "rmse": 0.0006193950622870785,
+              "max_absolute_error": 0.0014277935140047937,
+              "spread_relative_error": -0.0021193684562308412,
+              "meets_condition": false
+            },
+            {
+              "k": 32,
+              "matrix": [
+                [
+                  383666,
+                  52,
+                  0
+                ],
+                [
+                  260,
+                  1373,
+                  3
+                ],
+                [
+                  0,
+                  20,
+                  162
+                ]
+              ],
+              "hits": 162,
+              "false_alarms": 3,
+              "misses": 20,
+              "precision": 0.9818181818181818,
+              "recall": 0.8901098901098901,
+              "hits_per_actual_run": [
+                58,
+                9,
+                36,
+                28,
+                31
+              ],
+              "hits_per_predicted_run": [
+                58,
+                9,
+                36,
+                28,
+                31
+              ],
+              "runs_hit": 5,
+              "interval_recall": 1.0,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.00042797559760956175,
+              "mean_signed_error": -1.1046510065061345e-05,
+              "rmse": 0.00021042750559634028,
+              "max_absolute_error": 0.00043279973489201984,
+              "spread_relative_error": -0.00018578830850790595,
+              "meets_condition": false
+            },
+            {
+              "k": 64,
+              "matrix": [
+                [
+                  383717,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1636,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  182
+                ]
+              ],
+              "hits": 182,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "hits_per_actual_run": [
+                70,
+                9,
+                40,
+                30,
+                33
+              ],
+              "hits_per_predicted_run": [
+                70,
+                9,
+                40,
+                30,
+                33
+              ],
+              "runs_hit": 5,
+              "interval_recall": 1.0,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.00047207005312084995,
+              "mean_signed_error": -7.043429049376149e-08,
+              "rmse": 1.7475523681877292e-06,
+              "max_absolute_error": 6.304184058614215e-06,
+              "spread_relative_error": 2.133991956698722e-06,
+              "meets_condition": true
+            }
+          ]
+        },
+        {
+          "length": 72,
+          "actual": {
+            "counts": [
+              384000,
+              0,
+              0
+            ],
+            "positive_fraction": 0.0,
+            "runs": [],
+            "minimum": {
+              "start": 4310.015625,
+              "d": -0.032327889779463714
+            },
+            "maximum": {
+              "start": 6037.703125,
+              "d": -0.0021055378952492543
+            },
+            "spread": 0.0034153501429786434,
+            "endpoint_d": -0.02394636639805331,
+            "closest_to_band": 0.0011055378952492543,
+            "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+          },
+          "verification": {
+            "checked_pairs": 384001,
+            "max_error_zero_positive_difference": [
+              1.442734820500391e-12,
+              4.18198808915804e-12,
+              4.820199794863811e-12
+            ],
+            "direct_positions": 4,
+            "max_direct_error": 5.551115123125783e-17
+          },
+          "models": [
+            {
+              "k": 0,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -6.349238205616944e-05,
+              "rmse": 0.0015772653175448205,
+              "max_absolute_error": 0.006381755016843682,
+              "spread_relative_error": -0.0338848536002897,
+              "meets_condition": true
+            },
+            {
+              "k": 8,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": 0.0002649033895582669,
+              "rmse": 0.0010166706099026183,
+              "max_absolute_error": 0.0032248289699160493,
+              "spread_relative_error": -0.013314387261274319,
+              "meets_condition": true
+            },
+            {
+              "k": 16,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -5.817089729914257e-05,
+              "rmse": 0.0005642732139734526,
+              "max_absolute_error": 0.0012773399793551965,
+              "spread_relative_error": -0.003506757530768012,
+              "meets_condition": true
+            },
+            {
+              "k": 32,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -1.0515289854554716e-05,
+              "rmse": 0.0001850072874193717,
+              "max_absolute_error": 0.0003880433574580122,
+              "spread_relative_error": -0.0001820782696456691,
+              "meets_condition": true
+            },
+            {
+              "k": 64,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -7.228827984197012e-08,
+              "rmse": 1.369803403115709e-06,
+              "max_absolute_error": 5.208747300589067e-06,
+              "spread_relative_error": 1.9531846147113896e-06,
+              "meets_condition": true
+            }
+          ]
+        }
+      ],
+      "primary_decision": "fail"
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "lengths": [
+        {
+          "length": 60,
+          "actual": {
+            "counts": [
+              383716,
+              1637,
+              183
+            ],
+            "positive_fraction": 0.00047466384462151396,
+            "runs": [
+              {
+                "first": 3260.125,
+                "last": 3260.6640625,
+                "samples": 70,
+                "peak": {
+                  "start": 3260.5234375,
+                  "d": 0.0016827431108787927
+                }
+              },
+              {
+                "first": 4703.6484375,
+                "last": 4703.7109375,
+                "samples": 9,
+                "peak": {
+                  "start": 4703.6796875,
+                  "d": 0.0011328078272665465
+                }
+              },
+              {
+                "first": 4778.9296875,
+                "last": 4779.234375,
+                "samples": 40,
+                "peak": {
+                  "start": 4779.0546875,
+                  "d": 0.0019635219626260025
+                }
+              },
+              {
+                "first": 4780.359375,
+                "last": 4780.59375,
+                "samples": 31,
+                "peak": {
+                  "start": 4780.484375,
+                  "d": 0.001762031487728355
+                }
+              },
+              {
+                "first": 4780.8671875,
+                "last": 4781.1171875,
+                "samples": 33,
+                "peak": {
+                  "start": 4780.9921875,
+                  "d": 0.002333233243003552
+                }
+              }
+            ],
+            "minimum": {
+              "start": 5021.25,
+              "d": -0.04040065458563913
+            },
+            "maximum": {
+              "start": 4780.9921875,
+              "d": 0.002333233243003552
+            },
+            "spread": 0.004752197245131259,
+            "endpoint_d": -0.02418655255588681,
+            "closest_to_band": 3.357432575854316e-07,
+            "labels_sha256": "568f9fefb37190da90d8229af3520a11955574ceca48db389fe25c27e4b1ed0c"
+          },
+          "verification": {
+            "checked_pairs": 385537,
+            "max_error_zero_positive_difference": [
+              2.079170169366762e-12,
+              5.430600413802722e-12,
+              6.724232282095954e-12
+            ],
+            "direct_positions": 28,
+            "max_direct_error": 5.551115123125783e-17
+          },
+          "models": [
+            {
+              "k": 0,
+              "matrix": [
+                [
+                  383716,
+                  0,
+                  0
+                ],
+                [
+                  1637,
+                  0,
+                  0
+                ],
+                [
+                  183,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 183,
+              "precision": null,
+              "recall": 0.0,
+              "hits_per_actual_run": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": 0.0,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -6.998692989839021e-05,
+              "rmse": 0.0024709912562709234,
+              "max_absolute_error": 0.008491246734202929,
+              "spread_relative_error": -0.03999776971257618,
+              "meets_condition": false
+            },
+            {
+              "k": 8,
+              "matrix": [
+                [
+                  383071,
+                  645,
+                  0
+                ],
+                [
+                  591,
+                  990,
+                  56
+                ],
+                [
+                  0,
+                  143,
+                  40
+                ]
+              ],
+              "hits": 40,
+              "false_alarms": 56,
+              "misses": 143,
+              "precision": 0.4166666666666667,
+              "recall": 0.2185792349726776,
+              "hits_per_actual_run": [
+                0,
+                0,
+                23,
+                0,
+                17
+              ],
+              "hits_per_predicted_run": [
+                0,
+                0,
+                23,
+                17,
+                0
+              ],
+              "runs_hit": 2,
+              "interval_recall": 0.4,
+              "wholly_false_runs": 3,
+              "predicted_fraction": 0.000249003984063745,
+              "mean_signed_error": 0.00025966339717545164,
+              "rmse": 0.0011105212240978752,
+              "max_absolute_error": 0.0037510339637241707,
+              "spread_relative_error": -0.008266701070941629,
+              "meets_condition": false
+            },
+            {
+              "k": 16,
+              "matrix": [
+                [
+                  383379,
+                  337,
+                  0
+                ],
+                [
+                  322,
+                  1300,
+                  15
+                ],
+                [
+                  0,
+                  34,
+                  149
+                ]
+              ],
+              "hits": 149,
+              "false_alarms": 15,
+              "misses": 34,
+              "precision": 0.9085365853658537,
+              "recall": 0.8142076502732241,
+              "hits_per_actual_run": [
+                70,
+                0,
+                29,
+                22,
+                28
+              ],
+              "hits_per_predicted_run": [
+                0,
+                70,
+                29,
+                22,
+                28
+              ],
+              "runs_hit": 4,
+              "interval_recall": 0.8,
+              "wholly_false_runs": 1,
+              "predicted_fraction": 0.00042538180610889774,
+              "mean_signed_error": -5.606903903847181e-05,
+              "rmse": 0.0006193537008895386,
+              "max_absolute_error": 0.0014276964331489395,
+              "spread_relative_error": -0.0021192812521219073,
+              "meets_condition": false
+            },
+            {
+              "k": 32,
+              "matrix": [
+                [
+                  383667,
+                  49,
+                  0
+                ],
+                [
+                  260,
+                  1374,
+                  3
+                ],
+                [
+                  0,
+                  21,
+                  162
+                ]
+              ],
+              "hits": 162,
+              "false_alarms": 3,
+              "misses": 21,
+              "precision": 0.9818181818181818,
+              "recall": 0.8852459016393442,
+              "hits_per_actual_run": [
+                58,
+                9,
+                37,
+                27,
+                31
+              ],
+              "hits_per_predicted_run": [
+                58,
+                9,
+                37,
+                27,
+                31
+              ],
+              "runs_hit": 5,
+              "interval_recall": 1.0,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.00042797559760956175,
+              "mean_signed_error": -1.1045999613276412e-05,
+              "rmse": 0.00021041376166116855,
+              "max_absolute_error": 0.0004327596999612604,
+              "spread_relative_error": -0.0001857738745018045,
+              "meets_condition": false
+            },
+            {
+              "k": 64,
+              "matrix": [
+                [
+                  383716,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1636,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  183
+                ]
+              ],
+              "hits": 183,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "hits_per_actual_run": [
+                70,
+                9,
+                40,
+                31,
+                33
+              ],
+              "hits_per_predicted_run": [
+                70,
+                9,
+                40,
+                31,
+                33
+              ],
+              "runs_hit": 5,
+              "interval_recall": 1.0,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.00047466384462151396,
+              "mean_signed_error": -7.042494627621312e-08,
+              "rmse": 1.7473157638687518e-06,
+              "max_absolute_error": 6.302932798130101e-06,
+              "spread_relative_error": 2.1333892457064962e-06,
+              "meets_condition": true
+            }
+          ]
+        },
+        {
+          "length": 72,
+          "actual": {
+            "counts": [
+              384000,
+              0,
+              0
+            ],
+            "positive_fraction": 0.0,
+            "runs": [],
+            "minimum": {
+              "start": 4310.0078125,
+              "d": -0.032325875608874066
+            },
+            "maximum": {
+              "start": 6037.703125,
+              "d": -0.00210542943004588
+            },
+            "spread": 0.0034149573353498444,
+            "endpoint_d": -0.02394681808437943,
+            "closest_to_band": 0.0011054294300458798,
+            "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+          },
+          "verification": {
+            "checked_pairs": 384001,
+            "max_error_zero_positive_difference": [
+              1.446620601086579e-12,
+              4.1539549577862545e-12,
+              4.802269693016115e-12
+            ],
+            "direct_positions": 4,
+            "max_direct_error": 5.551115123125783e-17
+          },
+          "models": [
+            {
+              "k": 0,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -6.605633775511144e-05,
+              "rmse": 0.001577180466685742,
+              "max_absolute_error": 0.006378107709643643,
+              "spread_relative_error": -0.0338798583076666,
+              "meets_condition": true
+            },
+            {
+              "k": 8,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": 0.0002648881806367878,
+              "rmse": 0.0010166112783108517,
+              "max_absolute_error": 0.003224616956198967,
+              "spread_relative_error": -0.013314311800245004,
+              "meets_condition": true
+            },
+            {
+              "k": 16,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -5.816766398384792e-05,
+              "rmse": 0.0005642421686977582,
+              "max_absolute_error": 0.0012772700169051965,
+              "spread_relative_error": -0.0035071558504000677,
+              "meets_condition": true
+            },
+            {
+              "k": 32,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -1.0514847996832508e-05,
+              "rmse": 0.00018499724583782848,
+              "max_absolute_error": 0.0003880087412396205,
+              "spread_relative_error": -0.0001820335455110511,
+              "meets_condition": true
+            },
+            {
+              "k": 64,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -7.228210252259708e-08,
+              "rmse": 1.3696101063230952e-06,
+              "max_absolute_error": 5.206366550936092e-06,
+              "spread_relative_error": 1.9533220647627303e-06,
+              "meets_condition": true
+            }
+          ]
+        }
+      ],
+      "primary_decision": "fail"
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "lengths": [
+        {
+          "length": 60,
+          "actual": {
+            "counts": [
+              383718,
+              1636,
+              182
+            ],
+            "positive_fraction": 0.00047207005312084995,
+            "runs": [
+              {
+                "first": 3260.1328125,
+                "last": 3260.671875,
+                "samples": 70,
+                "peak": {
+                  "start": 3260.5234375,
+                  "d": 0.0016832907026985144
+                }
+              },
+              {
+                "first": 4703.6484375,
+                "last": 4703.7109375,
+                "samples": 9,
+                "peak": {
+                  "start": 4703.6796875,
+                  "d": 0.001133501494678224
+                }
+              },
+              {
+                "first": 4778.9375,
+                "last": 4779.2421875,
+                "samples": 40,
+                "peak": {
+                  "start": 4779.0546875,
+                  "d": 0.001964676312863567
+                }
+              },
+              {
+                "first": 4780.3671875,
+                "last": 4780.59375,
+                "samples": 30,
+                "peak": {
+                  "start": 4780.4921875,
+                  "d": 0.0017623683153159542
+                }
+              },
+              {
+                "first": 4780.8671875,
+                "last": 4781.1171875,
+                "samples": 33,
+                "peak": {
+                  "start": 4781.0,
+                  "d": 0.002333410016284454
+                }
+              }
+            ],
+            "minimum": {
+              "start": 5021.2578125,
+              "d": -0.04040395837949229
+            },
+            "maximum": {
+              "start": 4781.0,
+              "d": 0.002333410016284454
+            },
+            "spread": 0.004752841684760018,
+            "endpoint_d": -0.024181293159992956,
+            "closest_to_band": 3.157148847363414e-07,
+            "labels_sha256": "5d8b181beb2e699d74b066e6ef6a4ba9dbb8cbadd33ebfa407f8e4e4e32a5a20"
+          },
+          "verification": {
+            "checked_pairs": 385537,
+            "max_error_zero_positive_difference": [
+              1.981914632409598e-12,
+              2.2132573551658652e-11,
+              2.192679371404438e-11
+            ],
+            "direct_positions": 28,
+            "max_direct_error": 5.551115123125783e-17
+          },
+          "models": [
+            {
+              "k": 0,
+              "matrix": [
+                [
+                  383718,
+                  0,
+                  0
+                ],
+                [
+                  1636,
+                  0,
+                  0
+                ],
+                [
+                  182,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 182,
+              "precision": null,
+              "recall": 0.0,
+              "hits_per_actual_run": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": 0.0,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -6.723519420942427e-05,
+              "rmse": 0.002471201148196939,
+              "max_absolute_error": 0.008490549608235753,
+              "spread_relative_error": -0.04000203379911704,
+              "meets_condition": false
+            },
+            {
+              "k": 8,
+              "matrix": [
+                [
+                  383070,
+                  648,
+                  0
+                ],
+                [
+                  591,
+                  991,
+                  54
+                ],
+                [
+                  0,
+                  142,
+                  40
+                ]
+              ],
+              "hits": 40,
+              "false_alarms": 54,
+              "misses": 142,
+              "precision": 0.425531914893617,
+              "recall": 0.21978021978021978,
+              "hits_per_actual_run": [
+                0,
+                0,
+                24,
+                0,
+                16
+              ],
+              "hits_per_predicted_run": [
+                0,
+                0,
+                24,
+                16,
+                0
+              ],
+              "runs_hit": 2,
+              "interval_recall": 0.4,
+              "wholly_false_runs": 3,
+              "predicted_fraction": 0.000243816401062417,
+              "mean_signed_error": 0.00025968110241273345,
+              "rmse": 0.001110599193132794,
+              "max_absolute_error": 0.0037515205690123454,
+              "spread_relative_error": -0.008266778694547727,
+              "meets_condition": false
+            },
+            {
+              "k": 16,
+              "matrix": [
+                [
+                  383379,
+                  339,
+                  0
+                ],
+                [
+                  320,
+                  1301,
+                  15
+                ],
+                [
+                  0,
+                  32,
+                  150
+                ]
+              ],
+              "hits": 150,
+              "false_alarms": 15,
+              "misses": 32,
+              "precision": 0.9090909090909091,
+              "recall": 0.8241758241758241,
+              "hits_per_actual_run": [
+                70,
+                0,
+                29,
+                23,
+                28
+              ],
+              "hits_per_predicted_run": [
+                0,
+                70,
+                29,
+                23,
+                28
+              ],
+              "runs_hit": 4,
+              "interval_recall": 0.8,
+              "wholly_false_runs": 1,
+              "predicted_fraction": 0.00042797559760956175,
+              "mean_signed_error": -5.6072290769333064e-05,
+              "rmse": 0.0006193950606056031,
+              "max_absolute_error": 0.001427793407568767,
+              "spread_relative_error": -0.0021193684948328517,
+              "meets_condition": false
+            },
+            {
+              "k": 32,
+              "matrix": [
+                [
+                  383666,
+                  52,
+                  0
+                ],
+                [
+                  260,
+                  1373,
+                  3
+                ],
+                [
+                  0,
+                  20,
+                  162
+                ]
+              ],
+              "hits": 162,
+              "false_alarms": 3,
+              "misses": 20,
+              "precision": 0.9818181818181818,
+              "recall": 0.8901098901098901,
+              "hits_per_actual_run": [
+                58,
+                9,
+                36,
+                28,
+                31
+              ],
+              "hits_per_predicted_run": [
+                58,
+                9,
+                36,
+                28,
+                31
+              ],
+              "runs_hit": 5,
+              "interval_recall": 1.0,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.00042797559760956175,
+              "mean_signed_error": -1.1046507268700156e-05,
+              "rmse": 0.00021042749557974335,
+              "max_absolute_error": 0.00043279968515169687,
+              "spread_relative_error": -0.00018578834669447097,
+              "meets_condition": false
+            },
+            {
+              "k": 64,
+              "matrix": [
+                [
+                  383717,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1636,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  182
+                ]
+              ],
+              "hits": 182,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "hits_per_actual_run": [
+                70,
+                9,
+                40,
+                30,
+                33
+              ],
+              "hits_per_predicted_run": [
+                70,
+                9,
+                40,
+                30,
+                33
+              ],
+              "runs_hit": 5,
+              "interval_recall": 1.0,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.00047207005312084995,
+              "mean_signed_error": -7.043149525807462e-08,
+              "rmse": 1.7475520747517326e-06,
+              "max_absolute_error": 6.304171620952204e-06,
+              "spread_relative_error": 2.1339540159370785e-06,
+              "meets_condition": true
+            }
+          ]
+        },
+        {
+          "length": 72,
+          "actual": {
+            "counts": [
+              384000,
+              0,
+              0
+            ],
+            "positive_fraction": 0.0,
+            "runs": [],
+            "minimum": {
+              "start": 4310.015625,
+              "d": -0.032327889730856985
+            },
+            "maximum": {
+              "start": 6037.703125,
+              "d": -0.002105537967825144
+            },
+            "spread": 0.0034153501429897083,
+            "endpoint_d": -0.02394636640048381,
+            "closest_to_band": 0.001105537967825144,
+            "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+          },
+          "verification": {
+            "checked_pairs": 384001,
+            "max_error_zero_positive_difference": [
+              1.8513524047136798e-12,
+              1.2309653296682654e-11,
+              1.2792655823545829e-11
+            ],
+            "direct_positions": 4,
+            "max_direct_error": 5.551115123125783e-17
+          },
+          "models": [
+            {
+              "k": 0,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -6.34923840006161e-05,
+              "rmse": 0.0015772653163529228,
+              "max_absolute_error": 0.0063817549630060255,
+              "spread_relative_error": -0.03388485362333049,
+              "meets_condition": true
+            },
+            {
+              "k": 8,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": 0.0002649033924420477,
+              "rmse": 0.0010166706085470508,
+              "max_absolute_error": 0.003224828944799585,
+              "spread_relative_error": -0.013314387287529317,
+              "meets_condition": true
+            },
+            {
+              "k": 16,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -5.8170894410157666e-05,
+              "rmse": 0.0005642732127717678,
+              "max_absolute_error": 0.0012773399389092721,
+              "spread_relative_error": -0.003506757556479112,
+              "meets_condition": true
+            },
+            {
+              "k": 32,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -1.0515286966529237e-05,
+              "rmse": 0.0001850072786570682,
+              "max_absolute_error": 0.0003880433108938708,
+              "spread_relative_error": -0.0001820782955016531,
+              "meets_condition": true
+            },
+            {
+              "k": 64,
+              "matrix": [
+                [
+                  384000,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "hits": 0,
+              "false_alarms": 0,
+              "misses": 0,
+              "precision": null,
+              "recall": null,
+              "hits_per_actual_run": [],
+              "hits_per_predicted_run": [],
+              "runs_hit": 0,
+              "interval_recall": null,
+              "wholly_false_runs": 0,
+              "predicted_fraction": 0.0,
+              "mean_signed_error": -7.228539277401432e-08,
+              "rmse": 1.3698024519322463e-06,
+              "max_absolute_error": 5.208629559272371e-06,
+              "spread_relative_error": 1.9531589681154315e-06,
+              "meets_condition": true
+            }
+          ]
+        }
+      ],
+      "primary_decision": "fail"
+    }
+  ]
+}

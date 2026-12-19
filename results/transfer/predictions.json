@@ -1,0 +1,1742 @@
+{
+  "started_utc": "2026-12-18T20:42:13.404682+00:00",
+  "elapsed_s": 21.858840554996277,
+  "plan_commit": "a13d9e7",
+  "plan_sha256": "1ca74c19ddb6390ef5d2908d2d5260b6571b573f38375dc6d8f828190c85d324",
+  "script_sha256": "d12045bc8969c140a86173b9888aea7bbda533c23f263f23c12403e197ee2685",
+  "selection_sha256": "fb3f1fd94b10cdbd26d592e89e77bbc6755f8e4bf81b0556c8b85b7ce3641749",
+  "baseline_sha256": "2bba9bd0f52c04cc22473576481f66fad09e7464b97776ea78187406025a6799",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cases": [
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 60,
+      "k": 0,
+      "prediction": {
+        "counts": [
+          385536,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 3323.7734375,
+          "d": -0.03470887588417132
+        },
+        "maximum": {
+          "start": 5741.0234375,
+          "d": -0.003983755783682541
+        },
+        "spread": 0.004562718351158939,
+        "endpoint_d": -0.02351085774030226,
+        "closest_to_band": 0.002983755783682541,
+        "labels_sha256": "7dee47daf8ad05f424939fc3015218a0c51a7643e0aa70fdb2ba2d91ec92e907"
+      },
+      "validation": null
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 72,
+      "k": 0,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4503.2265625,
+          "d": -0.02610157553358461
+        },
+        "maximum": {
+          "start": 5735.0234375,
+          "d": -0.004832384612839136
+        },
+        "spread": 0.0032996215033900835,
+        "endpoint_d": -0.02603228889108944,
+        "closest_to_band": 0.0038323846128391357,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": null
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 60,
+      "k": 8,
+      "prediction": {
+        "counts": [
+          383661,
+          1781,
+          94
+        ],
+        "positive_fraction": 0.000243816401062417,
+        "runs": [
+          {
+            "first": 3385.5390625,
+            "last": 3385.71875,
+            "samples": 24,
+            "peak": {
+              "start": 3385.6328125,
+              "d": 0.00200840245847006
+            }
+          },
+          {
+            "first": 3562.4765625,
+            "last": 3562.5625,
+            "samples": 12,
+            "peak": {
+              "start": 3562.5234375,
+              "d": 0.0011508327893236525
+            }
+          },
+          {
+            "first": 4778.9765625,
+            "last": 4779.15625,
+            "samples": 24,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.001417037333169946
+            }
+          },
+          {
+            "first": 4780.9375,
+            "last": 4781.0546875,
+            "samples": 16,
+            "peak": {
+              "start": 4780.9921875,
+              "d": 0.0014178196966945222
+            }
+          },
+          {
+            "first": 4958.2109375,
+            "last": 4958.34375,
+            "samples": 18,
+            "peak": {
+              "start": 4958.28125,
+              "d": 0.0013434682386249674
+            }
+          }
+        ],
+        "minimum": {
+          "start": 3145.640625,
+          "d": -0.04022432149841143
+        },
+        "maximum": {
+          "start": 3385.6328125,
+          "d": 0.00200840245847006
+        },
+        "spread": 0.004713550994541068,
+        "endpoint_d": -0.024546204572735708,
+        "closest_to_band": 3.940566843376944e-07,
+        "labels_sha256": "b2882711566c0837d1ba927eea6564a3a1327208b390407464fbc32d90e579ca"
+      },
+      "validation": {
+        "lines_per_detuning": 8,
+        "max_frequency_error": 3.186340080674199e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.5913936834976994e-12,
+          4.984290757903409e-12,
+          6.143752173670691e-12
+        ],
+        "kernel_starts": 172,
+        "max_kernel_error": 3.113065361048939e-12,
+        "max_abs_error": 6.143752173670691e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 72,
+      "k": 8,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.0,
+          "d": -0.030858210851593126
+        },
+        "maximum": {
+          "start": 6037.703125,
+          "d": -0.0024432483594983845
+        },
+        "spread": 0.003369876848542177,
+        "endpoint_d": -0.024282947770805308,
+        "closest_to_band": 0.0014432483594983845,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 8,
+        "max_frequency_error": 3.186340080674199e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.1035061753261743e-12,
+          3.7726488599787444e-12,
+          4.494293825985096e-12
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 2.4955038036011956e-12,
+        "max_abs_error": 4.494293825985096e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 60,
+      "k": 16,
+      "prediction": {
+        "counts": [
+          383699,
+          1672,
+          165
+        ],
+        "positive_fraction": 0.00042797559760956175,
+        "runs": [
+          {
+            "first": 3259.578125,
+            "last": 3259.640625,
+            "samples": 9,
+            "peak": {
+              "start": 3259.609375,
+              "d": 0.0010539625897705296
+            }
+          },
+          {
+            "first": 3260.1015625,
+            "last": 3260.6875,
+            "samples": 76,
+            "peak": {
+              "start": 3260.5234375,
+              "d": 0.0018879959912094235
+            }
+          },
+          {
+            "first": 4778.96875,
+            "last": 4779.1875,
+            "samples": 29,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.0015753579154901276
+            }
+          },
+          {
+            "first": 4780.3984375,
+            "last": 4780.5703125,
+            "samples": 23,
+            "peak": {
+              "start": 4780.4921875,
+              "d": 0.0014470182504319196
+            }
+          },
+          {
+            "first": 4780.890625,
+            "last": 4781.1015625,
+            "samples": 28,
+            "peak": {
+              "start": 4780.9921875,
+              "d": 0.002023760650614048
+            }
+          }
+        ],
+        "minimum": {
+          "start": 3501.234375,
+          "d": -0.040554269551053734
+        },
+        "maximum": {
+          "start": 4780.9921875,
+          "d": 0.002023760650614048
+        },
+        "spread": 0.004742768661991747,
+        "endpoint_d": -0.023694442400216786,
+        "closest_to_band": 1.6161232363389594e-07,
+        "labels_sha256": "3ba767642d12d767b3bb4f26b557551d9da34ba1aa3aa5d6d9302a21f8d3a2f0"
+      },
+      "validation": {
+        "lines_per_detuning": 16,
+        "max_frequency_error": 3.186340080674199e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.8940959911617483e-12,
+          5.426381566309146e-12,
+          6.553813047815993e-12
+        ],
+        "kernel_starts": 152,
+        "max_kernel_error": 3.071709553381652e-12,
+        "max_abs_error": 6.553813047815993e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 72,
+      "k": 16,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.015625,
+          "d": -0.031505953483786375
+        },
+        "maximum": {
+          "start": 6037.7109375,
+          "d": -0.0016491512407835751
+        },
+        "spread": 0.0034033733381445435,
+        "endpoint_d": -0.023320680238297087,
+        "closest_to_band": 0.0006491512407835751,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 16,
+        "max_frequency_error": 3.186340080674199e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.376232461325344e-12,
+          3.949951477011382e-12,
+          4.6369019734981975e-12
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 1.030675544910764e-12,
+        "max_abs_error": 4.6369019734981975e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 60,
+      "k": 32,
+      "prediction": {
+        "counts": [
+          383926,
+          1445,
+          165
+        ],
+        "positive_fraction": 0.00042797559760956175,
+        "runs": [
+          {
+            "first": 3260.1875,
+            "last": 3260.6328125,
+            "samples": 58,
+            "peak": {
+              "start": 3260.5234375,
+              "d": 0.0013483679495469025
+            }
+          },
+          {
+            "first": 4703.640625,
+            "last": 4703.7265625,
+            "samples": 12,
+            "peak": {
+              "start": 4703.6796875,
+              "d": 0.0012401634570269882
+            }
+          },
+          {
+            "first": 4778.9453125,
+            "last": 4779.21875,
+            "samples": 36,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.0018159951918008121
+            }
+          },
+          {
+            "first": 4780.375,
+            "last": 4780.5859375,
+            "samples": 28,
+            "peak": {
+              "start": 4780.4921875,
+              "d": 0.001624915816306971
+            }
+          },
+          {
+            "first": 4780.875,
+            "last": 4781.109375,
+            "samples": 31,
+            "peak": {
+              "start": 4781.0,
+              "d": 0.002212911347413915
+            }
+          }
+        ],
+        "minimum": {
+          "start": 5021.2578125,
+          "d": -0.040135172348931936
+        },
+        "maximum": {
+          "start": 4781.0,
+          "d": 0.002212911347413915
+        },
+        "spread": 0.0047519586623186215,
+        "endpoint_d": -0.024327420725572424,
+        "closest_to_band": 4.25208248064704e-08,
+        "labels_sha256": "486faffee445c8858df957eece268ba4e8b3ab60187b350970af475e4e6f3320"
+      },
+      "validation": {
+        "lines_per_detuning": 32,
+        "max_frequency_error": 3.2862601528904634e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.9435009157575678e-12,
+          5.5956350664132515e-12,
+          6.6732175341144284e-12
+        ],
+        "kernel_starts": 148,
+        "max_kernel_error": 3.0218605395759823e-12,
+        "max_abs_error": 6.6732175341144284e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 72,
+      "k": 32,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.0078125,
+          "d": -0.03217714176653458
+        },
+        "maximum": {
+          "start": 6037.7109375,
+          "d": -0.002206622271899439
+        },
+        "spread": 0.0034147282819343757,
+        "endpoint_d": -0.024110333267617967,
+        "closest_to_band": 0.0012066222718994388,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 32,
+        "max_frequency_error": 3.2862601528904634e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.3248846464364306e-12,
+          4.072076009720149e-12,
+          4.630129613047984e-12
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 2.504885188159278e-12,
+        "max_abs_error": 4.630129613047984e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 60,
+      "k": 64,
+      "prediction": {
+        "counts": [
+          383717,
+          1637,
+          182
+        ],
+        "positive_fraction": 0.00047207005312084995,
+        "runs": [
+          {
+            "first": 3260.1328125,
+            "last": 3260.671875,
+            "samples": 70,
+            "peak": {
+              "start": 3260.5234375,
+              "d": 0.0016849716377111967
+            }
+          },
+          {
+            "first": 4703.6484375,
+            "last": 4703.7109375,
+            "samples": 9,
+            "peak": {
+              "start": 4703.6796875,
+              "d": 0.0011310300685839492
+            }
+          },
+          {
+            "first": 4778.9375,
+            "last": 4779.2421875,
+            "samples": 40,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.0019613821072492765
+            }
+          },
+          {
+            "first": 4780.3671875,
+            "last": 4780.59375,
+            "samples": 30,
+            "peak": {
+              "start": 4780.4921875,
+              "d": 0.0017601395297360822
+            }
+          },
+          {
+            "first": 4780.8671875,
+            "last": 4781.1171875,
+            "samples": 33,
+            "peak": {
+              "start": 4781.0,
+              "d": 0.0023311563736351237
+            }
+          }
+        ],
+        "minimum": {
+          "start": 5021.2578125,
+          "d": -0.04040561621680838
+        },
+        "maximum": {
+          "start": 4781.0,
+          "d": 0.0023311563736351237
+        },
+        "spread": 0.0047528518272617615,
+        "endpoint_d": -0.024179823275815193,
+        "closest_to_band": 1.1875860500640961e-07,
+        "labels_sha256": "3a55e050c6f332e5e65b0b0afc0dd0b81bec66157de7225ac7c455c5ed5b31d3"
+      },
+      "validation": {
+        "lines_per_detuning": 64,
+        "max_frequency_error": 3.2862601528904634e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.9449997168408117e-12,
+          5.237921207879026e-12,
+          6.315281630975278e-12
+        ],
+        "kernel_starts": 152,
+        "max_kernel_error": 2.7817748105007922e-12,
+        "max_abs_error": 6.315281630975278e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 72,
+      "k": 64,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.015625,
+          "d": -0.03232810505617245
+        },
+        "maximum": {
+          "start": 6037.703125,
+          "d": -0.0021023238033542335
+        },
+        "spread": 0.0034153568137879967,
+        "endpoint_d": -0.023945489902376438,
+        "closest_to_band": 0.0011023238033542335,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 64,
+        "max_frequency_error": 3.2862601528904634e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.3259393583098245e-12,
+          4.115596752285455e-12,
+          4.675704268208847e-12
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 2.741251670101974e-12,
+        "max_abs_error": 4.675704268208847e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 60,
+      "k": 0,
+      "prediction": {
+        "counts": [
+          385536,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 3323.765625,
+          "d": -0.03470837388724418
+        },
+        "maximum": {
+          "start": 5741.015625,
+          "d": -0.003987109319615212
+        },
+        "spread": 0.0045621199540917595,
+        "endpoint_d": -0.023504721568007092,
+        "closest_to_band": 0.002987109319615212,
+        "labels_sha256": "7dee47daf8ad05f424939fc3015218a0c51a7643e0aa70fdb2ba2d91ec92e907"
+      },
+      "validation": null
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 72,
+      "k": 0,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4503.2265625,
+          "d": -0.026102358616184596
+        },
+        "maximum": {
+          "start": 5735.015625,
+          "d": -0.004835342951998223
+        },
+        "spread": 0.003299259064701465,
+        "endpoint_d": -0.02603303552396191,
+        "closest_to_band": 0.0038353429519982227,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": null
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 60,
+      "k": 8,
+      "prediction": {
+        "counts": [
+          383662,
+          1778,
+          96
+        ],
+        "positive_fraction": 0.000249003984063745,
+        "runs": [
+          {
+            "first": 3385.53125,
+            "last": 3385.71875,
+            "samples": 25,
+            "peak": {
+              "start": 3385.6328125,
+              "d": 0.0020060573775430024
+            }
+          },
+          {
+            "first": 3562.4765625,
+            "last": 3562.5625,
+            "samples": 12,
+            "peak": {
+              "start": 3562.515625,
+              "d": 0.0011487521655331734
+            }
+          },
+          {
+            "first": 4778.9765625,
+            "last": 4779.1484375,
+            "samples": 23,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.001415949117362647
+            }
+          },
+          {
+            "first": 4780.9296875,
+            "last": 4781.0546875,
+            "samples": 17,
+            "peak": {
+              "start": 4780.9921875,
+              "d": 0.0014175667386360224
+            }
+          },
+          {
+            "first": 4958.203125,
+            "last": 4958.34375,
+            "samples": 19,
+            "peak": {
+              "start": 4958.28125,
+              "d": 0.0013417549375678295
+            }
+          }
+        ],
+        "minimum": {
+          "start": 3145.6328125,
+          "d": -0.04022168611803706
+        },
+        "maximum": {
+          "start": 3385.6328125,
+          "d": 0.0020060573775430024
+        },
+        "spread": 0.004712912251075606,
+        "endpoint_d": -0.024550751899048873,
+        "closest_to_band": 5.406759840944839e-07,
+        "labels_sha256": "46963ca91e4134fa83296297926a93013a24d5af8f5452a1687a28100e48d61c"
+      },
+      "validation": {
+        "lines_per_detuning": 8,
+        "max_frequency_error": 3.186340080674199e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.5802359421002166e-12,
+          4.9817927560980024e-12,
+          6.14236439488991e-12
+        ],
+        "kernel_starts": 172,
+        "max_kernel_error": 3.094802192293855e-12,
+        "max_abs_error": 6.14236439488991e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 72,
+      "k": 8,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.0,
+          "d": -0.03085478134588282
+        },
+        "maximum": {
+          "start": 6037.703125,
+          "d": -0.002443326675728552
+        },
+        "spread": 0.003369489528602463,
+        "endpoint_d": -0.024284826884195088,
+        "closest_to_band": 0.001443326675728552,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 8,
+        "max_frequency_error": 3.186340080674199e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.1016743073355428e-12,
+          3.772204770768894e-12,
+          4.4913517349698395e-12
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 2.4892865546632947e-12,
+        "max_abs_error": 4.4913517349698395e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 60,
+      "k": 16,
+      "prediction": {
+        "counts": [
+          383701,
+          1671,
+          164
+        ],
+        "positive_fraction": 0.00042538180610889774,
+        "runs": [
+          {
+            "first": 3259.578125,
+            "last": 3259.640625,
+            "samples": 9,
+            "peak": {
+              "start": 3259.609375,
+              "d": 0.0010533954837575465
+            }
+          },
+          {
+            "first": 3260.09375,
+            "last": 3260.6796875,
+            "samples": 76,
+            "peak": {
+              "start": 3260.515625,
+              "d": 0.0018876253104138097
+            }
+          },
+          {
+            "first": 4778.9609375,
+            "last": 4779.1796875,
+            "samples": 29,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.0015751580394604003
+            }
+          },
+          {
+            "first": 4780.3984375,
+            "last": 4780.5625,
+            "samples": 22,
+            "peak": {
+              "start": 4780.484375,
+              "d": 0.0014463120269197494
+            }
+          },
+          {
+            "first": 4780.8828125,
+            "last": 4781.09375,
+            "samples": 28,
+            "peak": {
+              "start": 4780.9921875,
+              "d": 0.0020235699657769057
+            }
+          }
+        ],
+        "minimum": {
+          "start": 3501.2265625,
+          "d": -0.04055121237582704
+        },
+        "maximum": {
+          "start": 4780.9921875,
+          "d": 0.0020235699657769057
+        },
+        "spread": 0.004742126002603267,
+        "endpoint_d": -0.02370011448737358,
+        "closest_to_band": 3.7854316071485317e-08,
+        "labels_sha256": "a51d23cde7dba2bffe7e52a3cec621edd0b97c3f925f8ca0185cbb38f68c4c68"
+      },
+      "validation": {
+        "lines_per_detuning": 16,
+        "max_frequency_error": 3.186340080674199e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.888822431794779e-12,
+          5.4231619195377334e-12,
+          6.550981979103199e-12
+        ],
+        "kernel_starts": 152,
+        "max_kernel_error": 3.0750957336067586e-12,
+        "max_abs_error": 6.550981979103199e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 72,
+      "k": 16,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.0078125,
+          "d": -0.03150413217952047
+        },
+        "maximum": {
+          "start": 6037.703125,
+          "d": -0.0016491317327672617
+        },
+        "spread": 0.0034029805477523056,
+        "endpoint_d": -0.023321277398864304,
+        "closest_to_band": 0.0006491317327672616,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 16,
+        "max_frequency_error": 3.186340080674199e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.3743450821834813e-12,
+          3.948674720533063e-12,
+          4.63434846054156e-12
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 1.0411671524934718e-12,
+        "max_abs_error": 4.63434846054156e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 60,
+      "k": 32,
+      "prediction": {
+        "counts": [
+          383927,
+          1444,
+          165
+        ],
+        "positive_fraction": 0.00042797559760956175,
+        "runs": [
+          {
+            "first": 3260.1796875,
+            "last": 3260.625,
+            "samples": 58,
+            "peak": {
+              "start": 3260.5234375,
+              "d": 0.0013479536252344326
+            }
+          },
+          {
+            "first": 4703.6328125,
+            "last": 4703.71875,
+            "samples": 12,
+            "peak": {
+              "start": 4703.6796875,
+              "d": 0.0012391553641496467
+            }
+          },
+          {
+            "first": 4778.9375,
+            "last": 4779.21875,
+            "samples": 37,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.0018148747700759693
+            }
+          },
+          {
+            "first": 4780.375,
+            "last": 4780.578125,
+            "samples": 27,
+            "peak": {
+              "start": 4780.484375,
+              "d": 0.0016246685610073475
+            }
+          },
+          {
+            "first": 4780.875,
+            "last": 4781.109375,
+            "samples": 31,
+            "peak": {
+              "start": 4780.9921875,
+              "d": 0.0022127662186087194
+            }
+          }
+        ],
+        "minimum": {
+          "start": 5021.25,
+          "d": -0.04013177267472112
+        },
+        "maximum": {
+          "start": 4780.9921875,
+          "d": 0.0022127662186087194
+        },
+        "spread": 0.004751314411036634,
+        "endpoint_d": -0.02433248193683535,
+        "closest_to_band": 3.6870938668800285e-07,
+        "labels_sha256": "13e59fee23a9d34eaf08d945dd4ce923eb85c7b52380aea6fecbc52b18a78b84"
+      },
+      "validation": {
+        "lines_per_detuning": 32,
+        "max_frequency_error": 3.2862601528904634e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.94227967043048e-12,
+          5.5921933750369135e-12,
+          6.669387264679472e-12
+        ],
+        "kernel_starts": 148,
+        "max_kernel_error": 3.014644089915919e-12,
+        "max_abs_error": 6.669387264679472e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 72,
+      "k": 32,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.0078125,
+          "d": -0.03217535796401677
+        },
+        "maximum": {
+          "start": 6037.703125,
+          "d": -0.002206554014175577
+        },
+        "spread": 0.0034143356985583215,
+        "endpoint_d": -0.024110624360553223,
+        "closest_to_band": 0.0012065540141755768,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 32,
+        "max_frequency_error": 3.2862601528904634e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.3237744234118054e-12,
+          4.070688230939368e-12,
+          4.6271875220327274e-12
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 2.5225932454020494e-12,
+        "max_abs_error": 4.6271875220327274e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 60,
+      "k": 64,
+      "prediction": {
+        "counts": [
+          383717,
+          1636,
+          183
+        ],
+        "positive_fraction": 0.00047466384462151396,
+        "runs": [
+          {
+            "first": 3260.125,
+            "last": 3260.6640625,
+            "samples": 70,
+            "peak": {
+              "start": 3260.5234375,
+              "d": 0.0016844321252062477
+            }
+          },
+          {
+            "first": 4703.6484375,
+            "last": 4703.7109375,
+            "samples": 9,
+            "peak": {
+              "start": 4703.6796875,
+              "d": 0.0011302959541200086
+            }
+          },
+          {
+            "first": 4778.9296875,
+            "last": 4779.234375,
+            "samples": 40,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.0019602481798428606
+            }
+          },
+          {
+            "first": 4780.359375,
+            "last": 4780.59375,
+            "samples": 31,
+            "peak": {
+              "start": 4780.484375,
+              "d": 0.0017598197205225263
+            }
+          },
+          {
+            "first": 4780.8671875,
+            "last": 4781.1171875,
+            "samples": 33,
+            "peak": {
+              "start": 4780.9921875,
+              "d": 0.0023309999788562186
+            }
+          }
+        ],
+        "minimum": {
+          "start": 5021.25,
+          "d": -0.04040230811236323
+        },
+        "maximum": {
+          "start": 4780.9921875,
+          "d": 0.0023309999788562186
+        },
+        "spread": 0.004752207383417755,
+        "endpoint_d": -0.024185082502589106,
+        "closest_to_band": 3.7893347781727676e-07,
+        "labels_sha256": "72ff786fe45826d9008f66c13c03f670c078b1ba8407e4c820542dedef3572a8"
+      },
+      "validation": {
+        "lines_per_detuning": 64,
+        "max_frequency_error": 3.2862601528904634e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.943722960362493e-12,
+          5.234646049956382e-12,
+          6.311673406145246e-12
+        ],
+        "kernel_starts": 152,
+        "max_kernel_error": 2.7869928587165305e-12,
+        "max_abs_error": 6.311673406145246e-12
+      }
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 72,
+      "k": 64,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.0078125,
+          "d": -0.03232610766163496
+        },
+        "maximum": {
+          "start": 6037.703125,
+          "d": -0.0021022243711758537
+        },
+        "spread": 0.0034149640058613578,
+        "endpoint_d": -0.02394594971707792,
+        "closest_to_band": 0.0011022243711758537,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 64,
+        "max_frequency_error": 3.2862601528904634e-14,
+        "max_coefficient_error": 5.773181138794078e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.3248846464364306e-12,
+          4.1139314177485176e-12,
+          4.672984221798515e-12
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 2.7588487050422827e-12,
+        "max_abs_error": 4.672984221798515e-12
+      }
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 60,
+      "k": 0,
+      "prediction": {
+        "counts": [
+          385536,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 3323.7734375,
+          "d": -0.034708875888778246
+        },
+        "maximum": {
+          "start": 5741.0234375,
+          "d": -0.003983755788379895
+        },
+        "spread": 0.004562718351044395,
+        "endpoint_d": -0.023510857753369863,
+        "closest_to_band": 0.0029837557883798946,
+        "labels_sha256": "7dee47daf8ad05f424939fc3015218a0c51a7643e0aa70fdb2ba2d91ec92e907"
+      },
+      "validation": null
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 72,
+      "k": 0,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4503.2265625,
+          "d": -0.02610157553820952
+        },
+        "maximum": {
+          "start": 5735.0234375,
+          "d": -0.004832384617441288
+        },
+        "spread": 0.003299621503322081,
+        "endpoint_d": -0.026032288895836697,
+        "closest_to_band": 0.0038323846174412876,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": null
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 60,
+      "k": 8,
+      "prediction": {
+        "counts": [
+          383661,
+          1781,
+          94
+        ],
+        "positive_fraction": 0.000243816401062417,
+        "runs": [
+          {
+            "first": 3385.5390625,
+            "last": 3385.71875,
+            "samples": 24,
+            "peak": {
+              "start": 3385.6328125,
+              "d": 0.002008402455416336
+            }
+          },
+          {
+            "first": 3562.4765625,
+            "last": 3562.5625,
+            "samples": 12,
+            "peak": {
+              "start": 3562.5234375,
+              "d": 0.0011508327856755707
+            }
+          },
+          {
+            "first": 4778.9765625,
+            "last": 4779.15625,
+            "samples": 24,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.0014170373316708118
+            }
+          },
+          {
+            "first": 4780.9375,
+            "last": 4781.0546875,
+            "samples": 16,
+            "peak": {
+              "start": 4780.9921875,
+              "d": 0.0014178196995038306
+            }
+          },
+          {
+            "first": 4958.2109375,
+            "last": 4958.34375,
+            "samples": 18,
+            "peak": {
+              "start": 4958.28125,
+              "d": 0.001343468242023249
+            }
+          }
+        ],
+        "minimum": {
+          "start": 3145.640625,
+          "d": -0.0402243214956825
+        },
+        "maximum": {
+          "start": 3385.6328125,
+          "d": 0.002008402455416336
+        },
+        "spread": 0.004713550994381885,
+        "endpoint_d": -0.024546204581575803,
+        "closest_to_band": 3.9405745139078213e-07,
+        "labels_sha256": "b2882711566c0837d1ba927eea6564a3a1327208b390407464fbc32d90e579ca"
+      },
+      "validation": {
+        "lines_per_detuning": 8,
+        "max_frequency_error": 4.285460875053104e-14,
+        "max_coefficient_error": 9.86712283184119e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.6767143229401427e-12,
+          2.2306712033071108e-11,
+          2.2965129797825057e-11
+        ],
+        "kernel_starts": 172,
+        "max_kernel_error": 1.266164950664006e-11,
+        "max_abs_error": 2.2965129797825057e-11
+      }
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 72,
+      "k": 8,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.0,
+          "d": -0.030858210852031165
+        },
+        "maximum": {
+          "start": 6037.703125,
+          "d": -0.002443248360324557
+        },
+        "spread": 0.003369876848463425,
+        "endpoint_d": -0.024282947770397578,
+        "closest_to_band": 0.001443248360324557,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 8,
+        "max_frequency_error": 4.285460875053104e-14,
+        "max_coefficient_error": 9.86712283184119e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.5610290837742014e-12,
+          1.2177647779054723e-11,
+          1.224015333534112e-11
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 8.951617225250175e-12,
+        "max_abs_error": 1.224015333534112e-11
+      }
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 60,
+      "k": 16,
+      "prediction": {
+        "counts": [
+          383699,
+          1672,
+          165
+        ],
+        "positive_fraction": 0.00042797559760956175,
+        "runs": [
+          {
+            "first": 3259.578125,
+            "last": 3259.640625,
+            "samples": 9,
+            "peak": {
+              "start": 3259.609375,
+              "d": 0.0010539625886039627
+            }
+          },
+          {
+            "first": 3260.1015625,
+            "last": 3260.6875,
+            "samples": 76,
+            "peak": {
+              "start": 3260.5234375,
+              "d": 0.0018879959913665756
+            }
+          },
+          {
+            "first": 4778.96875,
+            "last": 4779.1875,
+            "samples": 29,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.0015753579141770668
+            }
+          },
+          {
+            "first": 4780.3984375,
+            "last": 4780.5703125,
+            "samples": 23,
+            "peak": {
+              "start": 4780.4921875,
+              "d": 0.001447018252746457
+            }
+          },
+          {
+            "first": 4780.890625,
+            "last": 4781.1015625,
+            "samples": 28,
+            "peak": {
+              "start": 4780.9921875,
+              "d": 0.002023760653913076
+            }
+          }
+        ],
+        "minimum": {
+          "start": 3501.234375,
+          "d": -0.04055426955060171
+        },
+        "maximum": {
+          "start": 4780.9921875,
+          "d": 0.002023760653913076
+        },
+        "spread": 0.004742768661832409,
+        "endpoint_d": -0.023694442409699812,
+        "closest_to_band": 1.6161357330093246e-07,
+        "labels_sha256": "3ba767642d12d767b3bb4f26b557551d9da34ba1aa3aa5d6d9302a21f8d3a2f0"
+      },
+      "validation": {
+        "lines_per_detuning": 16,
+        "max_frequency_error": 4.618527782440651e-14,
+        "max_coefficient_error": 9.86712283184119e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          2.089939332705626e-12,
+          2.2406465571833678e-11,
+          2.2418233935894705e-11
+        ],
+        "kernel_starts": 152,
+        "max_kernel_error": 1.385763725991751e-11,
+        "max_abs_error": 2.2418233935894705e-11
+      }
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 72,
+      "k": 16,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.015625,
+          "d": -0.0315059534841835
+        },
+        "maximum": {
+          "start": 6037.7109375,
+          "d": -0.00164915124169418
+        },
+        "spread": 0.0034033733380677573,
+        "endpoint_d": -0.023320680238637148,
+        "closest_to_band": 0.00064915124169418,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 16,
+        "max_frequency_error": 4.618527782440651e-14,
+        "max_coefficient_error": 9.86712283184119e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.9685919561140963e-12,
+          1.2599365994958589e-11,
+          1.3081924432611913e-11
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 3.612388166374103e-12,
+        "max_abs_error": 1.3081924432611913e-11
+      }
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 60,
+      "k": 32,
+      "prediction": {
+        "counts": [
+          383926,
+          1445,
+          165
+        ],
+        "positive_fraction": 0.00042797559760956175,
+        "runs": [
+          {
+            "first": 3260.1875,
+            "last": 3260.6328125,
+            "samples": 58,
+            "peak": {
+              "start": 3260.5234375,
+              "d": 0.0013483679497807155
+            }
+          },
+          {
+            "first": 4703.640625,
+            "last": 4703.7265625,
+            "samples": 12,
+            "peak": {
+              "start": 4703.6796875,
+              "d": 0.0012401634593727229
+            }
+          },
+          {
+            "first": 4778.9453125,
+            "last": 4779.21875,
+            "samples": 36,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.0018159951903133353
+            }
+          },
+          {
+            "first": 4780.375,
+            "last": 4780.5859375,
+            "samples": 28,
+            "peak": {
+              "start": 4780.4921875,
+              "d": 0.0016249158184787893
+            }
+          },
+          {
+            "first": 4780.875,
+            "last": 4781.109375,
+            "samples": 31,
+            "peak": {
+              "start": 4781.0,
+              "d": 0.002212911350467528
+            }
+          }
+        ],
+        "minimum": {
+          "start": 5021.2578125,
+          "d": -0.04013517235038827
+        },
+        "maximum": {
+          "start": 4781.0,
+          "d": 0.002212911350467528
+        },
+        "spread": 0.0047519586621613055,
+        "endpoint_d": -0.024327420734837846,
+        "closest_to_band": 4.252286123305332e-08,
+        "labels_sha256": "486faffee445c8858df957eece268ba4e8b3ab60187b350970af475e4e6f3320"
+      },
+      "validation": {
+        "lines_per_detuning": 32,
+        "max_frequency_error": 4.618527782440651e-14,
+        "max_coefficient_error": 9.86712283184119e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          2.158606626778692e-12,
+          2.2864987681003868e-11,
+          2.2914392605599687e-11
+        ],
+        "kernel_starts": 148,
+        "max_kernel_error": 1.4254764035825929e-11,
+        "max_abs_error": 2.2914392605599687e-11
+      }
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 72,
+      "k": 32,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.0078125,
+          "d": -0.03217714176686337
+        },
+        "maximum": {
+          "start": 6037.7109375,
+          "d": -0.002206622273066061
+        },
+        "spread": 0.0034147282818571315,
+        "endpoint_d": -0.024110333267841788,
+        "closest_to_band": 0.0012066222730660612,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 32,
+        "max_frequency_error": 4.618527782440651e-14,
+        "max_coefficient_error": 9.86712283184119e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.9159118735956326e-12,
+          1.2880696509398604e-11,
+          1.3411050048262041e-11
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 5.351330489844486e-12,
+        "max_abs_error": 1.3411050048262041e-11
+      }
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 60,
+      "k": 64,
+      "prediction": {
+        "counts": [
+          383717,
+          1637,
+          182
+        ],
+        "positive_fraction": 0.00047207005312084995,
+        "runs": [
+          {
+            "first": 3260.1328125,
+            "last": 3260.671875,
+            "samples": 70,
+            "peak": {
+              "start": 3260.5234375,
+              "d": 0.0016849716379243596
+            }
+          },
+          {
+            "first": 4703.6484375,
+            "last": 4703.7109375,
+            "samples": 9,
+            "peak": {
+              "start": 4703.6796875,
+              "d": 0.0011310300708321508
+            }
+          },
+          {
+            "first": 4778.9375,
+            "last": 4779.2421875,
+            "samples": 40,
+            "peak": {
+              "start": 4779.0546875,
+              "d": 0.001961382105844567
+            }
+          },
+          {
+            "first": 4780.3671875,
+            "last": 4780.59375,
+            "samples": 30,
+            "peak": {
+              "start": 4780.4921875,
+              "d": 0.0017601395319963298
+            }
+          },
+          {
+            "first": 4780.8671875,
+            "last": 4781.1171875,
+            "samples": 33,
+            "peak": {
+              "start": 4781.0,
+              "d": 0.002331156376768173
+            }
+          }
+        ],
+        "minimum": {
+          "start": 5021.2578125,
+          "d": -0.040405616218384566
+        },
+        "maximum": {
+          "start": 4781.0,
+          "d": 0.002331156376768173
+        },
+        "spread": 0.004752851827105618,
+        "endpoint_d": -0.0241798232850145,
+        "closest_to_band": 1.1875970773542882e-07,
+        "labels_sha256": "3a55e050c6f332e5e65b0b0afc0dd0b81bec66157de7225ac7c455c5ed5b31d3"
+      },
+      "validation": {
+        "lines_per_detuning": 64,
+        "max_frequency_error": 4.618527782440651e-14,
+        "max_coefficient_error": 9.86712283184119e-15,
+        "checked_starts": 385537,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          2.157551914905298e-12,
+          2.2694013335211594e-11,
+          2.273708998856705e-11
+        ],
+        "kernel_starts": 152,
+        "max_kernel_error": 1.4371948076075114e-11,
+        "max_abs_error": 2.273708998856705e-11
+      }
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 72,
+      "k": 64,
+      "prediction": {
+        "counts": [
+          384000,
+          0,
+          0
+        ],
+        "positive_fraction": 0.0,
+        "runs": [],
+        "minimum": {
+          "start": 4310.015625,
+          "d": -0.032328105056382506
+        },
+        "maximum": {
+          "start": 6037.703125,
+          "d": -0.002102323804668016
+        },
+        "spread": 0.0034153568137114693,
+        "endpoint_d": -0.02394548990256362,
+        "closest_to_band": 0.001102323804668016,
+        "labels_sha256": "d43b9b723faa45b18a4ed59a3ecbbd41b73dbf07b2262955ce2186a95c7bcd30"
+      },
+      "validation": {
+        "lines_per_detuning": 64,
+        "max_frequency_error": 4.618527782440651e-14,
+        "max_coefficient_error": 9.86712283184119e-15,
+        "checked_starts": 384001,
+        "label_mismatches": 0,
+        "max_sd_zero_plus_d_errors": [
+          1.9149681840247013e-12,
+          1.2650325231788884e-11,
+          1.3182177571735565e-11
+        ],
+        "kernel_starts": 8,
+        "max_kernel_error": 5.511480161146665e-12,
+        "max_abs_error": 1.3182177571735565e-11
+      }
+    }
+  ]
+}

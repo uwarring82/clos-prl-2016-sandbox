@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-12-18T20:48:25.366452+00:00",
+  "elapsed_s": 14.906237533999956,
+  "script_sha256": "5eeb7aab45ba94974099a140fe471b27854b9149cd8d15da705d4b68c6cf3b1f",
+  "scores_sha256": "313a1b8e5e31f1e7f6dd09a5e627021ce2b989fe3329a3afb37b25be1b2041db",
+  "predictions_sha256": "0d5772b2668893300a70f2d390a1a2aa58f70d676dfc7c8047e10046c11d7bdf",
+  "target_grids_checked": 6,
+  "prediction_grids_checked": 30,
+  "confusion_matrices_checked": 30,
+  "max_abs_error": 8.733014311701481e-13
+}
