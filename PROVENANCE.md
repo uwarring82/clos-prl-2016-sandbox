@@ -618,3 +618,29 @@ be checked at the receipt revision with
 [verification limits](#dfn-timestamp) apply. The screening used
 supplementary local patterns and pinned the timestamp files by digest.
 New code is MIT. Derived data, plots and notes use CC BY 4.0.
+
+## Two- and three-ion Julia checks · 19 December 2026
+
+OpenAI Codex prepared the [branching test](notes/2026-12-19-spin-multi.md)
+and [audit](bench/spin/tree/audit_multi.py) for human review.
+The two-ion sweep and three-ion ranks through 48 ran on the local
+shared host. That host became unavailable during the last primary rank.
+The authorized [restart](bench/spin/tree/resumption.md) used the same
+solver and pinned environment at `e4e6106b3d72`.
+A [paired replay](bench/spin/tree/replay3.md) at `7f3f5f8af4be`
+checked the effect of replacing the host. The two GitHub Actions jobs
+had read-only repository access. Their [archived digests](bench/spin/tree/hosted.json)
+and the raw numerical records are permanent inputs to the audit.
+The one-time benchmark steps have been removed from the current workflow.
+The ordinary test jobs check the archived results without rerunning Julia.
+
+The lab note covers the records at `3ac282ede117`. DFN granted the
+[fixed request](notes/timestamps/2026-12-19-spin-multi.tsq) at
+**2026-12-19 22:08:11 UTC**. The [receipt](notes/timestamps/2026-12-19-spin-multi.tsr)
+and 108 hashes can be checked at the receipt revision with
+`python -I tools/verify_notes.py 2026-12-19-spin-multi`.
+The [verification limits](#dfn-timestamp) apply. The private screening
+patterns from the original author were unavailable. Screening used
+supplementary local patterns and literal exceptions for the public
+trajectory paths, plus path and digest pins for the timestamp files.
+New code is MIT. Derived data, figures and notes use CC BY 4.0.

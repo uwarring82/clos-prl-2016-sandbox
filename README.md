@@ -72,12 +72,22 @@ detunings. NIBA failed at every detuning. Full-memory TEMPO and PT-TEMPO
 ran out of their assigned memory before the full trace was available.
 The measurement residual remained about 0.160 RMS for the nominal model.
 
+[Julia tree benchmark through three ions](notes/2026-12-19-spin-multi.md) ·
+[Two-ion sign comparison](bench/spin/tree/paired2.png) ·
+[Three-ion sensitivity checks](bench/spin/tree/controls3.png)
+
+Two ions passed at all three detunings. The three-ion primary tree gave
+a maximum error of 0.00256 at cap 64. Its change from 48 exceeded 0.001
+in both the original sweep and a same-host replay. Grouping modes 2
+and 3 together reduced the peak error to 0.000714 in a single diagnostic.
+The three-ion test remains unresolved. No candidate advanced to four ions.
+
 [Spin benchmark plan](notes/2026-12-19-spin-benchmark-plan.md) ·
 [DFN receipt and verification](PROVENANCE.md#spin-benchmark-protocol-freeze)
 
 The one-ion study includes the full numerical archive and measured trace
-at zero detuning. Test the sign convention at ±0.700 MHz for one and two
-ions against separate dense references. The tree implementation uses Julia
+at zero detuning. The ±0.700 MHz tests for one and two ions used
+separate dense references. The tree implementation uses Julia
 with MPSDynamics.jl. The earlier ±0.500 MHz mapping check remains available.
 
 The follow-up also qualifies the [original benchmarks](notes/2026-12-19-methods.md).

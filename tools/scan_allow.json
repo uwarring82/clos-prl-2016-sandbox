@@ -93,7 +93,8 @@
   "bench/spin/tree/replay3/n3_zero_primary_64_14-17-15_2",
   "bench/spin/tree/diagnostics3/n3_zero_frequency_64_14-17-15_2",
   "bench/spin/tree/diagnostics3/n3_zero_primary_64_12-15-13_2",
-  "bench/spin/tree/diagnostics3/n3_zero_primary_64_14-17-15_1"
+  "bench/spin/tree/diagnostics3/n3_zero_primary_64_14-17-15_1",
+  "notes/timestamps/2026-12-19-spin-multi"
  ],
  "ipv4": [
   "127.0.0.1"
@@ -172,7 +173,9 @@
   "notes/timestamps/2026-12-19-spin-one.tsr": "ceb5983449610022db12715c99d36672159f99c2d2cdffc0ca07aafbf91d2104",
   "notes/timestamps/2026-12-19-spin-one.tsq": "d6722bedcf5769b39e1a892961c3d56a5b21a9873e936364d67e24133f2404e7",
   "notes/timestamps/2026-12-19-mps-96.tsr": "fdc65093964b75a1e002f3f0d04b90852356606d5d51878130a8f334b67fa5f1",
-  "notes/timestamps/2026-12-19-mps-96.tsq": "278c3db57760dc3b6523ef0c8756b073c222a1d52bd07eb764a8311d4a3ca140"
+  "notes/timestamps/2026-12-19-mps-96.tsq": "278c3db57760dc3b6523ef0c8756b073c222a1d52bd07eb764a8311d4a3ca140",
+  "notes/timestamps/2026-12-19-spin-multi.tsr": "8ad9c6e64ff62f1751d9e8285c93d686d3baa2e14d4a11b2ed377fb4490809b0",
+  "notes/timestamps/2026-12-19-spin-multi.tsq": "ecb32758d27f9aef9e1bc2c44ccd7336b32daa20d59ee3bf2457ad1e77eae354"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
