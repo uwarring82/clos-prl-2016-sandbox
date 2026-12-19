@@ -1,0 +1,60 @@
+{
+  "started_utc": "2026-12-18T20:02:38.840912+00:00",
+  "script_sha256": "160dd96219d7f6d60e076f75fd84214aa14551f5a1c12fececbe6a810e5188ae",
+  "run_sha256": "545e62795c169c111a790060aae6820804a16b2cbb62e30391bc085553b9686b",
+  "predictions_sha256": "2bba9bd0f52c04cc22473576481f66fad09e7464b97776ea78187406025a6799",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "confusion_matrices_checked": 36,
+  "cases": [
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 60,
+      "positives": 190,
+      "true_intervals": 7,
+      "max_abs_error": 1.3172796187177482e-13
+    },
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "length": 72,
+      "positives": 0,
+      "true_intervals": 0,
+      "max_abs_error": 3.751443600208404e-13
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 60,
+      "positives": 190,
+      "true_intervals": 7,
+      "max_abs_error": 1.3550272015550036e-13
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "length": 72,
+      "positives": 0,
+      "true_intervals": 0,
+      "max_abs_error": 3.7075897907357103e-13
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 60,
+      "positives": 190,
+      "true_intervals": 7,
+      "max_abs_error": 4.040656698123257e-13
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "length": 72,
+      "positives": 0,
+      "true_intervals": 0,
+      "max_abs_error": 5.050404539019837e-13
+    }
+  ]
+}

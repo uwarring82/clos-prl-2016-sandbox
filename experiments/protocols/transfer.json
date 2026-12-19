@@ -1,0 +1,20 @@
+{
+  "base": "c5c3a9e",
+  "unit": "bare Rabi period",
+  "previous_block": [1, 3073],
+  "test_block": [3073, 6145],
+  "lengths": [60, 72],
+  "divisions": 128,
+  "detuning_MHz": [0.0, 0.70],
+  "cutoff_rate": [[30, 64], [30, 128], [40, 64]],
+  "primary_setting": [30, 64],
+  "ranking": ["-abs(c)", "frequency", "i", "j"],
+  "budgets": [8, 16, 32, 64],
+  "primary_k": 32,
+  "power_target": 0.9999,
+  "band": 0.001,
+  "min_precision": 0.90,
+  "min_recall": 0.90,
+  "min_interval_recall": 0.80,
+  "tolerance": 1e-8
+}

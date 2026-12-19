@@ -1,0 +1,75 @@
+# Preserve the exact bytes covered by the DFN timestamp and the lab note.
+notes/2026-12-18-fig2-archive.md text eol=lf
+results/fig2_archive/2026-12-18.json text eol=lf
+notes/timestamps/*.tsq binary
+notes/timestamps/*.tsr binary
+notes/2026-12-18-comparison.md text eol=lf
+experiments/clos_figure_check.py text eol=lf
+results/figures/*.pdf binary
+results/figures/*.txt text eol=lf
+notes/2026-12-18-fig3.md text eol=lf
+experiments/fig3*.py text eol=lf
+experiments/fig4_selection.py text eol=lf
+results/fig3/*.json text eol=lf
+experiments/deff_*.py text eol=lf
+results/deff/*.json text eol=lf
+notes/2026-12-18-deff.md text eol=lf
+results/deff/*.png binary
+tools/strip_png_text.py text eol=lf
+notes/2026-12-18-review.md text eol=lf
+experiments/fig4_review*.py text eol=lf
+numerics/test_fig4_review.py text eol=lf
+results/review/fig4.json text eol=lf
+results/review/fig4.png binary
+experiments/protocols/windows.json text eol=lf
+notes/2026-12-18-windows-plan.md text eol=lf
+experiments/windows*.py text eol=lf
+results/windows/*.json text eol=lf
+results/windows/*.png binary
+numerics/test_windows.py text eol=lf
+notes/2026-12-18-windows.md text eol=lf
+experiments/protocols/paired.json text eol=lf
+notes/2026-12-18-paired-plan.md text eol=lf
+experiments/paired*.py text eol=lf
+results/paired/*.json text eol=lf
+results/paired/*.png binary
+notes/2026-12-18-paired.md text eol=lf
+numerics/test_paired.py text eol=lf
+experiments/protocols/spectral.json text eol=lf
+notes/2026-12-18-spectral-plan.md text eol=lf
+experiments/spectral*.py text eol=lf
+results/spectral/*.json text eol=lf
+results/spectral/*.png binary
+numerics/test_spectral*.py text eol=lf
+notes/2026-12-18-spectral.md text eol=lf
+experiments/protocols/prediction.json text eol=lf
+notes/2026-12-18-forecast-plan.md text eol=lf
+experiments/forecast*.py text eol=lf
+notes/2026-12-18-forecast-lock.md text eol=lf
+results/forecast/*.json text eol=lf
+results/forecast/*.png binary
+numerics/test_forecast.py text eol=lf
+notes/2026-12-18-forecast.md text eol=lf
+experiments/protocols/phase.json text eol=lf
+notes/2026-12-18-phase-plan.md text eol=lf
+experiments/phase*.py text eol=lf
+numerics/test_phase*.py text eol=lf
+results/phase/*.json text eol=lf
+results/phase/*.png binary
+notes/2026-12-18-phase.md text eol=lf
+experiments/reversal*.py text eol=lf
+numerics/test_reversal*.py text eol=lf
+results/reversal/*.json text eol=lf
+results/reversal/*.png binary
+notes/2026-12-18-reversal.md text eol=lf
+experiments/residual*.py text eol=lf
+numerics/test_residual*.py text eol=lf
+results/residual/*.json text eol=lf
+results/residual/*.png binary
+notes/2026-12-18-residual.md text eol=lf
+experiments/protocols/transfer.json text eol=lf
+experiments/transfer*.py text eol=lf
+numerics/test_transfer*.py text eol=lf
+results/transfer/*.json text eol=lf
+results/transfer/*.png binary
+notes/2026-12-18-transfer*.md text eol=lf

@@ -1,0 +1,598 @@
+{
+  "started_utc": "2026-12-18T16:55:30.875437+00:00",
+  "elapsed_s": 14.565636293998978,
+  "prediction_commit": "6042523",
+  "note_sha256": "4d507219496868c9da914e2669144dc35c99fa7709aa950d1a61495e9938e612",
+  "predictions_sha256": "2bba9bd0f52c04cc22473576481f66fad09e7464b97776ea78187406025a6799",
+  "scripts": {
+    "forecast_score.py": "c4863797e64cef5e071b43a00c3845052ef1f0a2f82637367de070460b74fe78",
+    "forecast_check.py": "599a8ce91092f1eed1dcac5cdb3fc9ede07b09744a0652b143f9bdb8a774d1e2"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cases": [
+    {
+      "cutoff": 30,
+      "rate": 64,
+      "max_reference_error": 1.3156142841808105e-14,
+      "all_within_limit": true,
+      "mean_absolute_relative_error": 0.026287302368333404,
+      "baseline_mean_absolute_relative_error": 0.28294733815582446,
+      "spread_directions": {
+        "predicted": [
+          -1,
+          -1,
+          -1
+        ],
+        "target": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "lengths": [
+        {
+          "length": 24,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.01276246360594009,
+            "target": 0.013007727875354798,
+            "relative_error": -0.01885527370843909,
+            "baseline": 0.008944287646850369,
+            "baseline_error": -0.31238662643022075,
+            "pearson": 0.9809723990535707,
+            "centered_relative_rms": 0.19414732033112914
+          },
+          "classes": {
+            "matrix": [
+              [
+                2200,
+                31,
+                27
+              ],
+              [
+                32,
+                10,
+                28
+              ],
+              [
+                40,
+                33,
+                600
+              ]
+            ],
+            "hits": 600,
+            "false_alarms": 55,
+            "misses": 73,
+            "precision": 0.916030534351145,
+            "recall": 0.8915304606240714
+          },
+          "max_error_zero_positive_difference": [
+            2.5429103267526898e-12,
+            3.714861751547005e-12,
+            5.531852753648536e-12
+          ],
+          "max_coefficient_error": 5.073807224245625e-15
+        },
+        {
+          "length": 36,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.010780571169920851,
+            "target": 0.010958298531017848,
+            "relative_error": -0.01621851791990636,
+            "baseline": 0.00596285843123358,
+            "baseline_error": -0.4558590994436317,
+            "pearson": 0.9777030809414755,
+            "centered_relative_rms": 0.21008006206670052
+          },
+          "classes": {
+            "matrix": [
+              [
+                2351,
+                33,
+                41
+              ],
+              [
+                42,
+                11,
+                46
+              ],
+              [
+                30,
+                36,
+                411
+              ]
+            ],
+            "hits": 411,
+            "false_alarms": 87,
+            "misses": 66,
+            "precision": 0.8253012048192772,
+            "recall": 0.8616352201257862
+          },
+          "max_error_zero_positive_difference": [
+            1.4758194666342206e-12,
+            4.223593697005867e-12,
+            4.831773869895528e-12
+          ],
+          "max_coefficient_error": 4.65527387459277e-15
+        },
+        {
+          "length": 60,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.00456155445049581,
+            "target": 0.004730690002451169,
+            "relative_error": -0.03575282926332579,
+            "baseline": 0.0035777150587401477,
+            "baseline_error": -0.24372236251236423,
+            "pearson": 0.953173772119566,
+            "centered_relative_rms": 0.3026258090452481
+          },
+          "classes": {
+            "matrix": [
+              [
+                2985,
+                0,
+                0
+              ],
+              [
+                15,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "hits": 0,
+            "false_alarms": 0,
+            "misses": 1,
+            "precision": null,
+            "recall": 0.0
+          },
+          "max_error_zero_positive_difference": [
+            8.136824547477772e-13,
+            2.0706769632283795e-12,
+            2.505939900032672e-12
+          ],
+          "max_coefficient_error": 4.589598801313431e-15
+        },
+        {
+          "length": 72,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.003271038858679413,
+            "target": 0.0033872997545578687,
+            "relative_error": -0.03432258858166237,
+            "baseline": 0.00298142921561679,
+            "baseline_error": -0.11982126423708128,
+            "pearson": 0.9618896977323531,
+            "centered_relative_rms": 0.27346399428687107
+          },
+          "classes": {
+            "matrix": [
+              [
+                3001,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "hits": 0,
+            "false_alarms": 0,
+            "misses": 0,
+            "precision": null,
+            "recall": null
+          },
+          "max_error_zero_positive_difference": [
+            5.846434447676074e-13,
+            1.7472689961550714e-12,
+            1.7588708267624042e-12
+          ],
+          "max_coefficient_error": 5.044629206466997e-15
+        }
+      ]
+    },
+    {
+      "cutoff": 30,
+      "rate": 128,
+      "max_reference_error": 1.3156142841808105e-14,
+      "all_within_limit": true,
+      "mean_absolute_relative_error": 0.02637379050976174,
+      "baseline_mean_absolute_relative_error": 0.28286348925508464,
+      "spread_directions": {
+        "predicted": [
+          -1,
+          -1,
+          -1
+        ],
+        "target": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "lengths": [
+        {
+          "length": 24,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.01275829918997694,
+            "target": 0.013005524705247474,
+            "relative_error": -0.01900926882025633,
+            "baseline": 0.008944419561903833,
+            "baseline_error": -0.31225999991411846,
+            "pearson": 0.9809795877345234,
+            "centered_relative_rms": 0.19411091822043755
+          },
+          "classes": {
+            "matrix": [
+              [
+                2199,
+                29,
+                28
+              ],
+              [
+                34,
+                11,
+                28
+              ],
+              [
+                39,
+                33,
+                600
+              ]
+            ],
+            "hits": 600,
+            "false_alarms": 56,
+            "misses": 72,
+            "precision": 0.9146341463414634,
+            "recall": 0.8928571428571429
+          },
+          "max_error_zero_positive_difference": [
+            2.539302101922658e-12,
+            3.726519093305569e-12,
+            5.501099575866419e-12
+          ],
+          "max_coefficient_error": 5.071331688765196e-15
+        },
+        {
+          "length": 36,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.010778236895569986,
+            "target": 0.010957172245774192,
+            "relative_error": -0.01633043144623514,
+            "baseline": 0.005962946374602556,
+            "baseline_error": -0.45579514122338805,
+            "pearson": 0.9777058207657691,
+            "centered_relative_rms": 0.2100640243554627
+          },
+          "classes": {
+            "matrix": [
+              [
+                2352,
+                33,
+                41
+              ],
+              [
+                41,
+                11,
+                44
+              ],
+              [
+                30,
+                36,
+                413
+              ]
+            ],
+            "hits": 413,
+            "false_alarms": 85,
+            "misses": 66,
+            "precision": 0.8293172690763052,
+            "recall": 0.8622129436325678
+          },
+          "max_error_zero_positive_difference": [
+            1.4832024497479779e-12,
+            4.215294779896794e-12,
+            4.832412248134688e-12
+          ],
+          "max_coefficient_error": 4.660623346451509e-15
+        },
+        {
+          "length": 60,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.004560956991471529,
+            "target": 0.004730041366925234,
+            "relative_error": -0.035746912624491256,
+            "baseline": 0.0035777678247615333,
+            "baseline_error": -0.24360749785846736,
+            "pearson": 0.9531523724002667,
+            "centered_relative_rms": 0.30269420354659066
+          },
+          "classes": {
+            "matrix": [
+              [
+                2985,
+                0,
+                0
+              ],
+              [
+                15,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "hits": 0,
+            "false_alarms": 0,
+            "misses": 1,
+            "precision": null,
+            "recall": 0.0
+          },
+          "max_error_zero_positive_difference": [
+            8.179013022413528e-13,
+            2.0726753646727047e-12,
+            2.504607632403122e-12
+          ],
+          "max_coefficient_error": 4.580401036000534e-15
+        },
+        {
+          "length": 72,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.0032706846450783773,
+            "target": 0.0033872344687731763,
+            "relative_error": -0.03440854914806424,
+            "baseline": 0.002981473187301278,
+            "baseline_error": -0.11979131802436493,
+            "pearson": 0.9618678089237834,
+            "centered_relative_rms": 0.27354009516955347
+          },
+          "classes": {
+            "matrix": [
+              [
+                3001,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "hits": 0,
+            "false_alarms": 0,
+            "misses": 0,
+            "precision": null,
+            "recall": null
+          },
+          "max_error_zero_positive_difference": [
+            5.799805080641818e-13,
+            1.7322809853226318e-12,
+            1.7454926393156711e-12
+          ],
+          "max_coefficient_error": 5.0419469249309474e-15
+        }
+      ]
+    },
+    {
+      "cutoff": 40,
+      "rate": 64,
+      "max_reference_error": 6.478151348687788e-14,
+      "all_within_limit": true,
+      "mean_absolute_relative_error": 0.026287302570436044,
+      "baseline_mean_absolute_relative_error": 0.282947338049209,
+      "spread_directions": {
+        "predicted": [
+          -1,
+          -1,
+          -1
+        ],
+        "target": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "lengths": [
+        {
+          "length": 24,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.012762463605649555,
+            "target": 0.013007727878633205,
+            "relative_error": -0.018855273978057863,
+            "baseline": 0.008944287649873758,
+            "baseline_error": -0.3123866263710935,
+            "pearson": 0.9809723990343655,
+            "centered_relative_rms": 0.19414732042794844
+          },
+          "classes": {
+            "matrix": [
+              [
+                2200,
+                31,
+                27
+              ],
+              [
+                32,
+                10,
+                28
+              ],
+              [
+                40,
+                33,
+                600
+              ]
+            ],
+            "hits": 600,
+            "false_alarms": 55,
+            "misses": 73,
+            "precision": 0.916030534351145,
+            "recall": 0.8915304606240714
+          },
+          "max_error_zero_positive_difference": [
+            2.386035813373155e-12,
+            1.1525447263238675e-11,
+            1.3120726727322563e-11
+          ],
+          "max_coefficient_error": 4.4318013611861867e-14
+        },
+        {
+          "length": 36,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.010780571169666457,
+            "target": 0.010958298532700531,
+            "relative_error": -0.016218518094184065,
+            "baseline": 0.0059628584332491715,
+            "baseline_error": -0.4558590993432534,
+            "pearson": 0.9777030809327083,
+            "centered_relative_rms": 0.21008006210271557
+          },
+          "classes": {
+            "matrix": [
+              [
+                2351,
+                33,
+                41
+              ],
+              [
+                42,
+                11,
+                46
+              ],
+              [
+                30,
+                36,
+                411
+              ]
+            ],
+            "hits": 411,
+            "false_alarms": 87,
+            "misses": 66,
+            "precision": 0.8253012048192772,
+            "recall": 0.8616352201257862
+          },
+          "max_error_zero_positive_difference": [
+            1.7841839117238578e-12,
+            1.584843367652411e-11,
+            1.66145430746667e-11
+          ],
+          "max_coefficient_error": 4.086243180837722e-14
+        },
+        {
+          "length": 60,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.004561554450377849,
+            "target": 0.004730690002649485,
+            "relative_error": -0.03575282932868329,
+            "baseline": 0.0035777150599495032,
+            "baseline_error": -0.24372236228842792,
+            "pearson": 0.9531737720221175,
+            "centered_relative_rms": 0.302625809353354
+          },
+          "classes": {
+            "matrix": [
+              [
+                2985,
+                0,
+                0
+              ],
+              [
+                15,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "hits": 0,
+            "false_alarms": 0,
+            "misses": 1,
+            "precision": null,
+            "recall": 0.0
+          },
+          "max_error_zero_positive_difference": [
+            8.389400285579995e-13,
+            8.786638083790876e-12,
+            8.939737838886685e-12
+          ],
+          "max_coefficient_error": 4.038860725887193e-14
+        },
+        {
+          "length": 72,
+          "count": 3001,
+          "scores": {
+            "predicted": 0.003271038858611894,
+            "target": 0.0033872997555372993,
+            "relative_error": -0.03432258888081896,
+            "baseline": 0.0029814292166245857,
+            "baseline_error": -0.11982126419406114,
+            "pearson": 0.9618896975921658,
+            "centered_relative_rms": 0.2734639947777665
+          },
+          "classes": {
+            "matrix": [
+              [
+                3001,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "hits": 0,
+            "false_alarms": 0,
+            "misses": 0,
+            "precision": null,
+            "recall": null
+          },
+          "max_error_zero_positive_difference": [
+            8.96949181594664e-13,
+            5.051237206288306e-12,
+            4.9977244565013734e-12
+          ],
+          "max_coefficient_error": 4.4014093834792554e-14
+        }
+      ]
+    }
+  ]
+}

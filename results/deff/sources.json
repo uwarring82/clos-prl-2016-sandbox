@@ -1,0 +1,238 @@
+{
+  "plotters": [
+    {
+      "file": "plot_nions_allinone.m",
+      "sha256_lf": "b23b94943cbe9ffd1ef46eaecfe0731600262dbc9a72df2fbd13d7b289afb8f9",
+      "mentioned_files": [
+        "nions3_allinone_nbar05_t10fix.mat",
+        "nions_allinone.mat",
+        "nions_nbar05.pdf"
+      ]
+    },
+    {
+      "file": "plot_nions4_allinone.m",
+      "sha256_lf": "0b2be7a60e5aeecf9aa1576bfed57fb892162d632b87a0f1a311bd9e9cbb8c6d",
+      "mentioned_files": [
+        "nions4_allinone_nbar05_t10omega_opt.mat",
+        "nions_nbar05.pdf"
+      ]
+    },
+    {
+      "file": "script_omegaz_nions_allinone.m",
+      "sha256_lf": "9ddc35708eac3608d687508e92275cbca3c39b87e5849ae15bba8180152e2f53",
+      "mentioned_files": [
+        "nions4_allinone_nbar05_t10omega_opt.mat"
+      ]
+    }
+  ],
+  "workspaces": [
+    {
+      "file": "nions3_allinone_nbar05_t10fix.mat",
+      "header": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Tue Jan 20 11:25:05 2015",
+      "shape": [
+        26,
+        12
+      ],
+      "N": 3,
+      "axial_MHz": 0.7,
+      "grid_MHz": [
+        0.0,
+        0.068,
+        1.7000000000000002
+      ],
+      "vectors_found_in_opt_workspace": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "nions4_allinone_nbar05_t10omega.mat",
+      "header": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Tue Jan 20 11:59:29 2015",
+      "shape": [
+        26,
+        16
+      ],
+      "N": 4,
+      "axial_MHz": 0.7,
+      "grid_MHz": [
+        0.0,
+        0.1,
+        2.5
+      ],
+      "vectors_found_in_opt_workspace": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "file": "nions4_allinone_nbar05_t10omega_opt.mat",
+      "header": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Wed Jan 21 12:01:01 2015",
+      "shape": [
+        81,
+        16
+      ],
+      "N": 4,
+      "axial_MHz": 0.7,
+      "grid_MHz": [
+        0.0,
+        0.0375,
+        3.0
+      ],
+      "vectors_found_in_opt_workspace": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "author_v1": {
+    "sha256": "2edb9c8dafda3a937bd40c8bbbcee0eac789024f6644d7fd2921f04712a6bf31",
+    "contents": [
+      {
+        "name": "arxivmain.tex",
+        "sha256": "4263ba721e8ed9a9213e11e08c03adf516ff79bd2a4ec2bdfff2a3e20d993db9",
+        "includes": [
+          "fig1.pdf",
+          "fig2.pdf",
+          "fig3.pdf",
+          "fig4.pdf",
+          "fig5.pdf",
+          "fig6.pdf",
+          "fig7.pdf"
+        ]
+      },
+      {
+        "name": "fig1.pdf",
+        "sha256": "49ab6d3c6f95e5a4b2853f750d4e4f31b0aed85dd4f4189abe507af88cc14c9d",
+        "creator": "TeX",
+        "producer": "pdfTeX-1.40.14",
+        "creationDate": "D:20150925105127+02'00'"
+      },
+      {
+        "name": "fig2.pdf",
+        "sha256": "1232817f02598b17ed4e829c4dc8820e7b5e9acdaa0eb6c7de9f79948ff9748f",
+        "creator": "TeX",
+        "producer": "pdfTeX-1.40.14",
+        "creationDate": "D:20150925105136+02'00'"
+      },
+      {
+        "name": "fig3.pdf",
+        "sha256": "74c622bc58e2ec9f7df0e608752a90ff880d481d17c83152127340db156f2108",
+        "creator": "TeX",
+        "producer": "pdfTeX-1.40.14",
+        "creationDate": "D:20150925105147+02'00'"
+      },
+      {
+        "name": "fig4.pdf",
+        "sha256": "49af973c074779b91d8d595403c3163ce4ed51f32260cd7833df739cbb8e7242",
+        "creator": "TeX",
+        "producer": "pdfTeX-1.40.14",
+        "creationDate": "D:20150925105208+02'00'"
+      },
+      {
+        "name": "fig5.pdf",
+        "sha256": "9e668b51c49da697e035a9d248dc16b06726e940da4db7b08976d0ae68411a35",
+        "creator": "TeX",
+        "producer": "pdfTeX-1.40.14",
+        "creationDate": "D:20150925105259+02'00'"
+      },
+      {
+        "name": "fig6.pdf",
+        "sha256": "76b57afd08e9aa685d5871a68b8c81aa28ae62fc0aef0ea4fe41fa45a7911039",
+        "creator": "TeX",
+        "producer": "pdfTeX-1.40.14",
+        "creationDate": "D:20150925105231+02'00'"
+      },
+      {
+        "name": "fig7.pdf",
+        "sha256": "d8236233ebce52b526c9b88dacb724190bcffefa106b0d309dc72a999379962c",
+        "creator": "TeX",
+        "producer": "pdfTeX-1.40.14",
+        "creationDate": "D:20150925105249+02'00'"
+      }
+    ]
+  },
+  "author_v2": {
+    "sha256": "fa9f1b71f52330af478b1e59f1d7f21bfa3a38fc0b5917b4bab4fef3a59997f3",
+    "contents": [
+      {
+        "name": "fig1.eps",
+        "sha256": "8307cea9da28bb30c549534d094ccf0af9862c95ff17ccf50f3cd2b5e20a9722",
+        "Creator": "TeX",
+        "pgf_operators": false
+      },
+      {
+        "name": "fig2.eps",
+        "sha256": "73bc775220808052c3a8278670d0d6083417f368ddb031a12394b93232ee4377",
+        "Title": "fig2_prl.dvi",
+        "CreationDate": "Fri May 13 14:39:48 2016",
+        "Creator": "dvips(k) 5.993 Copyright 2013 Radical Eye Software",
+        "pgf_operators": true
+      },
+      {
+        "name": "fig3.eps",
+        "sha256": "1c1cd62f408ae45189353b39b77373bed414f31f46a09d72474501d7f3c98986",
+        "Title": "fig3_prl.dvi",
+        "CreationDate": "Fri May 13 14:39:48 2016",
+        "Creator": "dvips(k) 5.993 Copyright 2013 Radical Eye Software",
+        "pgf_operators": true
+      },
+      {
+        "name": "fig4.eps",
+        "sha256": "e95123310f403bca222f2522f3577286181b24ba7ad5a3590fe86b4f19a56cfe",
+        "Title": "fig4_prl_N.dvi",
+        "CreationDate": "Fri Aug  5 12:02:50 2016",
+        "Creator": "dvips(k) 5.993 Copyright 2013 Radical Eye Software",
+        "pgf_operators": true
+      },
+      {
+        "name": "main.tex",
+        "sha256": "2404eefaf9389e08e5d55b54e0ed06bd4a7060139cdf8afb4c90f8522eff1985",
+        "includes": [
+          "fig1.eps",
+          "fig2.eps",
+          "fig3.eps",
+          "fig4.eps",
+          "supp_fig1.eps",
+          "supp_fig2.eps",
+          "supp_fig3.eps",
+          "supp_fig4.eps"
+        ]
+      },
+      {
+        "name": "supp_fig1.eps",
+        "sha256": "180476ec73500769ca9620a3c59fe3b574bbd7f2a5805c66b6e5999e784f3aa9",
+        "Title": "supp_infty.dvi",
+        "CreationDate": "Fri May 13 14:40:11 2016",
+        "Creator": "dvips(k) 5.993 Copyright 2013 Radical Eye Software",
+        "pgf_operators": true
+      },
+      {
+        "name": "supp_fig2.eps",
+        "sha256": "9162a73f99beaace2bf1c17c99d9eb01cb88cc30d6f6e01b43a47b03294cfb61",
+        "Title": "supp_uncertainties.dvi",
+        "CreationDate": "Fri May 13 14:40:11 2016",
+        "Creator": "dvips(k) 5.993 Copyright 2013 Radical Eye Software",
+        "pgf_operators": true
+      },
+      {
+        "name": "supp_fig3.eps",
+        "sha256": "384f74320a277d7a627e3aea0b63882dadf5d0d557c42dd26e75cc76f8c457c7",
+        "Title": "supp_decoherence_flops.dvi",
+        "CreationDate": "Fri May 13 14:40:11 2016",
+        "Creator": "dvips(k) 5.993 Copyright 2013 Radical Eye Software",
+        "pgf_operators": true
+      },
+      {
+        "name": "supp_fig4.eps",
+        "sha256": "2fa1f28d1648d7e4aaae164931ca9261b1ed87c19b42304cfe10a84619843513",
+        "Title": "supp_deth_deff.dvi",
+        "CreationDate": "Fri May 13 14:40:11 2016",
+        "Creator": "dvips(k) 5.993 Copyright 2013 Radical Eye Software",
+        "pgf_operators": true
+      }
+    ]
+  }
+}

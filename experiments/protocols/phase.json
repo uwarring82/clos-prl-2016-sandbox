@@ -1,0 +1,18 @@
+{
+  "base": "ca9fbcb",
+  "lengths": [60, 72],
+  "detuning_MHz": [0.0, 0.7],
+  "reference": 3072,
+  "first_start": 1,
+  "start_divisions": [1, 2, 4, 8, 16, 32, 64, 128],
+  "cutoffs": [30, 40],
+  "rates": [64, 128],
+  "primary": [30, 64],
+  "band": 0.001,
+  "other_bands": [0.0, 0.002],
+  "known_region_60": [119, 121],
+  "tolerance": 1e-8,
+  "numeric_guard": 1e-8,
+  "max_omitted_spin": 1e-10,
+  "max_halvings": 8
+}

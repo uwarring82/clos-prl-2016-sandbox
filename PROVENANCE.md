@@ -4,10 +4,10 @@
   The source project is on the University of Freiburg GitLab (sign-in required). Not a submodule. Changes after the pin are listed below.
 - Tests at the pin: `cd numerics && python -I -m pytest -q` gives 11 passed, 3 subtests (numpy 2.x, scipy 1.1x, Python 3.13, macOS arm64).
 - The numerical tests are regression pins, not agreement with the paper.
-- AI assistance: notes and new scripts are drafted with AI help (Claude Sonnet 5.5 from Anthropic, and a university-hosted GPT-class chat model; Codex where stated per file) and reviewed by the author.
+- AI assistance: notes and new scripts are drafted with AI help (Claude Sonnet 5.5 from Anthropic, and a university-hosted GPT-class chat model; Codex where stated per file) and reviewed by the author, except where identified as awaiting review.
 ## Origin of the reference files (numerics/params/ref/)
 - 1ion_wz0_exp.dat: measured Fig. 2 trace (N=1, wz=0; columns time [unit inferred], sigma_z, error), the experimental data behind the published figure [source: group measurement data, copied into the source code project at the pin].
-- 1ion_wz0_num_nc20.dat and old_{1,2,3}ion_nums.txt: the group's 2015/16 numerics (Fock cutoff nc=20 for the Fig. 2 trace) used as comparison references by the source project. Not output of the new ED code in this repository.
+- 1ion_wz0_num_nc20.dat and old_{1,2,3}ion_nums.txt: the group's 2015/16 numerics (the Fig. 2 filename indicates nc=20, with conflicting numerical evidence below) used as comparison references by the source project. Not output of the new ED code in this repository.
 - Rights: published figure data from the PRL; the licence statement for these files is in README.md (CC BY 4.0 as offered by the author, to be confirmed by the rights holders where they differ).
 
 ## Two-ion prediction study · 19 December 2026
@@ -31,6 +31,353 @@ separate evidence for the temporal design.
 - tools/scan.py: added ".jsonl" to TEXT_EXT so benchmark records are scanned as text (one-token change).
 - tools/scan_allow.json: "other" += checkout@v4, setup-python@v5 (GitHub Actions pins). tools/strip_png_text.py (new): removes PNG text chunks before scanning.
 - experiments/a2_participation.py, experiments/b1_qsl.py: AI-drafted (university-hosted GPT-class model, 2026-12-18 ~11:05), reviewed and run by Claude Sonnet 5.5. results/ holds the Mac scratch outputs (nc=10, N=1,2), notes/first-results-1218.md the reading.
+
+### Figure 2 numerical reconstruction
+
+OpenAI Codex prepared the [replay](experiments/fig2_archive.py), its
+[tests](numerics/test_fig2_archive.py), [run record](results/fig2_archive/2026-12-18.json),
+[lab note](notes/2026-12-18-fig2-archive.md) and verification material.
+Human review is pending. Commit `c42f4f2` contains the code used for this record.
+The two solvers, original data, parameter file and historical regression test
+are unchanged. The new test lives beside the original tests so the existing
+test job discovers it. The JSON reports a null commit for untracked or
+modified inputs or when Git is unavailable.
+
+### DFN timestamp
+
+[DFN](https://doku.tid.dfn.de/de:dfnpki:zeitstempeldienst) granted the
+[RFC 3161 request](notes/timestamps/2026-12-18-fig2-archive.tsq) at
+**2026-12-18 11:20:45 UTC**. The request contained the SHA-256 digest of
+the Markdown bytes and a random nonce. The [signed response](notes/timestamps/2026-12-18-fig2-archive.tsr)
+contains the timestamp and certificate chain. This establishes that the
+note's digest existed by that time. The recorded execution time, authorship
+and historical attribution require separate evidence.
+
+Run `python -I tools/verify_fig2_note.py` from the repository root.
+Compare the embedded root fingerprint to the
+[DFN-Verein Community Root CA 2022 listing](https://doku.tid.dfn.de/de:dfnpki:dfnpki_root_certs#dfn-verein_community-pki).
+The verifier pins that fingerprint, checks the signature and certificate
+validity at issuance, checks the nonce against the request, and verifies the
+note itself. It performs no online revocation check. The note binds the exact
+JSON bytes. That record identifies the input files and source by SHA-256.
+If the code changes, use the review revision containing the original note
+and record for this verification.
+
+The repository scan accepts the two binary timestamp objects by exact path
+and SHA-256 only. The allowlist also identifies the public source references.
+Keep this note and its evidence immutable. Give later findings a new dated
+note, run record and timestamp.
+
+### Figure comparison and later lab notes
+
+[Issue #3](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3)
+separates the comparison to the authors’ figure paths from the original
+numerical replay. OpenAI Codex prepared the [comparison](notes/2026-12-18-comparison.md),
+PDF, script and results on 18 December 2026 for human review. The report
+redraws the data. The source paper retains its original rights. PR #2
+and its DFN evidence remain unchanged.
+
+DFN granted the [comparison timestamp](notes/timestamps/2026-12-18-comparison.tsr)
+at **2026-12-18 11:53:30 UTC**. The [request](notes/timestamps/2026-12-18-comparison.tsq)
+contains a nonce and the SHA-256 imprint. Run
+`python -I tools/verify_notes.py 2026-12-18-comparison`. This offline
+verifier checks the response against the request and original Markdown
+at the signed time, pinning the DFN root listed above. It then verifies the
+manifest in the note. It does not check revocation online. Use the original
+revision if a hashed input later changes. The PDF was inspected visually
+and checked for attachments, active actions, links and metadata. The scanner
+accepts only its reviewed path and digest. Local supplemental rules were
+used with the public scanner because the private patterns were unavailable.
+
+### Figure 3 provenance and selection checks
+
+OpenAI Codex prepared the [second note](notes/2026-12-18-fig3.md),
+six scripts and [run records](results/fig3/) for human review, following
+the comparison in `4f6f739`. The inputs include public data from the
+[legacy collection](https://github.com/uwarring82/iontrap-dynamics/tree/b7f1d7bea783d98119781ff2966b3939f9958346/legacy/clos%202016%20prl).
+The scripts check the input digests before comparison. The four-ion tail
+check uses the stored four-ion results as its direct input. The original
+references and solver files remain unchanged.
+
+DFN granted the [Figure 3 timestamp](notes/timestamps/2026-12-18-fig3.tsr)
+at **2026-12-18 12:08:38 UTC**. The [request](notes/timestamps/2026-12-18-fig3.tsq)
+and 13 hashes in the lab note can be checked with
+`python -I tools/verify_notes.py 2026-12-18-fig3`. The same verification
+scope and local scanning limitations as above apply. The test job checks
+both notes, runs the one-ion archive calculation and checks reported
+coverage, discrepancies and input links in the signed records. Full PDF
+analysis and the larger diagonalizations run separately.
+
+### Historical plotting inputs and the effective dimension
+
+The [December 18 investigation](notes/2026-12-18-deff.md) follows the
+Figure 3 study at `394eebf`. OpenAI Codex prepared the reconstruction for
+human review. [Numerical results](results/deff/replay.json) and the
+[figure checks](results/deff/figure.json) were committed at `5d97d0b`.
+The [source record](results/deff/sources.json) identifies the two earlier
+plotters, their workspaces and both arXiv source packages. The new
+[plot](results/deff/comparison.png) uses these reconstructed numerical
+results. The original source packages and workspaces stay outside this
+repository. The original plotting and extrapolation code remains under
+investigation in [OneWorld #7](https://github.com/uwarring82/things-to-consider-for-one-world/issues/7).
+
+DFN granted the [response](notes/timestamps/2026-12-18-deff.tsr) to this
+[request](notes/timestamps/2026-12-18-deff.tsq) at **2026-12-18 13:27:48 UTC**.
+Use `python -I tools/verify_notes.py 2026-12-18-deff` to check the signature,
+request, note and 12 linked file hashes offline as described above. The
+private scanner rules were unavailable. The public scanner ran with
+supplemental local patterns. Additional exact scanner entries cover the
+public links, MATLAB workspace name, SciPy module and two timestamp objects.
+
+### Population coordinate and systematic half-widths
+
+OpenAI Codex prepared the [population note](notes/2026-12-18-population.md)
+and [regression tests](numerics/test_fig4_population.py) for human review.
+Revision `202e83c` contains the three analyses, [run records and new
+diagnostic figure](results/population/). The Fig. 4 calculation uses the
+printed July 17 endpoints. Its unrounded control calls the earlier dense
+replay without modifying the solver. The article PDF, public sweep files
+and restricted archive materials remain outside this repository.
+
+DFN granted the [response](notes/timestamps/2026-12-18-population.tsr)
+at **2026-12-18 14:42:24 UTC**. The [request](notes/timestamps/2026-12-18-population.tsq)
+contains only the note imprint, nonce and protocol fields. The offline
+command `python -I tools/verify_notes.py 2026-12-18-population` checks
+the pinned root, signature, nonce, note and 13 manifest entries. The
+scanner allowlist adds only the two exact timestamp paths and digests.
+The public checks used supplemental local patterns because the original
+private configuration was unavailable. The same limitations as in the
+[DFN verification procedure](#dfn-timestamp) apply.
+
+### Figure 4 scaling sensitivity and paired July sweeps
+
+OpenAI Codex prepared the [scaling note](notes/2026-12-18-scaling.md)
+and [tests](numerics/test_fig4_scaling.py) for human review. The analysis
+and [derived results](results/scaling/) at `f3dcdd8` use the authors’
+arXiv v2 PDF and the public July tables. The pooling diagnostics and
+counterfactual horizontal shifts are new exploratory analyses. Each
+extracted symbol is identified by its drawing index in the pinned PDF.
+No raw experimental run or restricted notebook was added.
+
+DFN granted the [response](notes/timestamps/2026-12-18-scaling.tsr) at
+**2026-12-18 15:03:15 UTC**. The [request](notes/timestamps/2026-12-18-scaling.tsq)
+contains a nonce, the SHA-256 imprint and protocol fields. Use
+`python -I tools/verify_notes.py 2026-12-18-scaling` to verify the response,
+nonce, note and 15 manifest entries offline. The scanner allowlist adds
+only those two binary objects at their exact paths and digests. The public
+scanner used supplemental local patterns because the original private
+configuration was unavailable. The [timestamp limitations](#dfn-timestamp)
+apply to this record too.
+
+### Independent review of the Figure 4 population and scaling analyses
+
+OpenAI Codex prepared the [computational review](notes/2026-12-18-review.md)
+for human assessment. It covers #6 at `54de4f7` and #7 at `462cb53`.
+Analysis revision `802976b` contains [the independent program](experiments/fig4_review.py),
+[record](results/review/fig4.json), [plotter](experiments/fig4_review_plot.py)
+and [diagnostic figure](results/review/fig4.png). The review shares the
+original public inputs and supplies a separate extraction, population
+calculation and regression. No restricted material or new measurements
+were used.
+
+DFN granted the [response](notes/timestamps/2026-12-18-review.tsr)
+at **2026-12-18 15:21:34 UTC**. The [request](notes/timestamps/2026-12-18-review.tsq)
+contains a nonce, a SHA-256 imprint and protocol fields. Run
+`python -I tools/verify_notes.py 2026-12-18-review` for the offline
+signature, request, note and 13 manifest checks. The [timestamp limits](#dfn-timestamp)
+apply. The scanner allowlist adds only the two exact timestamp paths
+and hashes. Supplemental local patterns were used with the public
+scanner. The original private patterns were unavailable.
+
+### One-ion observation windows
+
+OpenAI Codex prepared this prospective numerical control for human
+review. The [protocol](notes/2026-12-18-windows-plan.md) and
+[settings](experiments/protocols/windows.json) were frozen on GitHub
+at `76949b5` before the comparison. DFN issued the [protocol response](notes/timestamps/2026-12-18-windows-plan.tsr)
+for its [request](notes/timestamps/2026-12-18-windows-plan.tsq)
+at **2026-12-18 15:39:52 UTC**.
+
+The [run](results/windows/run.json), [independent calculation](results/windows/check.json)
+and [plot](results/windows/comparison.png) are at `2905142`. They
+use the unchanged dense one-ion model and no measurement data.
+The cross-detuning ordering in the [results note](notes/2026-12-18-windows.md)
+was identified after computing the planned within-detuning contrasts.
+DFN issued the [results response](notes/timestamps/2026-12-18-windows.tsr)
+for its [request](notes/timestamps/2026-12-18-windows.tsq)
+at **2026-12-18 15:45:29 UTC**.
+
+Use `python -I tools/verify_notes.py 2026-12-18-windows-plan 2026-12-18-windows`.
+The two manifests cover six and fourteen files respectively. The
+[timestamp limitations](#dfn-timestamp) apply. The scanner allowlist
+adds four binary objects by exact path and SHA-256. The public scanner
+used supplemental local patterns because the original private patterns
+were unavailable.
+
+### Paired one-ion observation windows
+
+OpenAI Codex prepared this comparison for human review. The previous
+window study had established the first reversal and marginal block
+summaries. The [paired protocol](notes/2026-12-18-paired-plan.md)
+and [settings](experiments/protocols/paired.json) were frozen on GitHub
+at `59fb6fe` before counting paired windows. DFN issued the
+[plan response](notes/timestamps/2026-12-18-paired-plan.tsr) for the
+[plan request](notes/timestamps/2026-12-18-paired-plan.tsq) at
+**2026-12-18 15:51:48 UTC**.
+
+The [paired record](results/paired/run.json), [exploratory follow-up](results/paired/followup.json)
+and [plot](results/paired/comparison.png) are at `7a39ef9`. The
+follow-up checks the three rare 48-period reversals identified in
+the planned counts. The earlier solver and signed records are unchanged.
+DFN issued the [results response](notes/timestamps/2026-12-18-paired.tsr)
+for the [results request](notes/timestamps/2026-12-18-paired.tsq)
+at **2026-12-18 15:57:22 UTC**.
+
+Run `python -I tools/verify_notes.py 2026-12-18-paired-plan 2026-12-18-paired`
+to check the two notes and their nine and twelve manifest entries.
+[Timestamp limits](#dfn-timestamp) apply. The allowlist adds only the
+four exact timestamp paths and hashes. The public scanner used
+supplemental local patterns. The private configuration was unavailable.
+
+### Spectral decomposition of paired one-ion windows
+
+OpenAI Codex prepared this analysis for human review. The paired counts
+were known. The [spectral protocol](notes/2026-12-18-spectral-plan.md)
+and [settings](experiments/protocols/spectral.json) were frozen at
+`60e6f6f` before ranking. DFN issued the [plan response](notes/timestamps/2026-12-18-spectral-plan.tsr)
+for its [request](notes/timestamps/2026-12-18-spectral-plan.tsq)
+at **2026-12-18 16:18:20 UTC**.
+
+The [run](results/spectral/run.json), [independent quadrature check](results/spectral/check.json)
+and [plot](results/spectral/comparison.png) are at `c6b5f41`. They
+use the public one-ion model. The [results note](notes/2026-12-18-spectral.md)
+separates the planned subtraction from the exploratory reconstruction
+of the three exceptional windows. DFN issued the [results response](notes/timestamps/2026-12-18-spectral.tsr)
+for its [request](notes/timestamps/2026-12-18-spectral.tsq)
+at **2026-12-18 16:25:06 UTC**.
+
+Run `python -I tools/verify_notes.py 2026-12-18-spectral-plan 2026-12-18-spectral`
+to check both notes and their 13 and 14 manifest entries.
+[Timestamp limits](#dfn-timestamp) apply. The scanner allowlist adds
+only the four timestamp paths with exact hashes. Supplemental local
+patterns were used with the public scanner. The original private
+configuration was unavailable.
+
+### Fixed three-beat predictions at four additional durations
+
+OpenAI Codex prepared this test for human review. The previous
+12- and 48-period spectral records and 3,072-period SDs were known.
+DFN issued separate timestamps for the protocol, the numerical
+predictions and the scored results.
+
+| Note | Revision | UTC on 18 December 2026 | Request | Response | Files in manifest |
+|---|---|---|---|---|---:|
+| [Protocol](notes/2026-12-18-forecast-plan.md) | `0687759` | 16:52:41 | [TSQ](notes/timestamps/2026-12-18-forecast-plan.tsq) | [TSR](notes/timestamps/2026-12-18-forecast-plan.tsr) | 12 |
+| [Numerical predictions](notes/2026-12-18-forecast-lock.md) | `6042523` | 16:54:23 | [TSQ](notes/timestamps/2026-12-18-forecast-lock.tsq) | [TSR](notes/timestamps/2026-12-18-forecast-lock.tsr) | 8 |
+| [Results](notes/2026-12-18-forecast.md) | `653ef00` | 16:59:43 | [TSQ](notes/timestamps/2026-12-18-forecast.tsq) | [TSR](notes/timestamps/2026-12-18-forecast.tsr) | 18 |
+
+Revision `54456c9` contains the [scores](results/forecast/scores.json),
+[exploratory scan](results/forecast/miss.json), [plot](results/forecast/comparison.png)
+and tests. Scoring reads the [stamped predictions](results/forecast/predictions.json)
+at `6042523`. The start-time scan follows the scoring run. All
+observations are from simulations. The original signed inputs remain
+unchanged.
+
+Run `python -I tools/verify_notes.py 2026-12-18-forecast-plan 2026-12-18-forecast-lock 2026-12-18-forecast`.
+The [timestamp limits](#dfn-timestamp) apply. The scanner allowlist
+adds the six exact timestamp paths and digests. The public scanner
+used supplemental local patterns. The original private configuration
+was unavailable.
+
+### Whole-period and fractional starts at 60 and 72 periods
+
+OpenAI Codex prepared this comparison for human review. The previous
+integer counts and 60-period scan around start 120 were known. The
+[protocol](notes/2026-12-18-phase-plan.md) and [settings](experiments/protocols/phase.json)
+were fixed on GitHub at `2d7a7ec` before the full fractional-start
+scan. DFN issued the [protocol response](notes/timestamps/2026-12-18-phase-plan.tsr)
+for its [request](notes/timestamps/2026-12-18-phase-plan.tsq)
+at **2026-12-18 17:08:20 UTC**.
+
+The [full scan](results/phase/run.json), [exploratory offset bounds](results/phase/shifts.json)
+and [plot](results/phase/comparison.png) are at `344695c`.
+They use the existing one-ion model and no new experimental data.
+DFN issued the [results response](notes/timestamps/2026-12-18-phase.tsr)
+for the [request](notes/timestamps/2026-12-18-phase.tsq) covering the
+[results note](notes/2026-12-18-phase.md) at **2026-12-18 17:16:09 UTC**.
+
+Run `python -I tools/verify_notes.py 2026-12-18-phase-plan 2026-12-18-phase`
+to verify both notes and their 14 manifest entries each. The
+[timestamp limits](#dfn-timestamp) apply. The scanner allowlist adds
+only four exact timestamp paths with SHA-256 digests. The public
+scanner used supplemental local patterns. The original private
+configuration was unavailable.
+
+### Retrospective test of the three-beat reversal proxy
+
+Starting from `1e99e54`, OpenAI Codex used the [frozen coefficients](results/forecast/predictions.json)
+and [known phase intervals](results/phase/run.json) for the three common
+settings at 60 and 72 periods. The [calculation](experiments/reversal.py),
+[amplitude and curvature bounds](experiments/reversal_bound.py),
+[independent grid replay](experiments/reversal_check.py), tests and
+[results](results/reversal/) are at `e45efe6`. The two partial SD
+substitutions are retrospective. The existing forecast remains unchanged.
+
+DFN granted the [response](notes/timestamps/2026-12-18-reversal.tsr)
+for the [request](notes/timestamps/2026-12-18-reversal.tsq) covering the
+[lab note](notes/2026-12-18-reversal.md) at **2026-12-18 20:04:27 UTC**.
+The note binds 18 file hashes. Verify with
+`python -I tools/verify_notes.py 2026-12-18-reversal`. The
+[timestamp limits](#dfn-timestamp) apply. The scanner allowlist adds
+only the exact request and response paths with SHA-256 digests.
+The public scanner used supplemental local patterns because the
+original private configuration was unavailable.
+
+### Residual variance at the seven 60-period peaks and one false alarm
+
+Starting from `dae466a`, OpenAI Codex used the signed [reversal study](notes/2026-12-18-reversal.md)
+to select eight starts at each of its three numerical settings. The
+[decomposition](experiments/residual.py), [independent replay](experiments/residual_check.py),
+[grid subtraction](experiments/residual_grid.py), [figure](results/residual/comparison.png)
+and tests are at `86e0a32`. The additional products were selected after
+inspection. The analysis is retrospective and preserves the earlier
+predictions. All numerical inputs are in this repository.
+
+DFN granted the [response](notes/timestamps/2026-12-18-residual.tsr)
+for the [request](notes/timestamps/2026-12-18-residual.tsq) covering the
+[lab note](notes/2026-12-18-residual.md) at **2026-12-18 20:32:51 UTC**.
+The note binds 21 file hashes. Verify with
+`python -I tools/verify_notes.py 2026-12-18-residual`. The
+[timestamp limits](#dfn-timestamp) apply. The scanner allowlist adds
+only the exact request and response paths with SHA-256 digests.
+The public scanner used supplemental local patterns because the
+original private configuration was unavailable.
+
+### Frozen spectral prediction at both detunings
+
+OpenAI Codex started from `c5c3a9e` and used the same noiseless one-ion
+Hamiltonians. After inspecting the static line powers and envelopes,
+we committed the [protocol](notes/2026-12-18-transfer-plan.md) and
+[selected lines](results/transfer/selection.json) at `a13d9e7` before
+predicting on [3073,6145). The [prediction record](notes/2026-12-18-transfer-lock.md)
+at `cfb099d` binds [all forecasts](results/transfer/predictions.json)
+before full propagation. The [scores](results/transfer/scores.json),
+[plot](results/transfer/comparison.png), [audit](results/transfer/audit.json)
+and scoring tests are at `7631572`. The 32-line primary model failed
+the recall criterion. All inputs are in the repository.
+
+| DFN record on 18 December 2026 | UTC | File hashes | Evidence |
+|---|---|---:|---|
+| Selection protocol | 20:41:07 | 18 | [Request](notes/timestamps/2026-12-18-transfer-plan.tsq) · [Response](notes/timestamps/2026-12-18-transfer-plan.tsr) |
+| Predictions | 20:43:37 | 12 | [Request](notes/timestamps/2026-12-18-transfer-lock.tsq) · [Response](notes/timestamps/2026-12-18-transfer-lock.tsr) |
+| [Results](notes/2026-12-18-transfer.md) | 20:51:06 | 29 | [Request](notes/timestamps/2026-12-18-transfer.tsq) · [Response](notes/timestamps/2026-12-18-transfer.tsr) |
+
+Verify all three records with
+`python -I tools/verify_notes.py 2026-12-18-transfer-plan 2026-12-18-transfer-lock 2026-12-18-transfer`.
+The [timestamp limits](#dfn-timestamp) apply. Execution times are
+self-reported. The scanner allowlist adds only the six exact timestamp
+paths with SHA-256 digests. The public scanner used supplemental local
+patterns because the original private configuration was unavailable.
 
 ## Local spin–mode explorer · 18 December 2026
 

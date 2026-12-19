@@ -1,0 +1,15 @@
+{
+  "base": "3310bc3",
+  "detuning_MHz": [0.0, 0.7],
+  "cutoff_rate": [[30, 64], [30, 128], [40, 64]],
+  "lengths": [24, 36, 60, 72],
+  "anchor_start": [1, 3001],
+  "reference": 3072,
+  "transfer_from": 12,
+  "check_at": 48,
+  "pairs": [[[1, 2], [3, 4]], [[1, 2], [5, 6]], [[3, 4], [5, 6]]],
+  "tie_band_sd": 0.001,
+  "relative_error_limit": 0.10,
+  "coefficient_tolerance": 1e-10,
+  "replay_tolerance": 1e-8
+}
