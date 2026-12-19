@@ -12,7 +12,8 @@
   "doku.tid.dfn.de",
   "matplotlib.org",
   "shareloqs.github.io",
-  "oqupy.readthedocs.io"
+  "oqupy.readthedocs.io",
+  "pmc.ncbi.nlm.nih.gov"
  ],
  "filenames_like_domains": [
   "numpy.linalg",
@@ -53,7 +54,8 @@
   "notes/2026-12-19-mps-convergence",
   "notes/timestamps/2026-12-19-mps-convergence",
   "notes/2026-12-19-spin-benchmark-plan",
-  "notes/timestamps/2026-12-19-spin-benchmark-plan"
+  "notes/timestamps/2026-12-19-spin-benchmark-plan",
+  "/notes/2026-12-19-spin-benchmark-plan"
  ],
  "ipv4": [
   "127.0.0.1"
