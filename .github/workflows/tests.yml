@@ -68,6 +68,9 @@ jobs:
           record=$(git log --diff-filter=A -1 --format=%H -- notes/timestamps/2026-12-19-spin-one.tsr)
           test -n "$record"
           verify_note "$record" 2026-12-19-spin-one
+          record=$(git log --diff-filter=A -1 --format=%H -- notes/timestamps/2026-12-19-mps-96.tsr)
+          test -n "$record"
+          verify_note "$record" 2026-12-19-mps-96
           plan=$(git log --diff-filter=A -1 --format=%H -- notes/timestamps/2026-12-19-spin-benchmark-plan.tsr)
           test -n "$plan"
           verify_note "$plan" 2026-12-19-spin-benchmark-plan
@@ -85,7 +88,7 @@ jobs:
       - name: Check the receipt links for the convergence note and the spin benchmark plan
         run: |
           python -I tools/build_pages.py "$RUNNER_TEMP/preview"
-          for stem in 2026-12-19-mps-convergence 2026-12-19-spin-one 2026-12-19-spin-benchmark-plan; do
+          for stem in 2026-12-19-mps-convergence 2026-12-19-mps-96 2026-12-19-spin-one 2026-12-19-spin-benchmark-plan; do
             receipt=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
             test -n "$receipt"
             grep -Fq "/tree/$receipt\"" "$RUNNER_TEMP/preview/notes/$stem.html"
@@ -101,17 +104,3 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
-
-  note-receipt:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/bench/spin-execution'
-    runs-on: ubuntu-latest
-    permissions: {}
-    timeout-minutes: 3
-    steps:
-      - name: Request a fixed DFN receipt for 2026-12-19-mps-96
-        run: |
-          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgWQmUBd6Yxw6o1uYDxvhrO1STIHCAkLmEPvwi640TPbsCCQDb6dlr408V5QEB/w==' | base64 --decode > note.tsq
-          openssl ts -query -in note.tsq -text
-          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
-          openssl ts -reply -in note.tsr -text
-          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"

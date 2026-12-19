@@ -602,3 +602,19 @@ and exact timestamp paths and digests. The changed files were screened
 with supplementary patterns because the original private patterns were
 unavailable. The original software dependencies retain their own licences.
 New code is MIT. The new notes, plots and derived data use CC BY 4.0.
+
+## MPS at cap 96 · 19 December 2026
+
+OpenAI Codex ran the unchanged purified-MPS solver locally on a shared
+cloud host for four and five ions at cap 96, and replayed the two
+archived cap-64 conditions as a software and host control. The
+[reference note](notes/2026-12-19-mps-96.md) covers the data and analysis
+at `96f0dce0fbc5`. The two archived cap-64 trajectories remain unchanged.
+DFN granted the [fixed query](notes/timestamps/2026-12-19-mps-96.tsq)
+at **2026-12-19 20:38:38 UTC**. The
+[receipt](notes/timestamps/2026-12-19-mps-96.tsr) and 20 file hashes can
+be checked at the receipt revision with
+`python -I tools/verify_notes.py 2026-12-19-mps-96`. The
+[verification limits](#dfn-timestamp) apply. The screening used
+supplementary local patterns and pinned the timestamp files by digest.
+New code is MIT. Derived data, plots and notes use CC BY 4.0.

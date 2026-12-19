@@ -54,6 +54,14 @@ small boxes agree with dense ED within 0.0017 (four ions) and 0.0008
 The cap increment from 48 to 64 still moves them by 0.002–0.003 after
 9 periods, below 5 × 10⁻⁴ before 6.5.
 
+[MPS at cap 96](notes/2026-12-19-mps-96.md) ·
+[Cap changes and sampling uncertainty](bench/spin/reference/cap96.png) ·
+[Comparison data](bench/spin/reference/cap96.json)
+
+The large-box step of 0.05 periods gives changes below 0.00032 through
+6.5 periods when raising the cap from 64 to 96. Late changes reach 0.00158
+and 0.00156 for four and five ions. Both exceed the 0.001 refinement limit.
+
 [One-ion benchmark results](notes/2026-12-19-spin-one.md) ·
 [Traces and residuals](bench/spin/results/stage0/signed.png) ·
 [Native archive and measurements](bench/spin/results/stage0/native.png) ·
