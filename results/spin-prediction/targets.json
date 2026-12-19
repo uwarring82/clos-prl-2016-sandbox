@@ -1,0 +1,1877 @@
+{
+  "forecasts_sha256": "3aaf52c478e06b0b706a3dcd4e6c6b86220cd131606123aaa5fa8808f68aecaf",
+  "rows": [
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.04,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.21350440297828954,
+      "max_early_error": 4.884981308350689e-14,
+      "max_late_error": 3.4161562467716067e-13,
+      "max_summary_error": 4.4853010194856324e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.04,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.2074528384428619,
+      "max_early_error": 4.3076653355456074e-14,
+      "max_late_error": 4.0745185003743245e-13,
+      "max_summary_error": 3.0503377601576176e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.04,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.20103521873722419,
+      "max_early_error": 4.440892098500626e-14,
+      "max_late_error": 3.554517791215517e-13,
+      "max_summary_error": 3.8191672047105385e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.04,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.19820635776221823,
+      "max_early_error": 4.39648317751562e-14,
+      "max_late_error": 3.743672039036028e-13,
+      "max_summary_error": 2.781108676686017e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.04,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.21348750959036208,
+      "max_early_error": 1.234568003383174e-13,
+      "max_late_error": 7.114864253310316e-13,
+      "max_summary_error": 3.419486915845482e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.04,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.2128394940585982,
+      "max_early_error": 1.234568003383174e-13,
+      "max_late_error": 7.114864253310316e-13,
+      "max_summary_error": 3.419486915845482e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.04,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.20744370865917,
+      "max_early_error": 9.803269307440132e-14,
+      "max_late_error": 7.118611256018426e-13,
+      "max_summary_error": 3.019806626980426e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.04,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.2072167043240954,
+      "max_early_error": 9.803269307440132e-14,
+      "max_late_error": 7.167044735467698e-13,
+      "max_summary_error": 3.019806626980426e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.04,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.2010304765850515,
+      "max_early_error": 1.13464793116691e-13,
+      "max_late_error": 6.661893259263252e-13,
+      "max_summary_error": 4.75175454539567e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.04,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.20060215052681946,
+      "max_early_error": 1.13464793116691e-13,
+      "max_late_error": 6.661893259263252e-13,
+      "max_summary_error": 4.75175454539567e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.04,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.19820276655863173,
+      "max_early_error": 1.0325074129013956e-13,
+      "max_late_error": 6.793732243437489e-13,
+      "max_summary_error": 4.618527782440651e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.04,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.19794363883684268,
+      "max_early_error": 1.0325074129013956e-13,
+      "max_late_error": 6.835088051104776e-13,
+      "max_summary_error": 4.618527782440651e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.32,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.20732463815888766,
+      "max_early_error": 1.0302869668521453e-13,
+      "max_late_error": 3.1163960301228144e-13,
+      "max_summary_error": 1.8474111129762605e-13
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.32,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.2200791200608654,
+      "max_early_error": 6.52811138479592e-14,
+      "max_late_error": 3.0109248427834245e-13,
+      "max_summary_error": 1.529332216421153e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.32,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.20389617958880485,
+      "max_early_error": 7.682743330406083e-14,
+      "max_late_error": 2.8640978477767476e-13,
+      "max_summary_error": 1.4921397450962104e-13
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.32,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.20924953489445164,
+      "max_early_error": 4.8405723873656825e-14,
+      "max_late_error": 2.9024005421263155e-13,
+      "max_summary_error": 6.927791673660977e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.32,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.20731958829447888,
+      "max_early_error": 4.39648317751562e-14,
+      "max_late_error": 1.6764367671839864e-13,
+      "max_summary_error": 1.3322676295501878e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.32,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.20720282366681245,
+      "max_early_error": 4.6629367034256575e-14,
+      "max_late_error": 1.67990621413594e-13,
+      "max_summary_error": 1.3322676295501878e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.32,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.22009304851120784,
+      "max_early_error": 3.419486915845482e-14,
+      "max_late_error": 2.5393576130738893e-13,
+      "max_summary_error": 1.9539925233402755e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.32,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.21998926314208817,
+      "max_early_error": 3.419486915845482e-14,
+      "max_late_error": 2.5393576130738893e-13,
+      "max_summary_error": 1.9539925233402755e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.32,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.20389272349991044,
+      "max_early_error": 3.68594044175552e-14,
+      "max_late_error": 1.9734214262712158e-13,
+      "max_summary_error": 1.0658141036401503e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.32,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.2037819721015235,
+      "max_early_error": 3.863576125695545e-14,
+      "max_late_error": 1.9734214262712158e-13,
+      "max_summary_error": 1.0658141036401503e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.32,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.20925711396823088,
+      "max_early_error": 2.7977620220553945e-14,
+      "max_late_error": 2.3359092438113294e-13,
+      "max_summary_error": 4.707345624410664e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.32,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.20914918859664325,
+      "max_early_error": 3.064215547965432e-14,
+      "max_late_error": 2.3359092438113294e-13,
+      "max_summary_error": 4.707345624410664e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.61,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.15984834637210382,
+      "max_early_error": 6.683542608243442e-14,
+      "max_late_error": 9.522105326453811e-13,
+      "max_summary_error": 1.2967404927621828e-13
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.61,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.15920489801988164,
+      "max_early_error": 7.893685705084863e-14,
+      "max_late_error": 1.049230147209812e-12,
+      "max_summary_error": 3.8191672047105385e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.61,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.1515365155032265,
+      "max_early_error": 6.794564910705958e-14,
+      "max_late_error": 9.493378305691635e-13,
+      "max_summary_error": 9.50350909079134e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.61,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.1513019886158312,
+      "max_early_error": 7.260858581048524e-14,
+      "max_late_error": 9.866552019843766e-13,
+      "max_summary_error": 5.773159728050814e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.61,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.15985832268104538,
+      "max_early_error": 1.4699352846037073e-13,
+      "max_late_error": 1.2605194665837871e-12,
+      "max_summary_error": 1.2612133559741778e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.61,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.1596522952692382,
+      "max_early_error": 1.5698553568199713e-13,
+      "max_late_error": 1.2605194665837871e-12,
+      "max_summary_error": 1.2612133559741778e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.61,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.15919044927107107,
+      "max_early_error": 1.5065726444163374e-13,
+      "max_late_error": 1.224631507312779e-12,
+      "max_summary_error": 1.021405182655144e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.61,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.15903679600560822,
+      "max_early_error": 1.5587531265737198e-13,
+      "max_late_error": 1.2341516697489396e-12,
+      "max_summary_error": 1.021405182655144e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.61,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.15154434401920314,
+      "max_early_error": 1.417754802446325e-13,
+      "max_late_error": 1.2035095142692853e-12,
+      "max_summary_error": 1.1901590823981678e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.61,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.15136321525008226,
+      "max_early_error": 1.496580637194711e-13,
+      "max_late_error": 1.2035095142692853e-12,
+      "max_summary_error": 1.1901590823981678e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.61,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.15129922081918717,
+      "max_early_error": 1.4099832412739488e-13,
+      "max_late_error": 1.1918521725107212e-12,
+      "max_summary_error": 1.092459456231154e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.61,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.15113787672787551,
+      "max_early_error": 1.48991929904696e-13,
+      "max_late_error": 1.1918521725107212e-12,
+      "max_summary_error": 1.092459456231154e-13
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.91,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.17555996098815943,
+      "max_early_error": 5.906386491005833e-14,
+      "max_late_error": 5.185019080755637e-13,
+      "max_summary_error": 7.993605777301127e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.91,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.16332419224986147,
+      "max_early_error": 5.0182080713057076e-14,
+      "max_late_error": 4.768269112886969e-13,
+      "max_summary_error": 7.260858581048524e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.91,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.16405058082084029,
+      "max_early_error": 4.929390229335695e-14,
+      "max_late_error": 4.736488978807074e-13,
+      "max_summary_error": 4.973799150320701e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 0.91,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.1588548251438974,
+      "max_early_error": 4.973799150320701e-14,
+      "max_late_error": 4.5362325007403115e-13,
+      "max_summary_error": 5.6038507167954776e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.91,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.17555252891308357,
+      "max_early_error": 1.6198153929281034e-13,
+      "max_late_error": 1.0546563622426675e-12,
+      "max_summary_error": 1.2612133559741778e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.91,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.17504942152909186,
+      "max_early_error": 1.7008616737257398e-13,
+      "max_late_error": 1.0597911437315588e-12,
+      "max_summary_error": 1.2612133559741778e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.91,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.16329209494397795,
+      "max_early_error": 1.545430450278218e-13,
+      "max_late_error": 7.915057498308897e-13,
+      "max_summary_error": 1.341149413747189e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.91,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.16273908083143063,
+      "max_early_error": 1.545430450278218e-13,
+      "max_late_error": 7.915057498308897e-13,
+      "max_summary_error": 1.341149413747189e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.91,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.16404935702959567,
+      "max_early_error": 1.4854784069484595e-13,
+      "max_late_error": 9.23122689400202e-13,
+      "max_summary_error": 1.234568003383174e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.91,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.16352367425293912,
+      "max_early_error": 1.559863349598345e-13,
+      "max_late_error": 9.23122689400202e-13,
+      "max_summary_error": 1.234568003383174e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 0.91,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.15884594585947817,
+      "max_early_error": 1.4210854715202004e-13,
+      "max_late_error": 8.137657214746241e-13,
+      "max_summary_error": 1.2789769243681803e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 0.91,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.15830690913921683,
+      "max_early_error": 1.4555023852835802e-13,
+      "max_late_error": 8.137657214746241e-13,
+      "max_summary_error": 1.2789769243681803e-13
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.21,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.15236225043501653,
+      "max_early_error": 6.727951529228449e-14,
+      "max_late_error": 6.382255834935791e-13,
+      "max_summary_error": 1.9095836023552692e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.21,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.13969395431278556,
+      "max_early_error": 5.573319583618286e-14,
+      "max_late_error": 5.382083667626603e-13,
+      "max_summary_error": 6.8833827526759706e-15
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.21,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.14097029945178693,
+      "max_early_error": 6.150635556423367e-14,
+      "max_late_error": 5.632994071191888e-13,
+      "max_summary_error": 1.509903313490213e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.21,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.13559769327997823,
+      "max_early_error": 5.595524044110789e-14,
+      "max_late_error": 5.128120150743598e-13,
+      "max_summary_error": 7.077671781985373e-15
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.21,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.15233458732268307,
+      "max_early_error": 3.4638958368304884e-14,
+      "max_late_error": 2.604305660014461e-13,
+      "max_summary_error": 1.887379141862766e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.21,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.15190349317721466,
+      "max_early_error": 3.552713678800501e-14,
+      "max_late_error": 2.6251223417261826e-13,
+      "max_summary_error": 1.865174681370263e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.21,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.1397550653187364,
+      "max_early_error": 5.81756864903582e-14,
+      "max_late_error": 3.476940957369834e-13,
+      "max_summary_error": 1.3739009929736312e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.21,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.13907102655694872,
+      "max_early_error": 5.81756864903582e-14,
+      "max_late_error": 3.5271785492341223e-13,
+      "max_summary_error": 1.329492071988625e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.21,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.14096485120902733,
+      "max_early_error": 3.4638958368304884e-14,
+      "max_late_error": 2.993230663328461e-13,
+      "max_summary_error": 2.0872192862952943e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.21,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.14051197806661844,
+      "max_early_error": 3.4638958368304884e-14,
+      "max_late_error": 3.0964120156795616e-13,
+      "max_summary_error": 2.0872192862952943e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.21,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.13561308870735447,
+      "max_early_error": 3.730349362740526e-14,
+      "max_late_error": 3.3186300929521906e-13,
+      "max_summary_error": 1.554312234475219e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.21,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.13506350653510665,
+      "max_early_error": 4.085620730620576e-14,
+      "max_late_error": 3.406025461671902e-13,
+      "max_summary_error": 1.532107773982716e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.51,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.14249039522040782,
+      "max_early_error": 2.9753977059954195e-14,
+      "max_late_error": 2.212674488077937e-13,
+      "max_summary_error": 2.1149748619109232e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.51,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.12471668979804179,
+      "max_early_error": 3.241851231905457e-14,
+      "max_late_error": 2.474687121889474e-13,
+      "max_summary_error": 5.728750807065808e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.51,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.13093201978453342,
+      "max_early_error": 2.4646951146678475e-14,
+      "max_late_error": 2.256805853306787e-13,
+      "max_summary_error": 1.5126788710517758e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.51,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.12321593654261788,
+      "max_early_error": 1.9317880628477724e-14,
+      "max_late_error": 2.324807013565078e-13,
+      "max_summary_error": 2.7977620220553945e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.51,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.14245531318308555,
+      "max_early_error": 9.370282327836321e-14,
+      "max_late_error": 3.774480727969376e-13,
+      "max_summary_error": 2.6201263381153694e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.51,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.14226431331213274,
+      "max_early_error": 9.370282327836321e-14,
+      "max_late_error": 3.774480727969376e-13,
+      "max_summary_error": 2.6201263381153694e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.51,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.12471054651609016,
+      "max_early_error": 9.769962616701378e-14,
+      "max_late_error": 4.921341112407163e-13,
+      "max_summary_error": 2.042810365310288e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.51,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.12458452481699393,
+      "max_early_error": 9.9253938401489e-14,
+      "max_late_error": 4.921341112407163e-13,
+      "max_summary_error": 2.042810365310288e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.51,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.13092734098389858,
+      "max_early_error": 9.126033262418787e-14,
+      "max_late_error": 3.9795944317688736e-13,
+      "max_summary_error": 2.220446049250313e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.51,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.1307562951793283,
+      "max_early_error": 9.126033262418787e-14,
+      "max_late_error": 3.9795944317688736e-13,
+      "max_summary_error": 2.220446049250313e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.51,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.12321367855050698,
+      "max_early_error": 9.325873406851315e-14,
+      "max_late_error": 4.4755865680201623e-13,
+      "max_summary_error": 2.3092638912203256e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.51,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.12306638436708316,
+      "max_early_error": 9.392486788328824e-14,
+      "max_late_error": 4.4755865680201623e-13,
+      "max_summary_error": 2.3092638912203256e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.81,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.08265411350780431,
+      "max_early_error": 4.6629367034256575e-14,
+      "max_late_error": 2.0400348077487251e-13,
+      "max_summary_error": 1.532107773982716e-13
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.81,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.10210639707963873,
+      "max_early_error": 6.794564910705958e-14,
+      "max_late_error": 2.567945855957987e-13,
+      "max_summary_error": 7.283063041541027e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.81,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.08008546564100044,
+      "max_early_error": 4.618527782440651e-14,
+      "max_late_error": 2.2642998587230068e-13,
+      "max_summary_error": 1.2079226507921703e-13
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 1.81,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.08951935359209566,
+      "max_early_error": 5.6621374255882984e-14,
+      "max_late_error": 2.424727085781342e-13,
+      "max_summary_error": 9.059419880941277e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.81,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.08263352576718021,
+      "max_early_error": 4.929390229335695e-14,
+      "max_late_error": 3.700373341075647e-13,
+      "max_summary_error": 1.3455903058456897e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.81,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.08243959301169952,
+      "max_early_error": 5.395683899678261e-14,
+      "max_late_error": 3.9016012642889564e-13,
+      "max_summary_error": 1.3455903058456897e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.81,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.10205084653917122,
+      "max_early_error": 8.926193117986259e-14,
+      "max_late_error": 5.432876371003204e-13,
+      "max_summary_error": 7.061018436615996e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.81,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.1013307450971073,
+      "max_early_error": 8.926193117986259e-14,
+      "max_late_error": 5.432876371003204e-13,
+      "max_summary_error": 7.072120666862247e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.81,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.0800796859583513,
+      "max_early_error": 6.550315845288424e-14,
+      "max_late_error": 4.549693954913892e-13,
+      "max_summary_error": 1.127986593019159e-13
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.81,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.07974398137519587,
+      "max_early_error": 6.550315845288424e-14,
+      "max_late_error": 4.723166302511572e-13,
+      "max_summary_error": 1.127986593019159e-13
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 1.81,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.08949973375544609,
+      "max_early_error": 7.593925488436071e-14,
+      "max_late_error": 5.234979116863769e-13,
+      "max_summary_error": 6.750155989720952e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 1.81,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.08894470422195155,
+      "max_early_error": 7.749356711883593e-14,
+      "max_late_error": 5.312139617075218e-13,
+      "max_summary_error": 6.750155989720952e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 2.12,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.07611465691664296,
+      "max_early_error": 2.886579864025407e-14,
+      "max_late_error": 2.7355895326763857e-13,
+      "max_summary_error": 3.3306690738754696e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 2.12,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.061144280537936004,
+      "max_early_error": 6.52811138479592e-14,
+      "max_late_error": 1.776911950912563e-13,
+      "max_summary_error": 2.9976021664879227e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 2.12,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.06951864998085076,
+      "max_early_error": 3.863576125695545e-14,
+      "max_late_error": 2.2581936320875684e-13,
+      "max_summary_error": 2.0650148258027912e-14
+    },
+    {
+      "split": "training",
+      "variant": "cutoff",
+      "detuning": 2.12,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.06337420088348589,
+      "max_early_error": 5.062616992290714e-14,
+      "max_late_error": 1.674216321134736e-13,
+      "max_summary_error": 2.6201263381153694e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 2.12,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.07610722836600063,
+      "max_early_error": 2.4424906541753444e-14,
+      "max_late_error": 1.9040324872321435e-13,
+      "max_summary_error": 7.771561172376096e-15
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 2.12,
+      "nbar": [
+        0.2,
+        0.9
+      ],
+      "target": 0.07597632050103321,
+      "max_early_error": 2.6423307986078726e-14,
+      "max_late_error": 1.9040324872321435e-13,
+      "max_summary_error": 7.549516567451064e-15
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 2.12,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.06116403972896729,
+      "max_early_error": 5.0182080713057076e-14,
+      "max_late_error": 1.63202784619898e-13,
+      "max_summary_error": 2.886579864025407e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 2.12,
+      "nbar": [
+        0.9,
+        0.2
+      ],
+      "target": 0.06107850679205001,
+      "max_early_error": 5.0182080713057076e-14,
+      "max_late_error": 1.63202784619898e-13,
+      "max_summary_error": 2.853273173286652e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 2.12,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.06951838862840631,
+      "max_early_error": 3.1530333899354446e-14,
+      "max_late_error": 1.5831780331154732e-13,
+      "max_summary_error": 1.3100631690576847e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 2.12,
+      "nbar": [
+        0.4,
+        0.7
+      ],
+      "target": 0.06940089020320625,
+      "max_early_error": 3.3084646133829665e-14,
+      "max_late_error": 1.5831780331154732e-13,
+      "max_summary_error": 1.2989609388114332e-14
+    },
+    {
+      "split": "training",
+      "variant": "primary",
+      "detuning": 2.12,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.06338402668850786,
+      "max_early_error": 3.552713678800501e-14,
+      "max_late_error": 1.56097357262297e-13,
+      "max_summary_error": 2.1316282072803006e-14
+    },
+    {
+      "split": "training",
+      "variant": "sampling",
+      "detuning": 2.12,
+      "nbar": [
+        0.7,
+        0.4
+      ],
+      "target": 0.06328512764938075,
+      "max_early_error": 3.930189507173054e-14,
+      "max_late_error": 1.56097357262297e-13,
+      "max_summary_error": 2.1871393585115584e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 0.16,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.1890435725510252,
+      "max_early_error": 2.220446049250313e-14,
+      "max_late_error": 9.725553695716371e-14,
+      "max_summary_error": 5.3290705182007514e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 0.16,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.19446288282178564,
+      "max_early_error": 2.708944180085382e-14,
+      "max_late_error": 1.5878964809701301e-13,
+      "max_summary_error": 6.217248937900877e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 0.16,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.1890350487805419,
+      "max_early_error": 3.5638159090467525e-14,
+      "max_late_error": 2.930424999880721e-13,
+      "max_summary_error": 4.3520742565306136e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 0.16,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.18826799670261143,
+      "max_early_error": 3.597122599785507e-14,
+      "max_late_error": 2.930424999880721e-13,
+      "max_summary_error": 4.3520742565306136e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 0.16,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.19445892736739048,
+      "max_early_error": 3.6637359812630166e-14,
+      "max_late_error": 2.6578045320135857e-13,
+      "max_summary_error": 5.595524044110789e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 0.16,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.19385988595951517,
+      "max_early_error": 3.930189507173054e-14,
+      "max_late_error": 2.6692537069550326e-13,
+      "max_summary_error": 5.595524044110789e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 0.43,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.18507893962447955,
+      "max_early_error": 6.439293542825908e-14,
+      "max_late_error": 5.067474218023449e-13,
+      "max_summary_error": 7.993605777301127e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 0.43,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.19280201246734807,
+      "max_early_error": 5.3179682879545e-14,
+      "max_late_error": 5.829642324428619e-13,
+      "max_summary_error": 1.4033219031261979e-13
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 0.43,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.18506975214271168,
+      "max_early_error": 7.793765632868599e-14,
+      "max_late_error": 7.736589147100403e-13,
+      "max_summary_error": 6.394884621840902e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 0.43,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.18473754342658366,
+      "max_early_error": 7.87148124459236e-14,
+      "max_late_error": 7.736589147100403e-13,
+      "max_summary_error": 6.394884621840902e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 0.43,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.19279591676618912,
+      "max_early_error": 8.215650382226158e-14,
+      "max_late_error": 7.916722832845835e-13,
+      "max_summary_error": 5.3290705182007514e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 0.43,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.19239428844339604,
+      "max_early_error": 8.215650382226158e-14,
+      "max_late_error": 7.95072341297498e-13,
+      "max_summary_error": 5.3290705182007514e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 0.72,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.17786541091034194,
+      "max_early_error": 7.283063041541027e-14,
+      "max_late_error": 5.345723863570129e-13,
+      "max_summary_error": 2.1316282072803006e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 0.72,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.18626079562795123,
+      "max_early_error": 7.105427357601002e-14,
+      "max_late_error": 5.257044799478194e-13,
+      "max_summary_error": 1.2628786905111156e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 0.72,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.1778627224201668,
+      "max_early_error": 2.531308496145357e-14,
+      "max_late_error": 2.4397150966137815e-13,
+      "max_summary_error": 4.085620730620576e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 0.72,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.1782998984323059,
+      "max_early_error": 3.3306690738754696e-14,
+      "max_late_error": 2.67841304690819e-13,
+      "max_summary_error": 4.085620730620576e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 0.72,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.18624491171009427,
+      "max_early_error": 2.708944180085382e-14,
+      "max_late_error": 3.4458547126803296e-13,
+      "max_summary_error": 4.618527782440651e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 0.72,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.1865698359198085,
+      "max_early_error": 3.108624468950438e-14,
+      "max_late_error": 3.6032288264209456e-13,
+      "max_summary_error": 4.618527782440651e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 0.87,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.16779244056116147,
+      "max_early_error": 7.904787935331115e-14,
+      "max_late_error": 5.657418977733641e-13,
+      "max_summary_error": 2.0872192862952943e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 0.87,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.1613683853209276,
+      "max_early_error": 5.839773109528323e-14,
+      "max_late_error": 4.1186498656031745e-13,
+      "max_summary_error": 2.930988785010413e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 0.87,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.16778969255611462,
+      "max_early_error": 6.372680161348399e-14,
+      "max_late_error": 5.208333764272766e-13,
+      "max_summary_error": 1.616484723854228e-13
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 0.87,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.16735648431762828,
+      "max_early_error": 6.372680161348399e-14,
+      "max_late_error": 5.223044219349049e-13,
+      "max_summary_error": 1.616484723854228e-13
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 0.87,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.1613651226493473,
+      "max_early_error": 6.517009154549669e-14,
+      "max_late_error": 6.166178678768119e-13,
+      "max_summary_error": 1.3944401189291966e-13
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 0.87,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.16100339174903217,
+      "max_early_error": 6.517009154549669e-14,
+      "max_late_error": 6.234734950538723e-13,
+      "max_summary_error": 1.3944401189291966e-13
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 1.06,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.16095718358940161,
+      "max_early_error": 6.683542608243442e-14,
+      "max_late_error": 3.9299986875906967e-13,
+      "max_summary_error": 4.141131881851834e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 1.06,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.16628829600207162,
+      "max_early_error": 4.1300296516055823e-14,
+      "max_late_error": 3.282929483816588e-13,
+      "max_summary_error": 3.774758283725532e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 1.06,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.16096511470910493,
+      "max_early_error": 3.952393967665557e-14,
+      "max_late_error": 3.1624702856447584e-13,
+      "max_summary_error": 2.886579864025407e-13
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 1.06,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.160721957790411,
+      "max_early_error": 3.952393967665557e-14,
+      "max_late_error": 3.2998603849421215e-13,
+      "max_summary_error": 2.886579864025407e-13
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 1.06,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.16628766178425333,
+      "max_early_error": 3.47499806707674e-14,
+      "max_late_error": 2.873257187729905e-13,
+      "max_summary_error": 1.5276668818842154e-13
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 1.06,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.16602420523458106,
+      "max_early_error": 3.47499806707674e-14,
+      "max_late_error": 2.873257187729905e-13,
+      "max_summary_error": 1.5276668818842154e-13
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 1.36,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.11235780195249695,
+      "max_early_error": 4.463096558993129e-14,
+      "max_late_error": 3.7594927171369363e-13,
+      "max_summary_error": 2.5368596112684827e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 1.36,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.11927597694885418,
+      "max_early_error": 4.196643033083092e-14,
+      "max_late_error": 3.5715874702191286e-13,
+      "max_summary_error": 2.375877272697835e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 1.36,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.1123658010497469,
+      "max_early_error": 2.0650148258027912e-14,
+      "max_late_error": 1.6293910665154954e-13,
+      "max_summary_error": 4.440892098500626e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 1.36,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.11169892700001784,
+      "max_early_error": 2.6867397195928788e-14,
+      "max_late_error": 1.641464741908294e-13,
+      "max_summary_error": 4.440892098500626e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 1.36,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.11927284301479801,
+      "max_early_error": 6.705747068735946e-14,
+      "max_late_error": 2.3819834993332734e-13,
+      "max_summary_error": 7.682743330406083e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 1.36,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.11841880507363677,
+      "max_early_error": 6.705747068735946e-14,
+      "max_late_error": 2.475797344914099e-13,
+      "max_summary_error": 7.682743330406083e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 1.67,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.26209656011943266,
+      "max_early_error": 5.861977570020827e-14,
+      "max_late_error": 3.835820550079916e-13,
+      "max_summary_error": 6.17284001691587e-14
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 1.67,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.24358760685661443,
+      "max_early_error": 4.929390229335695e-14,
+      "max_late_error": 4.3040571107155756e-13,
+      "max_summary_error": 9.370282327836321e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 1.67,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.262091568750907,
+      "max_early_error": 1.1945999744966684e-13,
+      "max_late_error": 5.556388682492752e-13,
+      "max_summary_error": 1.6298074001497298e-13
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 1.67,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.26162407663973947,
+      "max_early_error": 1.2079226507921703e-13,
+      "max_late_error": 5.556388682492752e-13,
+      "max_summary_error": 1.6298074001497298e-13
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 1.67,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.24359308948544037,
+      "max_early_error": 1.4299672557172016e-13,
+      "max_late_error": 6.138839436786725e-13,
+      "max_summary_error": 1.5720758028692217e-13
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 1.67,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.2431412424634168,
+      "max_early_error": 1.4299672557172016e-13,
+      "max_late_error": 6.141753772226366e-13,
+      "max_summary_error": 1.5720758028692217e-13
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 1.97,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.06961384945537419,
+      "max_early_error": 1.1546319456101628e-14,
+      "max_late_error": 3.26405569239796e-14,
+      "max_summary_error": 3.649858193455202e-15
+    },
+    {
+      "split": "test",
+      "variant": "cutoff",
+      "detuning": 1.97,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.05242718114705105,
+      "max_early_error": 2.1760371282653068e-14,
+      "max_late_error": 6.639133687258436e-14,
+      "max_summary_error": 1.3322676295501878e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 1.97,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.06962040997531538,
+      "max_early_error": 5.084821452783217e-14,
+      "max_late_error": 1.91402449445377e-13,
+      "max_summary_error": 1.765254609153999e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 1.97,
+      "nbar": [
+        0.3,
+        0.8
+      ],
+      "target": 0.06942583974071771,
+      "max_early_error": 5.551115123125783e-14,
+      "max_late_error": 1.9539925233402755e-13,
+      "max_summary_error": 1.7416623698807143e-14
+    },
+    {
+      "split": "test",
+      "variant": "primary",
+      "detuning": 1.97,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.0524160232030971,
+      "max_early_error": 3.7969627442180354e-14,
+      "max_late_error": 2.619571226603057e-13,
+      "max_summary_error": 3.059358322232697e-14
+    },
+    {
+      "split": "test",
+      "variant": "sampling",
+      "detuning": 1.97,
+      "nbar": [
+        0.8,
+        0.3
+      ],
+      "target": 0.05233147630647196,
+      "max_early_error": 3.7969627442180354e-14,
+      "max_late_error": 2.673417043297377e-13,
+      "max_summary_error": 3.0503377601576176e-14
+    }
+  ]
+}
