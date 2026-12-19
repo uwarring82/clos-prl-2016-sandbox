@@ -104,3 +104,96 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
+
+  resume-three:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/bench/spin-execution' && github.event.before == 'ae290ed740f050caad1293f8a99f1eae25123faa'
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+        working-directory: bench/spin/tree
+    env:
+      JULIA_NUM_THREADS: "1"
+      JULIA_NUM_PRECOMPILE_TASKS: "1"
+      JULIA_PKG_PRECOMPILE_AUTO: "0"
+      JULIA_HEAP_SIZE_HINT: "1250M"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      GKSwstype: "100"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9
+        with:
+          version: "1.10.14"
+      - name: Verify the checkpoint and prepare pinned Julia packages
+        run: |
+          nproc
+          free -m
+          python -I check1.py 2 > "$RUNNER_TEMP/n2.json"
+          cmp "$RUNNER_TEMP/n2.json" report2.json
+          python -I check1.py 3
+          julia --threads=1 --startup-file=no --pkgimages=no -O1 --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile(;strict=true)'
+          git diff --exit-code -- Project.toml Manifest.toml
+      - name: Resume the three-ion primary sweep from the archived ranks
+        run: |
+          python -I launch1.py 3
+          python -I check1.py 3 --save
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: primary-three
+          path: |
+            bench/spin/tree/runs3/*_64_*.json
+            bench/spin/tree/report3.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Check sensitivity at the terminal rank when needed
+        run: |
+          if python -c "import json; d=json.load(open('report3.json')); exit(0 if d['settings']['zero']['comparisons']['cap']['max_abs'] > 0.001 else 1)"; then
+            python -I terminal.py 3 zero --run shape &
+            shape_pid=$!
+            python -I terminal.py 3 zero --run cutoff &
+            cutoff_pid=$!
+            python -I terminal.py 3 zero --run step &
+            step_pid=$!
+            status=0
+            wait "$shape_pid" || status=1
+            wait "$cutoff_pid" || status=1
+            wait "$step_pid" || status=1
+            python -I terminal.py 3 zero --save
+            exit "$status"
+          fi
+      - name: Export the new trajectory records and their digests
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64, hashlib
+          for pattern in ['runs3/*_64_*.json','diagnostics3/*.json','report3.json','trace3.json','terminal3_zero.json']:
+              for path in sorted(Path('.').glob(pattern)):
+                  raw = path.read_bytes()
+                  print('OUTPUT',path,len(raw),hashlib.sha256(raw).hexdigest())
+                  for i in range(0,len(raw),1500):
+                      print('DATASET',path,i,base64.b64encode(raw[i:i+1500]).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-one-results
+          path: |
+            bench/spin/tree/runs3/*_64_*.json
+            bench/spin/tree/diagnostics3/*.json
+            bench/spin/tree/report3.json
+            bench/spin/tree/trace3.json
+            bench/spin/tree/terminal3_zero.json
+          if-no-files-found: warn
+          retention-days: 14
