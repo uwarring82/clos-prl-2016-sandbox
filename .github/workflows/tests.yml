@@ -31,6 +31,8 @@ jobs:
           cmp "$RUNNER_TEMP/tree2.json" bench/spin/tree/report2.json
           python -I bench/spin/tree/paired.py 2 "$RUNNER_TEMP/paired2"
           cmp "$RUNNER_TEMP/paired2.json" bench/spin/tree/paired2.json
+          python -I bench/spin/tree/audit_multi.py > "$RUNNER_TEMP/controls3.json"
+          cmp "$RUNNER_TEMP/controls3.json" bench/spin/tree/controls3.json
           python -I bench/spin/tempo/summarize.py > "$RUNNER_TEMP/tempo.json"
           python -I bench/spin/score.py "$RUNNER_TEMP/spin-scores" niba tree
 
@@ -104,86 +106,3 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
-
-  pair-replay:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/bench/spin-execution' && github.event.before == 'e4e6106b3d72675433c20a76e082eb71908dd0e7'
-    runs-on: ubuntu-latest
-    timeout-minutes: 85
-    permissions:
-      contents: read
-    defaults:
-      run:
-        shell: bash
-        working-directory: bench/spin/tree
-    env:
-      JULIA_NUM_THREADS: "1"
-      JULIA_NUM_PRECOMPILE_TASKS: "1"
-      JULIA_PKG_PRECOMPILE_AUTO: "0"
-      JULIA_HEAP_SIZE_HINT: "1250M"
-      OPENBLAS_NUM_THREADS: "1"
-      MKL_NUM_THREADS: "1"
-      OMP_NUM_THREADS: "1"
-      GKSwstype: "100"
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9
-        with:
-          version: "1.10.14"
-      - name: Verify the checkpoint and prepare pinned Julia packages
-        run: |
-          nproc
-          free -m
-          python -I check1.py 2 > "$RUNNER_TEMP/n2.json"
-          cmp "$RUNNER_TEMP/n2.json" report2.json
-          python -I check1.py 3
-          julia --threads=1 --startup-file=no --pkgimages=no -O1 --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile(;strict=true)'
-          git diff --exit-code -- Project.toml Manifest.toml
-      - name: Replay only ranks 48 and 64 in separate clean worktrees on one runner
-        run: |
-          for cap in 48 64; do
-            dst="$RUNNER_TEMP/replay-$cap"
-            git worktree add --detach "$dst" HEAD
-            cd "$dst/bench/spin/tree"
-            mkdir -p "$RUNNER_TEMP/original-$cap"
-            mv runs3/*_64_*.json "$RUNNER_TEMP/original-$cap/"
-            if [ "$cap" = 48 ]; then
-              mv runs3/*_48_*.json "$RUNNER_TEMP/original-$cap/"
-            fi
-            python -I launch1.py 3 --max-cap "$cap" > "$RUNNER_TEMP/log-$cap" 2>&1 &
-            pids[$cap]=$!
-            cd "$GITHUB_WORKSPACE/bench/spin/tree"
-          done
-          mkdir -p replay3
-          status=0
-          for cap in 48 64; do
-            wait "${pids[$cap]}" || status=1
-            cat "$RUNNER_TEMP/log-$cap"
-            cp "$RUNNER_TEMP/replay-$cap/bench/spin/tree/runs3/n3_zero_primary_${cap}_14-17-15_2.json" replay3/
-          done
-          python -I replay_check.py > replay3/summary.json
-          cat replay3/summary.json
-          exit "$status"
-      - name: Export only the two replay records and scores
-        if: always()
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import base64, hashlib
-          for path in sorted(Path('replay3').glob('*.json')):
-              raw = path.read_bytes()
-              print('OUTPUT',path,len(raw),hashlib.sha256(raw).hexdigest())
-              for i in range(0,len(raw),1500):
-                  print('DATASET',path,i,base64.b64encode(raw[i:i+1500]).decode())
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: replay-three
-          path: bench/spin/tree/replay3/*.json
-          if-no-files-found: warn
-          retention-days: 14

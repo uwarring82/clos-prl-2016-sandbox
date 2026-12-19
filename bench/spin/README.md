@@ -37,6 +37,29 @@ No new model parameters were fitted.
 
 ![Native-time predictions and residuals for both original data files](results/stage0/native.png)
 
+## Two- and three-ion Julia results
+
+[Two ions](tree/two-ions.md) passed for all three detunings. The largest
+error against ED was 0.000223. The actual degree-three junction first
+appears in the [three-ion calculation](tree/paired3.json). Its primary
+tree at rank 64 reached 0.002558 against ED, but moving from 48 to 64
+changed the trace by 0.003063. The rank criterion was 0.001.
+
+![Three-ion primary trace and dense ED comparison](tree/paired3.png)
+
+The alternate grouping of modes 2 and 3 reached a maximum discrepancy
+of 0.000714 in a single calculation. The [diagnostics](tree/terminal3_zero.json)
+remain separate from the [primary score](tree/report3.json). See
+[the checks and replay instructions](tree/README.md).
+
+![Effects of rank, time step, oscillator cutoffs and grouping](tree/controls3.png)
+
+## Independent four- and five-ion MPS references
+
+The [cap-96 note](../../notes/2026-12-19-mps-96.md) reports late changes
+of 0.00158 and 0.00156 from cap 64. Both exceed the 0.001 refinement
+requirement. No candidate advanced to these tests or to the stress scan.
+
 ## Reproduction and audit
 
 See the [ED reference instructions](reference/README.md), [Julia environment](tree/README.md),

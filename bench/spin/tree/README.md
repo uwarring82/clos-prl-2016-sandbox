@@ -32,8 +32,33 @@ The stage-1 score script prints all available diagnostics. The `--save` option w
 
 Run `python -I test_check1.py` against the archived two- and three-ion records for negative controls. These tests remove a low-cap run, omit a detuning or alternate tree, and tamper with model and topology metadata in memory.
 
-The memory figure in a run record is the process high-water mark to that point. Rows share compiled methods and prior allocations. Only the first row starts with a cold Julia process after package-cache preparation. The Julia compilation counter can include compilation inside libraries. The external wall time is the appropriate end-to-end measure.
+The memory figure in a run record is the process high-water mark to that point. Rows share compiled methods and prior allocations. The first row of each process starts cold after package-cache preparation. The [three-ion restart](resumption.md) begins another process at cap 64. The Julia compilation counter can include compilation inside libraries. The external wall time is the appropriate end-to-end measure.
 
 Code is MIT. Benchmark notes and numerical outputs use the repository's CC BY 4.0 terms. Julia dependencies retain their respective licenses.
 
 See [the two-ion result](two-ions.md) for all signed checks. If cap 64 is reached without passing the rank check, [terminal controls](terminal-protocol.md) describe a separate sensitivity study. After both primary reports exist, one can launch the conditional three-ion controls with `python -I terminal.py 3 zero --run step cutoff shape --save`. Omit `--run` and its values to read existing diagnostics without launching Julia. The driver requires an unresolved final cap change and leaves the primary decision unchanged.
+
+## Audit the three-ion calculation
+
+The archived primary cap-64 trajectory is in [runs3](runs3/).
+[Paired traces](paired3.json) use it as an unresolved estimate.
+The primary [report](report3.json) marks the set incomplete because
+its rank increment exceeded 0.001, so the primary refinement loop stopped.
+The [control results](terminal3_zero.json) use separate trajectories.
+The [paired replay](replay3.md) checks host sensitivity. It cannot change
+the original decision. The controls ran concurrently, each in a fresh
+process on one runner. The speed of those processes cannot be compared
+directly with the primary calculation.
+
+Run these in this directory to audit the records and reproduce the plots.
+The last command checks the two- and three-ion scores, signed contrast,
+controls, separate rank replay and original primary outcome.
+
+```sh
+python -I check1.py 3
+python -I terminal.py 3 zero
+python -I replay_check.py
+python -I plot_multi.py 3 three-ions.png
+python -I paired.py 3 paired3
+python -I audit_multi.py --plot controls3.png > controls3.json
+```

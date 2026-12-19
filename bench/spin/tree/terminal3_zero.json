@@ -1,0 +1,62 @@
+{
+ "N": 3,
+ "sign": "zero",
+ "status": "rank unresolved",
+ "primary_id": "n3_zero_primary_64_14-17-15_2",
+ "primary_vs_ed": {
+  "max_abs": 0.0025583135262349233,
+  "rms": 0.0005510525358776412,
+  "peak_x": 10.7
+ },
+ "rank_change": 0.0030628763640419554,
+ "controls": {
+  "step": {
+   "id": "n3_zero_primary_64_14-17-15_1",
+   "status": "diagnostic",
+   "seconds": 1075.310418156,
+   "peak_MiB": 2183.52734375,
+   "vs_primary": {
+    "max_abs": 0.0013480736344127497,
+    "rms": 0.00036433000815597395,
+    "peak_x": 12.3
+   },
+   "vs_ed": {
+    "max_abs": 0.002245255283585934,
+    "rms": 0.000574842771261304,
+    "peak_x": 10.7
+   }
+  },
+  "cutoff": {
+   "id": "n3_zero_primary_64_12-15-13_2",
+   "status": "diagnostic",
+   "seconds": 1430.096068364,
+   "peak_MiB": 2262.55859375,
+   "vs_primary": {
+    "max_abs": 0.0007006957573936212,
+    "rms": 0.0001884984659287667,
+    "peak_x": 11.0
+   },
+   "vs_ed": {
+    "max_abs": 0.002316042423355258,
+    "rms": 0.0005337686184313145,
+    "peak_x": 10.7
+   }
+  },
+  "shape": {
+   "id": "n3_zero_frequency_64_14-17-15_2",
+   "status": "diagnostic",
+   "seconds": 1682.860289232,
+   "peak_MiB": 2306.140625,
+   "vs_primary": {
+    "max_abs": 0.0024090997274623382,
+    "rms": 0.0004914475874863153,
+    "peak_x": 10.7
+   },
+   "vs_ed": {
+    "max_abs": 0.0007143472074401247,
+    "rms": 0.00015073382753633577,
+    "peak_x": 12.3
+   }
+  }
+ }
+}
