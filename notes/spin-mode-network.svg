@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1200 658" width="1200" height="658" role="img" aria-labelledby="title description">
+  <title id="title">Three ideal states with identical spin populations</title>
+  <desc id="description">Each graph places the spin at the center of three axial modes.
+    A has a strong correlation to mode one alone. B and C have identical spokes to
+    modes one and two and an arc between them. The third mode is a spectator.
+    Reversing the relative phase from B to C reverses the instantaneous spin-up
+    population current without changing any pair. This is a thought experiment.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif; fill: #142f42; }
+      .overline { font-size: 15px; font-weight: bold; letter-spacing: 2.4px; fill: #446270; }
+      .title { font-family: Georgia, "Liberation Serif", serif; font-size: 41px; }
+      .heading { font-size: 23px; font-weight: bold; }
+      .small { font-size: 18px; fill: #445e6a; }
+      .node { fill: #fffefa; stroke: #728894; stroke-width: 2; }
+      .omega { font-size: 28px; font-family: Georgia, "Liberation Serif", serif; font-style: italic; }
+      .spin { fill: white; font-size: 24px; font-weight: bold; }
+      .spoke { stroke: #007f79; stroke-linecap: round; }
+      .arc { fill: none; stroke: #80579b; stroke-width: 9px; stroke-linecap: round; }
+      .direction { font-size: 23px; font-weight: bold; }
+      .rise { fill: #007268; }
+      .fall { fill: #b44519; }
+    </style>
+    <g id="nodes" text-anchor="middle">
+      <circle class="node" cx="-106" cy="-61" r="32"/>
+      <circle class="node" cx="106" cy="-61" r="32"/>
+      <circle class="node" cy="122" r="32"/>
+      <text class="omega" x="-106" y="-53">ω₁</text>
+      <text class="omega" x="106" y="-53">ω₂</text>
+      <text class="omega" y="130">ω₃</text>
+      <circle fill="#142f42" r="41"/>
+      <text y="8" class="spin">Spin</text>
+    </g>
+    <g id="split">
+      <path d="M-106 -61 Q0 -166 106 -61" class="arc"/>
+      <path d="M-106 -61 L0 0 106 -61" fill="none" stroke-width="9" class="spoke"/>
+      <use xlink:href="#nodes"/>
+    </g>
+    <g id="rising">
+      <path d="M-56 2l18 -18m-14 0h14v14" fill="none" stroke="#007268" stroke-width="3"/>
+      <text class="direction rise" x="13">Rising</text>
+    </g>
+  </defs>
+  <rect width="1200" height="658" fill="#fcfbf6"/>
+  <text x="38" y="39" class="overline">CLOS ET AL.  /  SPIN AND AXIAL MODES</text>
+  <text x="1162" y="39" class="overline" text-anchor="end">THOUGHT EXPERIMENT</text>
+  <text x="38" y="93" class="title">The same pair correlations can hide opposite spin dynamics</text>
+  <path d="M38 118H1162 M400 138V562 M800 138V562 M38 584H1162" stroke="#ccd4d2" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <g transform="translate(207 0)">
+      <text y="158" class="heading">A  ·  Two phonons in mode 1</text>
+      <text y="188" class="small">In the spin-down component</text>
+      <g transform="translate(0 325)">
+        <path d="M-106 -61 L0 0" class="spoke" stroke-width="18"/>
+        <use xlink:href="#nodes"/>
+      </g>
+      <text class="small" y="520">Spin-up population now</text>
+      <use xlink:href="#rising" y="553"/>
+    </g>
+    <g transform="translate(600 0)">
+      <text y="158" class="heading">B  ·  One each in modes 1 and 2</text>
+      <text y="188" class="small">In the spin-down component</text>
+      <use xlink:href="#split" y="325"/>
+      <text class="small" y="520">Spin-up population now</text>
+      <use xlink:href="#rising" y="553"/>
+    </g>
+    <g transform="translate(993 0)">
+      <text y="158" class="heading">C  ·  Reversed phase</text>
+      <text y="188" class="small">Same phonon populations as B</text>
+      <use xlink:href="#split" y="325"/>
+      <text class="small" y="520">Spin-up population now</text>
+      <path d="M-58 536l18 18m-14 0h14v-14" fill="none" stroke="#b44519" stroke-width="3"/>
+      <text class="direction fall" x="13" y="553">Falling</text>
+    </g>
+  </g>
+  <path d="M43 620H84" class="spoke" stroke-width="9"/>
+  <text class="small" x="102" y="626">Spin–mode</text>
+  <path d="M251 623 Q272 606 293 623" class="arc"/>
+  <text class="small" x="311" y="626">Mode–mode</text>
+  <text class="small" x="1162" y="626" text-anchor="end">Thicker edges indicate more mutual information. Mode 3 is a spectator.</text>
+</svg>

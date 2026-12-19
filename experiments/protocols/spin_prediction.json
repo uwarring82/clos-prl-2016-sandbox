@@ -1,0 +1,25 @@
+{
+  "id": "spin-prediction-v1",
+  "training": {
+    "detuning_MHz": [0.04, 0.32, 0.61, 0.91, 1.21, 1.51, 1.81, 2.12],
+    "occupations": [[0.2,0.9], [0.9,0.2], [0.4,0.7], [0.7,0.4]]
+  },
+  "test": {
+    "detuning_MHz": [0.16, 0.43, 0.72, 0.87, 1.06, 1.36, 1.67, 1.97],
+    "occupations": [[0.3,0.8], [0.8,0.3]]
+  },
+  "periods": {"early": [1,5], "late": [15,35]},
+  "variants": {"primary": [16,8], "cutoff": [12,8], "sampling": [16,16]},
+  "features": {
+    "static": ["logD", "detuning"],
+    "static_R": ["logD", "detuning", "R"],
+    "spin": ["early_sd"],
+    "adjusted": ["logD", "detuning", "early_sd", "imbalance"],
+    "adjusted_R": ["logD", "detuning", "early_sd", "imbalance", "R"]
+  },
+  "ridge_penalty": 1.0,
+  "min_mae_gain": 0.002,
+  "min_fractional_gain": 0.05,
+  "min_blocks_won": 6,
+  "max_gain_change_fraction": 0.5
+}
