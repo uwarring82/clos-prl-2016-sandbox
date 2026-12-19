@@ -297,3 +297,23 @@ to verify both notes and their 14 manifest entries each. The
 only four exact timestamp paths with SHA-256 digests. The public
 scanner used supplemental local patterns. The original private
 configuration was unavailable.
+
+### Retrospective test of the three-beat reversal proxy
+
+Starting from `1e99e54`, OpenAI Codex used the [frozen coefficients](results/forecast/predictions.json)
+and [known phase intervals](results/phase/run.json) for the three common
+settings at 60 and 72 periods. The [calculation](experiments/reversal.py),
+[amplitude and curvature bounds](experiments/reversal_bound.py),
+[independent grid replay](experiments/reversal_check.py), tests and
+[results](results/reversal/) are at `e45efe6`. The two partial SD
+substitutions are retrospective. The existing forecast remains unchanged.
+
+DFN granted the [response](notes/timestamps/2026-12-18-reversal.tsr)
+for the [request](notes/timestamps/2026-12-18-reversal.tsq) covering the
+[lab note](notes/2026-12-18-reversal.md) at **2026-12-18 20:04:27 UTC**.
+The note binds 18 file hashes. Verify with
+`python -I tools/verify_notes.py 2026-12-18-reversal`. The
+[timestamp limits](#dfn-timestamp) apply. The scanner allowlist adds
+only the exact request and response paths with SHA-256 digests.
+The public scanner used supplemental local patterns because the
+original private configuration was unavailable.
