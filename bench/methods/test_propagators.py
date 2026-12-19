@@ -2,6 +2,7 @@
 """Fast regression tests for the matrix-free propagators (about 10 s)."""
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "numerics"))
 from propagators import (TABLE3, SpinModes, chain_parameters, evolve_exact,  # noqa: E402
-                         evolve_typical, thermal_weights)
+                         evolve_spectators, evolve_typical, thermal_weights)
 from clos_ed import evolve as dense  # noqa: E402
 from chain import modes  # noqa: E402
 
@@ -21,6 +22,24 @@ class Propagators(unittest.TestCase):
         self.P = chain_parameters(2, w1, Om, nb)
         self.times = np.linspace(0, 4 / Om, 21)
         self.ref, _ = dense(2, 6, self.P["omega"], 0.54, Om, 0.0, nb, self.times, weights=modes(2)[1])
+
+    def test_negative_detuning(self):
+        from scipy.linalg import expm
+        model = SpinModes([.7], [.54], .73, [2], wz=-2.5)
+        x = np.zeros((2, 3, 1), complex)
+        x[0, 0, 0] = 1.
+        h = model.apply(np.eye(6, dtype=complex).reshape(2, 3, 6)).reshape(6, 6)
+        ref = expm(-2j*np.pi*h*.2) @ x.ravel()
+        np.testing.assert_allclose(model.step(x, .2).ravel(), ref, atol=1e-11, rtol=0)
+
+    def test_spectator_se_clusters_by_draw(self):
+        rows = [np.array([[v, v]]) for v in (-.6, .3, .9)]
+        with patch("propagators._typical_with_weights", side_effect=rows):
+            mean, se = evolve_spectators(self.P, [3, 3], [1], [.25], R=2, S=3)
+        self.assertAlmostEqual(mean[0], .2)
+        self.assertAlmostEqual(se[0], np.std([-.6, .3, .9], ddof=1)/np.sqrt(3))
+        with self.assertRaises(ValueError):
+            evolve_spectators(self.P, [3, 3], [1], [.25], R=2, S=1)
 
     def test_exact_ensemble_matches_dense(self):
         m = SpinModes(self.P["omega"], self.P["eta"], self.P["Om"], [6, 6])

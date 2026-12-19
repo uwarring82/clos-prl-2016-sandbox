@@ -62,7 +62,7 @@ class SpinModes:
         for w, l in zip(self.omega, self.levels):
             E = (E[:, None] + w * l[None, :]).ravel()
         self.E0 = E                       # phonon energies on the mode grid
-        lo, hi = E.min() - self.wz / 2, E.max() + self.wz / 2
+        lo, hi = E.min() - abs(self.wz) / 2, E.max() + abs(self.wz) / 2
         self.center = (lo + hi) / 2
         self.half = (hi - lo) / 2 + abs(self.Om) / 2 + 1e-9
 
@@ -81,7 +81,7 @@ class SpinModes:
         Y[1] = (self.E0 - self.wz / 2)[:, None] * X[1] + (self.Om / 2) * self._kron(X[0], True)
         return Y
 
-    # --- Chebyshev step of exp(-2 pi i H dt) --------------------------------
+    # Chebyshev step of exp(-2 pi i H dt)
     def step(self, X, dt, tol=1e-12):
         a = 2 * np.pi * self.half * dt
         kmax = int(ceil(abs(a) + 10 * abs(a) ** (1 / 3) + 20))
@@ -198,7 +198,11 @@ def evolve_spectators(params, cutoffs, spectators, times, R=8, S=16, window=3, s
     thermal distribution and is represented on the window n-window..n+window,
     starting exactly in |n>. The remaining modes are thermal and handled by R
     random-phase states. Averaging over draws and phases is unbiased for the
-    model restricted to those windows. Returns (mean, standard error)."""
+    model restricted to those windows. The independent sampling unit is
+    the occupation draw, with R phases averaged conditionally within it.
+    Returns (mean, pointwise standard error across S draw means)."""
+    if S < 2 or R < 1:
+        raise ValueError("the spectator SE needs S >= 2 draws and R >= 1 phase")
     rng = np.random.default_rng(seed)
     nbar = params["nbar"]
     rows = []
@@ -219,8 +223,8 @@ def evolve_spectators(params, cutoffs, spectators, times, R=8, S=16, window=3, s
                 g = g / g.sum()
             p = np.kron(p, g)
         rows.append(_typical_with_weights(m, p, times, R, seed * 1000 + s))
-    v = np.concatenate(rows, axis=1)
-    return v.mean(1), v.std(1, ddof=1) / np.sqrt(v.shape[1])
+    draw_means = np.stack([row.mean(axis=1) for row in rows], axis=1)
+    return draw_means.mean(1), draw_means.std(1, ddof=1) / np.sqrt(S)
 
 
 def _typical_with_weights(model, p, times, R, seed):
