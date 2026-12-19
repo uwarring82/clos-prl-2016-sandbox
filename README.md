@@ -1,4 +1,7 @@
 # clos-prl-2016-sandbox
+
+[Research handoff](HANDOFF.md) · Next investigation — Figure 4 population and extrapolation conventions.
+
 Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401:
 effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
 Small, readable notebooks and scripts; every result carries a provenance line (commit, parameters, run time).
@@ -62,6 +65,25 @@ python -I tools/verify_notes.py 2026-12-18-comparison 2026-12-18-fig3
 
 The note gives the full commands and pinned external inputs for replaying
 the graphical comparisons. The checks above run offline.
+
+## Reconstruct the effective dimension in Fig. 4
+
+The [DFN-timestamped lab note](notes/2026-12-18-deff.md) traces the
+one-ion value of 2.857 to the historical fourth-order displacement.
+The finite exponential at the same settings gives 2.90069. The
+[replay](experiments/deff_history.py) matches all 1,096 July 17 rows
+tested. Larger calculations and the population convention used in
+extrapolation remain open. The note links the earlier MATLAB plotters
+and documents the search for the final figure sources.
+
+[Comparison plot](results/deff/comparison.png) ·
+[Run records](results/deff/) · [Plotting script](experiments/deff_plot.py) ·
+[OneWorld investigation](https://github.com/uwarring82/things-to-consider-for-one-world/issues/7)
+
+```sh
+python -I experiments/deff_history.py
+python -I tools/verify_notes.py 2026-12-18-deff
+```
 
 ## Disclaimers
 - Exploratory sandbox, **not peer reviewed**; results are scratch runs on one laptop unless marked otherwise.

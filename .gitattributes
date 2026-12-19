@@ -11,3 +11,8 @@ notes/2026-12-18-fig3.md text eol=lf
 experiments/fig3*.py text eol=lf
 experiments/fig4_selection.py text eol=lf
 results/fig3/*.json text eol=lf
+experiments/deff_*.py text eol=lf
+results/deff/*.json text eol=lf
+notes/2026-12-18-deff.md text eol=lf
+results/deff/*.png binary
+tools/strip_png_text.py text eol=lf
