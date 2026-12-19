@@ -490,3 +490,37 @@ small-box settings, and wrote `bench/methods/mps_convergence.py` and
 `concept/spin-mode-network` at `7309e8d`: the review text exported from
 Claude Docs and the scripts and outputs behind it, with repository-relative
 paths. No earlier note, record or timestamp changes.
+
+### Convergence timestamp
+
+OpenAI Codex checked all 68 manifest entries and reproduced the archived
+`convergence.json` byte for byte from the saved runs. The [note](notes/2026-12-19-mps-convergence.md)
+is unchanged from `11aa654d20bf`. Its statement about the absence of a DFN
+request describes the initial commit.
+
+DFN granted the [request](notes/timestamps/2026-12-19-mps-convergence.tsq)
+at **2026-12-19 18:50:04 UTC**. The [signed receipt](notes/timestamps/2026-12-19-mps-convergence.tsr)
+establishes the existence of the note digest by that time. The
+[verification limits](#dfn-timestamp) apply. The following commands verify
+the nonce, signature, note digest and 68 files at the receipt revision
+from a checkout with full history.
+
+```sh
+set -eu
+stem=2026-12-19-mps-convergence
+rev=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
+test -n "$rev"
+dir=$(mktemp -d)
+git worktree add --detach "$dir" "$rev"
+python -I "$dir/tools/verify_notes.py" "$stem"
+git worktree remove "$dir"
+```
+
+A one-time job sent only the fixed timestamp query. CI now verifies the
+receipt offline and checks that the rendered note links to the revision
+adding the receipt. The scanner records the exact request and response
+digests and recognizes the note and timestamp paths as public filenames.
+The scan used supplementary patterns because the original private file
+was unavailable. The two existing matches on the MathJax script URL in
+`tools/build_pages.py` were reviewed against the parent. The URL and
+domain rules are unchanged.

@@ -46,7 +46,8 @@ convergence remains open. Raising the bond cap per spin component from
 and 0.0079 for five. The next check should increase the cap at both
 0.1 and 0.05 bare periods per step while keeping the oscillator cutoffs fixed.
 
-[Convergence follow-up](notes/2026-12-19-mps-convergence.md) ·
+[DFN-stamped convergence follow-up](notes/2026-12-19-mps-convergence.md) ·
+[Receipt and verification](PROVENANCE.md#convergence-timestamp) ·
 [Change plot](bench/methods/results/mps/convergence.png): at cap 64 the
 small boxes agree with dense ED within 0.0017 (four ions) and 0.0008
 (five), and halving the step changes the large-box traces by at most 0.0010.

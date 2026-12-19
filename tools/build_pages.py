@@ -108,9 +108,11 @@ def rewrite(html, note, out):
 
 
 def stamped_revision(stem):
-    if not (ROOT / "notes/timestamps" / f"{stem}.tsr").exists():
+    # A note may have been committed before DFN issued the receipt.
+    receipt = Path("notes/timestamps") / f"{stem}.tsr"
+    if not (ROOT / receipt).exists():
         return None
-    return git("log", "--diff-filter=A", "-1", "--format=%H", "--", f"notes/{stem}.md") or None
+    return git("log", "--diff-filter=A", "-1", "--format=%H", "--", receipt.as_posix()) or None
 
 
 def main(outdir):
