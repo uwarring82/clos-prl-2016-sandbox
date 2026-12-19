@@ -3,3 +3,11 @@ notes/2026-12-18-fig2-archive.md text eol=lf
 results/fig2_archive/2026-12-18.json text eol=lf
 notes/timestamps/*.tsq binary
 notes/timestamps/*.tsr binary
+notes/2026-12-18-comparison.md text eol=lf
+experiments/clos_figure_check.py text eol=lf
+results/figures/*.pdf binary
+results/figures/*.txt text eol=lf
+notes/2026-12-18-fig3.md text eol=lf
+experiments/fig3*.py text eol=lf
+experiments/fig4_selection.py text eol=lf
+results/fig3/*.json text eol=lf

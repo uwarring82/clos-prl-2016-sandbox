@@ -8,7 +8,7 @@ token-like strings (long base64/hex that are not a 64-hex sha256 of an allowed
 kind), and private-key / token markers. Allowed domains, e-mail addresses and
 path prefixes are listed in tools/scan_allow.json; everything else fails.
 PNGs are checked for embedded text chunks. Binary RFC 3161 objects require
-an explicit repository path and SHA-256 digest.
+an explicit repository path and SHA-256 digest, as do reviewed PDFs.
 """
 import hashlib
 import json
@@ -86,6 +86,10 @@ def scan_text(name, text):
                     continue  # a plain identifier, not a token
                 if kind == "long_token" and "/" in t and all(len(c) <= 24 for c in t.split("/")):
                     continue  # a relative path, not a token
+                # Python stride slicing in the reviewed figure script.
+                if (kind == "ipv6" and name.endswith(".py")
+                        and line[max(m.start()-1, 0):m.end()+1] == "[::2]"):
+                    continue
                 if not allowed(kind, t):
                     hits.append((name, lineno, kind, t[:60]))
     for lineno, line in enumerate(text.splitlines(), 1):
@@ -137,7 +141,10 @@ def main(argv):
             rel = str(p)
         data = p.read_bytes()
         count += 1
-        if p.suffix.lower() in {".tsq", ".tsr"}:
+        if p.suffix.lower() == ".pdf":
+            if hashlib.sha256(data).hexdigest() != ALLOW["pdf_sha256"].get(rel):
+                hits.append((rel, 0, "unrecognized_pdf", p.suffix))
+        elif p.suffix.lower() in {".tsq", ".tsr"}:
             # Only reviewed, byte-identical public RFC 3161 objects are eligible.
             if hashlib.sha256(data).hexdigest() != ALLOW["timestamp_sha256"].get(rel):
                 hits.append((rel, 0, "unrecognized_timestamp", p.suffix))

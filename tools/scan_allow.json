@@ -8,7 +8,8 @@
   "creativecommons.org",
   "w3.org",
   "github.com",
-  "doku.tid.dfn.de"
+  "doku.tid.dfn.de",
+  "matplotlib.org"
  ],
  "filenames_like_domains": [
   "numpy.linalg",
@@ -32,7 +33,13 @@
  "tokens": [
   "b7f1d7bea783d98119781ff2966b3939f9958346/",
   "c42f4f2d834f8215e0fbdb331d3c886cbe209c96",
-  "com/uwarring82/iontrap-dynamics/blob/b7f1d7bea783d98119781ff2966b3939f9958346/legacy/clos"
+  "com/uwarring82/iontrap-dynamics/blob/b7f1d7bea783d98119781ff2966b3939f9958346/legacy/clos",
+  "d7b674b9b770322bfa85213e78ef5297bc8d50f5",
+  "com/uwarring82/clos-prl-2016-sandbox/tree/d7b674b9b770322bfa85213e78ef5297bc8d50f5/numerics/params/ref",
+  "/results/figures/Clos-2016-figure-comparison",
+  "results/figures/Clos-2016-figure-comparison",
+  "b7f1d7bea783d98119781ff2966b3939f9958346",
+  "com/uwarring82/iontrap-dynamics/tree/b7f1d7bea783d98119781ff2966b3939f9958346/legacy/clos"
  ],
  "ipv4": [],
  "other": [
@@ -41,6 +48,13 @@
  ],
  "timestamp_sha256": {
   "notes/timestamps/2026-12-18-fig2-archive.tsq": "f2fff630b4a39e7eaa5308ded0681504220408a91ee69ede4b9710ce22f20b3e",
-  "notes/timestamps/2026-12-18-fig2-archive.tsr": "07cd91dbea0b604c4c359ad64def741832f369eb488fb37fb6ed4f848760769b"
+  "notes/timestamps/2026-12-18-fig2-archive.tsr": "07cd91dbea0b604c4c359ad64def741832f369eb488fb37fb6ed4f848760769b",
+  "notes/timestamps/2026-12-18-comparison.tsq": "0c5013551b515b4eaf747ae3576d4cc961d85c491e6526b870e947bdb123e609",
+  "notes/timestamps/2026-12-18-comparison.tsr": "d626e451e4119c20d57870f82d109b6872b0341d658cd11ebbc0b9da797cd4ed",
+  "notes/timestamps/2026-12-18-fig3.tsq": "25b651b6de24bf8731698616e7a3bbdf8c935f987e7f368c7017f467e9d3ed2a",
+  "notes/timestamps/2026-12-18-fig3.tsr": "14ce1d10f46d55429bccadd0ab0286d55f7902336f3e98758218ebf605f7a69b"
+ },
+ "pdf_sha256": {
+  "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
  }
 }

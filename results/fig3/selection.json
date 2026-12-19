@@ -1,0 +1,107 @@
+[
+  {
+    "N": 1,
+    "fig3": 21,
+    "fig8": 21,
+    "fig4": 13,
+    "strict": 13,
+    "absent_fig8_gaps": [],
+    "max_deff_4": 0.00016720956665983167,
+    "max_sd_4": 2.8472346960128903e-06,
+    "max_deff_8": 0.0001873195044166387,
+    "max_gap_8": 2.0656338573708105e-05,
+    "strict_exceptions": [],
+    "lower_endpoint_under_point_one_matches": true,
+    "center_under_point_eleven_matches": true,
+    "max_included_gap": 0.09901539570011501,
+    "min_excluded_gap": 0.1340099906675174
+  },
+  {
+    "N": 2,
+    "fig3": 31,
+    "fig8": 28,
+    "fig4": 18,
+    "strict": 18,
+    "absent_fig8_gaps": [
+      0.75101,
+      0.741,
+      0.69099
+    ],
+    "max_deff_4": 0.00019917449485618022,
+    "max_sd_4": 3.731435786136217e-06,
+    "max_deff_8": 0.0001957120066569118,
+    "max_gap_8": 1.918547466576298e-05,
+    "strict_exceptions": [],
+    "lower_endpoint_under_point_one_matches": true,
+    "center_under_point_eleven_matches": true,
+    "max_included_gap": 0.08200031911638381,
+    "min_excluded_gap": 0.15100478258963074
+  },
+  {
+    "N": 3,
+    "fig3": 12,
+    "fig8": 11,
+    "fig4": 5,
+    "strict": 4,
+    "absent_fig8_gaps": [
+      0.76301
+    ],
+    "max_deff_4": 0.0001501589742289866,
+    "max_sd_4": 2.253990574851983e-06,
+    "max_deff_8": 0.00015973282418002555,
+    "max_gap_8": 2.242132863783386e-05,
+    "strict_exceptions": [
+      {
+        "MHz": 1.2,
+        "gap8": 0.10699630165890983,
+        "error8": 0.013001368413576797,
+        "included": true
+      }
+    ],
+    "lower_endpoint_under_point_one_matches": true,
+    "center_under_point_eleven_matches": true,
+    "max_included_gap": 0.10701118765368584,
+    "min_excluded_gap": 0.1380032129037405
+  },
+  {
+    "N": 4,
+    "fig3": 16,
+    "fig8": 16,
+    "fig4": 11,
+    "strict": 10,
+    "absent_fig8_gaps": [],
+    "max_deff_4": 0.00018589073177821547,
+    "max_sd_4": 3.486695905219328e-06,
+    "max_deff_8": 0.00018806039336816127,
+    "max_gap_8": 6.801455142291246e-05,
+    "strict_exceptions": [
+      {
+        "MHz": 1.6,
+        "gap8": 0.10119814315101361,
+        "error8": 0.01000790995614853,
+        "included": true
+      }
+    ],
+    "lower_endpoint_under_point_one_matches": true,
+    "center_under_point_eleven_matches": true,
+    "max_included_gap": 0.10125606154808808,
+    "min_excluded_gap": 0.11126359983995227
+  },
+  {
+    "N": 5,
+    "fig3": 17,
+    "fig8": 17,
+    "fig4": 11,
+    "strict": 11,
+    "absent_fig8_gaps": [],
+    "max_deff_4": 0.00014642015420918142,
+    "max_sd_4": 3.532244827297859e-06,
+    "max_deff_8": 0.000168094711703759,
+    "max_gap_8": 5.574158451517042e-05,
+    "strict_exceptions": [],
+    "lower_endpoint_under_point_one_matches": true,
+    "center_under_point_eleven_matches": true,
+    "max_included_gap": 0.09024658022838161,
+    "min_excluded_gap": 0.1618557940745748
+  }
+]

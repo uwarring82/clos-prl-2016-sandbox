@@ -1,0 +1,135 @@
+{
+  "dashed_fig3a": [
+    {
+      "N": 1,
+      "knots": 25,
+      "sweep": {
+        "cutoff": 20,
+        "rows": 525,
+        "axial_MHz": 0.724,
+        "drive_MHz": 0.73,
+        "nbar": [
+          0.8
+        ],
+        "max_abs_summary_minus_width_minus_last": 3.469446951953614e-18,
+        "max_width": 6.480926906249351e-15
+      },
+      "inside": 24,
+      "max_MHz": 7.8169697671715e-05,
+      "rms_mu": 8.849227979010068e-06,
+      "max_mu": 1.8630908016230296e-05
+    },
+    {
+      "N": 2,
+      "knots": 28,
+      "sweep": {
+        "cutoff": 20,
+        "rows": 588,
+        "axial_MHz": 0.707,
+        "drive_MHz": 0.95,
+        "nbar": [
+          0.3,
+          1.0
+        ],
+        "max_abs_summary_minus_width_minus_last": 5.551115123125783e-17,
+        "max_width": 7.507883204027621e-14
+      },
+      "inside": 27,
+      "max_MHz": 8.145170896600717e-05,
+      "rms_mu": 1.1518787908748594e-05,
+      "max_mu": 2.3537321557687285e-05
+    },
+    {
+      "N": 3,
+      "knots": 17,
+      "sweep": {
+        "cutoff": 16,
+        "rows": 289,
+        "axial_MHz": 0.707,
+        "drive_MHz": 1.28,
+        "nbar": [
+          0.6,
+          1.1,
+          0.9
+        ],
+        "max_abs_summary_minus_width_minus_last": 5.551115123125783e-17,
+        "max_width": 0.0012162118784763143
+      },
+      "inside": 16,
+      "max_MHz": 6.937198749801254e-05,
+      "rms_mu": 7.274421197461056e-06,
+      "max_mu": 1.4882589575049288e-05
+    },
+    {
+      "N": 4,
+      "knots": 17,
+      "sweep": {
+        "cutoff": 8,
+        "rows": 153,
+        "axial_MHz": 0.708,
+        "drive_MHz": 1.37,
+        "nbar": [
+          0.7,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_abs_summary_minus_width_minus_last": 5.551115123125783e-17,
+        "max_width": 0.0015000000000177927
+      },
+      "inside": 16,
+      "max_MHz": 8.061786065849397e-05,
+      "rms_mu": 4.218832027851423e-05,
+      "max_mu": 6.776962652876861e-05
+    },
+    {
+      "N": 5,
+      "knots": 16,
+      "sweep": {
+        "cutoff": 5,
+        "rows": 96,
+        "axial_MHz": 0.709,
+        "drive_MHz": 1.58,
+        "nbar": [
+          0.2,
+          1.0,
+          1.1,
+          0.7,
+          2.3
+        ],
+        "max_abs_summary_minus_width_minus_last": 2.7755575615628914e-17,
+        "max_width": 0.06447727094790981
+      },
+      "inside": 15,
+      "max_MHz": 6.794329136150523e-05,
+      "rms_mu": 3.0123727826915957e-05,
+      "max_mu": 5.761140599060133e-05
+    }
+  ],
+  "fig4b_N1": {
+    "measured": 21,
+    "selected": 13,
+    "selected_MHz": [
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      1.2,
+      1.3
+    ],
+    "closest_gap_to_threshold": 0.0009846042998849919,
+    "max_deff": 8.494860265173543e-05,
+    "max_sd": 3.004953441410052e-06,
+    "sweep_nc20_rows": 19,
+    "sweep_zero_deff": 2.857,
+    "eq5_finite_zero_deff": 2.900727245584422,
+    "max_abs_eq5_finite_minus_sweep": 0.16580744006145132
+  }
+}
