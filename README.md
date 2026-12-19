@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · Next investigation — Figure 4 population and extrapolation conventions.
+[Research handoff](HANDOFF.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Five-ion comparison](results/population/population.png)
 
 Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401:
 effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
@@ -72,9 +72,8 @@ The [DFN-timestamped lab note](notes/2026-12-18-deff.md) traces the
 one-ion value of 2.857 to the historical fourth-order displacement.
 The finite exponential at the same settings gives 2.90069. The
 [replay](experiments/deff_history.py) matches all 1,096 July 17 rows
-tested. Larger calculations and the population convention used in
-extrapolation remain open. The note links the earlier MATLAB plotters
-and documents the search for the final figure sources.
+tested. The larger calculations remain open. The note links the earlier
+MATLAB plotters and documents the search for the final figure sources.
 
 [Comparison plot](results/deff/comparison.png) ·
 [Run records](results/deff/) · [Plotting script](experiments/deff_plot.py) ·
@@ -83,6 +82,28 @@ and documents the search for the final figure sources.
 ```sh
 python -I experiments/deff_history.py
 python -I tools/verify_notes.py 2026-12-18-deff
+```
+
+## Check the Figure 4 population coordinate
+
+The [population audit](notes/2026-12-18-population.md) reproduces the
+five-ion coordinate 0.642883 using normalized square roots of thermal
+weights. The ordinary retained probability is 0.934525. The inferred
+convention also matches all 79 horizontal positions in the authors’
+Fig. 6. With that coordinate, the last two printed sweep values predict
+65 of 82 Fig. 4 summary centers and half-widths within 10⁻⁶, including
+all 29 four- and five-ion settings. The historical fitting code remains
+unidentified.
+
+[Five-ion comparison](results/population/population.png) ·
+[All settings](results/population/fig4.json) ·
+[Extrapolation test](experiments/fig4_population.py) ·
+[Fig. 6 check](experiments/fig6_population.py) ·
+[Fig. 1(c) control](experiments/fig1_population.py)
+
+```sh
+python -I tools/verify_notes.py 2026-12-18-population
+python -I experiments/population_plot.py new-plot.png
 ```
 
 ## Disclaimers
