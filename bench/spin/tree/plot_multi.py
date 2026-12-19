@@ -58,7 +58,13 @@ def plot(n,path):
                 changes.append(np.max(abs(y-prev)))
             prev=y
         for ax,xx,yy in ((b,caps,errors),(c,caps[1:],changes),(d,caps,times)):
-            ax.plot(xx,yy,marker="o",ms=5,color=color,lw=1.6,label=label)
+            if n==3 and ax is d:
+                ax.plot(xx[:-1], yy[:-1], marker="o", ms=5,color=color,lw=1.6)
+                ax.scatter(xx[-1],yy[-1],marker="D",s=40,color="#B34F18")
+                ax.text(.05,.81,"Diamond = restarted on Intel Xeon",color="#92401C",
+                        transform=ax.transAxes,fontsize=9.7)
+            else:
+                ax.plot(xx,yy,marker="o",ms=5,color=color,lw=1.6,label=label)
             ax.set_xticks(caps)
             ax.set_xlabel("Bond cap")
     a.set(xlim=(0,13),xlabel="Bare Rabi periods",ylabel="Tree − ED")
@@ -73,10 +79,12 @@ def plot(n,path):
     fig.legend(*a.get_legend_handles_labels(),loc="upper right",
                bbox_to_anchor=(.975,.95),frameon=False,ncol=len(signs))
     titles=["Final residual on the primary tree","Accuracy over 131 samples",
-            "Change from the preceding bond cap","Time per trace on the shared host"]
+            "Change from the preceding bond cap","Time per trace on the shared host" if n==2 else "Time per trace on two different hosts"]
     for ax,title in zip((a,b,c,d),titles):
         ax.set_title(title,loc="center",fontsize=11.2,weight="bold",pad=10)
-    fig.text(.079,.033,"Rank sweeps use 0.05 periods per step. Dashed lines mark the protocol thresholds. The first run includes compilation.",
+    foot = ("Rank sweeps use 0.05 periods per step. Dashed lines mark the protocol thresholds. The first run includes compilation." if n==2 else
+            "Primary tree, step 0.05 periods. Dashed lines mark the limits. Caps 10 and 64 include compilation. Other points used a warm AMD process.")
+    fig.text(.079,.033,foot,
              color=MUTED,fontsize=10)
     fig.savefig(path,dpi=154,metadata={"Software":None})
     plt.close(fig)

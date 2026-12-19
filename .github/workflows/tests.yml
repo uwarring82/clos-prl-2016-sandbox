@@ -105,10 +105,10 @@ jobs:
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
 
-  resume-three:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/bench/spin-execution' && github.event.before == 'ae290ed740f050caad1293f8a99f1eae25123faa'
+  pair-replay:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/bench/spin-execution' && github.event.before == 'e4e6106b3d72675433c20a76e082eb71908dd0e7'
     runs-on: ubuntu-latest
-    timeout-minutes: 235
+    timeout-minutes: 85
     permissions:
       contents: read
     defaults:
@@ -143,57 +143,47 @@ jobs:
           python -I check1.py 3
           julia --threads=1 --startup-file=no --pkgimages=no -O1 --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile(;strict=true)'
           git diff --exit-code -- Project.toml Manifest.toml
-      - name: Resume the three-ion primary sweep from the archived ranks
+      - name: Replay only ranks 48 and 64 in separate clean worktrees on one runner
         run: |
-          python -I launch1.py 3
-          python -I check1.py 3 --save
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: primary-three
-          path: |
-            bench/spin/tree/runs3/*_64_*.json
-            bench/spin/tree/report3.json
-          if-no-files-found: warn
-          retention-days: 7
-      - name: Check sensitivity at the terminal rank when needed
-        run: |
-          if python -c "import json; d=json.load(open('report3.json')); exit(0 if d['settings']['zero']['comparisons']['cap']['max_abs'] > 0.001 else 1)"; then
-            python -I terminal.py 3 zero --run shape &
-            shape_pid=$!
-            python -I terminal.py 3 zero --run cutoff &
-            cutoff_pid=$!
-            python -I terminal.py 3 zero --run step &
-            step_pid=$!
-            status=0
-            wait "$shape_pid" || status=1
-            wait "$cutoff_pid" || status=1
-            wait "$step_pid" || status=1
-            python -I terminal.py 3 zero --save
-            exit "$status"
-          fi
-      - name: Export the new trajectory records and their digests
+          for cap in 48 64; do
+            dst="$RUNNER_TEMP/replay-$cap"
+            git worktree add --detach "$dst" HEAD
+            cd "$dst/bench/spin/tree"
+            mkdir -p "$RUNNER_TEMP/original-$cap"
+            mv runs3/*_64_*.json "$RUNNER_TEMP/original-$cap/"
+            if [ "$cap" = 48 ]; then
+              mv runs3/*_48_*.json "$RUNNER_TEMP/original-$cap/"
+            fi
+            python -I launch1.py 3 --max-cap "$cap" > "$RUNNER_TEMP/log-$cap" 2>&1 &
+            pids[$cap]=$!
+            cd "$GITHUB_WORKSPACE/bench/spin/tree"
+          done
+          mkdir -p replay3
+          status=0
+          for cap in 48 64; do
+            wait "${pids[$cap]}" || status=1
+            cat "$RUNNER_TEMP/log-$cap"
+            cp "$RUNNER_TEMP/replay-$cap/bench/spin/tree/runs3/n3_zero_primary_${cap}_14-17-15_2.json" replay3/
+          done
+          python -I replay_check.py > replay3/summary.json
+          cat replay3/summary.json
+          exit "$status"
+      - name: Export only the two replay records and scores
         if: always()
         run: |
           python - <<'PY'
           from pathlib import Path
           import base64, hashlib
-          for pattern in ['runs3/*_64_*.json','diagnostics3/*.json','report3.json','trace3.json','terminal3_zero.json']:
-              for path in sorted(Path('.').glob(pattern)):
-                  raw = path.read_bytes()
-                  print('OUTPUT',path,len(raw),hashlib.sha256(raw).hexdigest())
-                  for i in range(0,len(raw),1500):
-                      print('DATASET',path,i,base64.b64encode(raw[i:i+1500]).decode())
+          for path in sorted(Path('replay3').glob('*.json')):
+              raw = path.read_bytes()
+              print('OUTPUT',path,len(raw),hashlib.sha256(raw).hexdigest())
+              for i in range(0,len(raw),1500):
+                  print('DATASET',path,i,base64.b64encode(raw[i:i+1500]).decode())
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stage-one-results
-          path: |
-            bench/spin/tree/runs3/*_64_*.json
-            bench/spin/tree/diagnostics3/*.json
-            bench/spin/tree/report3.json
-            bench/spin/tree/trace3.json
-            bench/spin/tree/terminal3_zero.json
+          name: replay-three
+          path: bench/spin/tree/replay3/*.json
           if-no-files-found: warn
           retention-days: 14
