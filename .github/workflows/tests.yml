@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: Verify the explorer DFN notes at their recorded revisions
+      - name: Verify the explorer and MPS notes at their recorded revisions
         run: |
           verify_note() {
             local dir="$RUNNER_TEMP/$2"
@@ -54,6 +54,9 @@ jobs:
           first=$(git log --diff-filter=A -1 --format=%H -- notes/2026-12-19-explorer.md)
           test -n "$first"
           verify_note "$first" 2026-12-19-explorer
+          mps=$(git log --diff-filter=A -1 --format=%H -- notes/2026-12-19-mps.md)
+          test -n "$mps"
+          verify_note "$mps" 2026-12-19-mps
       - name: Compare the standalone file byte for byte
         run: |
           python -I explorer/build.py "$RUNNER_TEMP/check.html"
@@ -70,22 +73,3 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
-
-
-  mps-receipt:
-    # One request for the frozen laboratory note. The payload is the
-    # public RFC 3161 query only. No checkout or credentials required.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/study/purified-mps'
-    runs-on: ubuntu-latest
-    permissions: {}
-    timeout-minutes: 3
-    steps:
-      - name: Obtain the public DFN receipt for the MPS note
-        run: |
-          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgfK+HgFNeB88bCj3sHXVk3QQKIvq0nahjTmfoT/vBnycCCQDGrJZbzkg7IQEB/w==' | base64 --decode > note.tsq
-          openssl ts -query -in note.tsq -text
-          curl --silent --show-error --fail --max-time 60 \
-            -H 'Content-Type: application/timestamp-query' \
-            --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
-          openssl ts -reply -in note.tsr -text
-          echo "DFN_MPS_RESPONSE=$(base64 -w0 note.tsr)"

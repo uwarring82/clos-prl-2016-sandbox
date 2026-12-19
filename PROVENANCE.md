@@ -447,9 +447,35 @@ site was built from. The rendering changes no note, manifest or timestamp file.
 
 ## Solver benchmarks beyond three ions · 19 December 2026
 
-Claude (Anthropic) wrote `bench/methods/` (propagators, runs, report, cost
+Claude (Anthropic) wrote the initial `bench/methods/` files (propagators, runs, report, cost
 model, tests) and `notes/2026-12-19-methods.md` at the author's request, on
 branch `bench/methods` from `ea03359`. The propagators use the pinned
 projected displacement from `numerics/clos_ed.py`; the pinned solver and all
-earlier notes are unchanged. Results in `bench/methods/results/` are single
+earlier notes are unchanged. The original top-level files in `bench/methods/results/` contain single
 runs on a two-core cloud machine. The note carries no DFN timestamp.
+
+## Purified MPS and spectator sampling · 19 December 2026
+
+OpenAI Codex prepared the [independent analysis](notes/2026-12-19-mps.md)
+for human review on `study/purified-mps` from PR #20 at `1b385f00dab8`.
+Commit `2c476a079be4` corrects the spectator standard errors and spectral
+bounds for negative detunings. The analysis and numerical records are
+in `e16eb768e728`. The original simulations, their reported standard
+errors, the earlier note and the pinned dense solver are preserved.
+See the note for test conditions, timings and limits of inference.
+
+DFN granted the [request](notes/timestamps/2026-12-19-mps.tsq) at
+**2026-12-19 15:09:34 UTC**. The [signed receipt](notes/timestamps/2026-12-19-mps.tsr)
+and the note can be checked with `python -I tools/verify_notes.py 2026-12-19-mps`
+at the revision that introduced the note. The verification covers the
+request nonce, note digest and all 42 file hashes. It establishes
+existence by issuance. The two diagnostic times were selected post hoc.
+The [verification limitations](#dfn-timestamp) apply.
+
+A one-time, read-only Actions job submitted the fixed timestamp request.
+The permanent workflow verifies the receipt offline and runs the solver
+and audit tests. The scanner allowlist adds the two exact timestamp
+paths and their digests, plus the author's existing Pages host in the
+README. The changed files were screened using supplementary
+local patterns because the private scanner configuration was unavailable.
+New code is MIT. New text, figures and numerical results are CC BY 4.0.

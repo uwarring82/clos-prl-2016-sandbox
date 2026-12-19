@@ -8,6 +8,7 @@
   "creativecommons.org",
   "w3.org",
   "github.com",
+  "uwarring82.github.io",
   "doku.tid.dfn.de",
   "matplotlib.org"
  ],
@@ -114,7 +115,9 @@
   "notes/timestamps/2026-12-18-transfer-lock.tsq": "462829d6d582c2d5ec63ed3b53925fb47e86509eb5505cd4081269d10255a074",
   "notes/timestamps/2026-12-18-transfer-lock.tsr": "95036b1e3ee68fa9de896834276f28c877976ad9b246836c7f503c54c765a9e7",
   "notes/timestamps/2026-12-18-transfer.tsq": "054a80a89b5207ba31a3b6d347249d2d04c61ede10980df66228aa0f86c1119e",
-  "notes/timestamps/2026-12-18-transfer.tsr": "4b84b4ff049a44a924f9480d2abcbe70731c12577e7117c0af5f39b643f3e2e9"
+  "notes/timestamps/2026-12-18-transfer.tsr": "4b84b4ff049a44a924f9480d2abcbe70731c12577e7117c0af5f39b643f3e2e9",
+  "notes/timestamps/2026-12-19-mps.tsq": "ccec92f700595c48ae2bd3af7975b960b5fc8450e0f7002e062fe2ace658e736",
+  "notes/timestamps/2026-12-19-mps.tsr": "7b9d45d38f89535de522c3158f974b96811a323e3823ea65322235646024c8e3"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"

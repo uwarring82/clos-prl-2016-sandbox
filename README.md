@@ -32,9 +32,30 @@ is still rising at both times. All network values come from the simulation.
 [Review of the original branch](notes/2026-12-19-review.md) ·
 [Corrections and verification](notes/2026-12-19-explorer.md)
 
+## Four- and five-ion dynamics
+
+[DFN-stamped research note](notes/2026-12-19-mps.md) ·
+[Trace and residual plot](bench/methods/results/mps/comparison.png) ·
+[MPS solver](bench/methods/mps.py) · [Run records](bench/methods/results/mps/)
+
+The purified matrix-product state (MPS) agrees with matched individual Fock
+trajectories within 0.000008 at three checkpoints per chain. Thermal
+convergence remains open. Raising the bond cap per spin component from
+32 to 40 changes the thermal spin trace by up to 0.0062 for four ions
+and 0.0079 for five. The next check should increase the cap at both
+0.1 and 0.05 bare periods per step while keeping the oscillator cutoffs fixed.
+
+The follow-up also qualifies the [original benchmarks](notes/2026-12-19-methods.md).
+For the same draws at the two flagged times, the fifth-mode window changes
+the mean by less than 2 × 10⁻⁹. Sampling explains the large discrepancy in
+this comparison. The normalized square-root coordinate reproduces every
+printed population in Table II, while the historical time-evolution
+weights remain unidentified. The six-ion projection is about 12 hours
+with all modes retained. The 3-hour estimate assumes two spectator windows.
+
 ## Repository layout
 
-- [Beyond three ions](notes/2026-12-19-methods.md) · Matrix-free Chebyshev propagation with thermal typicality converges the five-ion Fig. 2(a) setting (411,840 dimensions, 48 min on two cores) and gives a cost model and tensor-network outlook for larger mode structures. Code in `bench/methods/`.
+- [Beyond three ions](notes/2026-12-19-methods.md) · Matrix-free Chebyshev propagation with thermal sampling for the five-ion Fig. 2(a) setting (411,840 dimensions, 48 min on two cores). Read with the [independent checks and corrections](notes/2026-12-19-mps.md).
 - `numerics/`: pinned copy of the reproduction code (see PROVENANCE.md). Accuracy reference for benchmarks: dense ED, not the paper.
 - [Frozen two-ion prediction](notes/2026-12-19-spin-result.md) · Adding the early information ratio reduced held-out error by 1.13%, below the prespecified threshold. [Plan](notes/2026-12-19-spin-plan.md) · [Forecasts](notes/2026-12-19-spin-lock.md) · [Handoff](notes/2026-12-19-spin-handoff.md)
 - [Spin–mode correlation network](notes/spin-mode-network.md) · A thought experiment on what a time-dependent graph can reveal during a spin revival.
