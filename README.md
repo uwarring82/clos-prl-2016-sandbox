@@ -1,6 +1,6 @@
 # clos-prl-2016-sandbox
 
-[Research handoff](HANDOFF.md) · [Observation windows](notes/2026-12-18-windows.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
+[Research handoff](HANDOFF.md) · [Paired windows](notes/2026-12-18-paired.md) · [Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
 
 Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401:
 effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
@@ -158,6 +158,28 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -I experiments/windows.py > replay.json
 python -I experiments/windows_check.py
 python -I tools/verify_notes.py 2026-12-18-windows-plan 2026-12-18-windows
+```
+
+## How often does the short-window ordering reverse?
+
+In the same one-ion model, 87 of 256 matched 12-period windows give
+a larger spin fluctuation at +0.70 MHz than at zero detuning, opposite
+to the 3,072-period ordering. A difference within ±0.001 counts as a
+near-tie. At 48 periods none of 64 disjoint windows reverses. Sliding
+the start by whole periods reveals three reversals among 3,025 starts.
+These are descriptive counts over a finite trace.
+
+[Protocol](notes/2026-12-18-paired-plan.md) ·
+[Paired results](notes/2026-12-18-paired.md) ·
+[Plot](results/paired/comparison.png) ·
+[All primary pairs and controls](results/paired/run.json) ·
+[Exploratory 48-period check](results/paired/followup.json)
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I experiments/paired.py > replay.json
+python -I experiments/paired_followup.py > followup.json
+python -I tools/verify_notes.py 2026-12-18-paired-plan 2026-12-18-paired
 ```
 
 ## Disclaimers

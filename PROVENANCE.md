@@ -198,3 +198,28 @@ The two manifests cover six and fourteen files respectively. The
 adds four binary objects by exact path and SHA-256. The public scanner
 used supplemental local patterns because the original private patterns
 were unavailable.
+
+### Paired one-ion observation windows
+
+OpenAI Codex prepared this comparison for human review. The previous
+window study had established the first reversal and marginal block
+summaries. The [paired protocol](notes/2026-12-18-paired-plan.md)
+and [settings](experiments/protocols/paired.json) were frozen on GitHub
+at `59fb6fe` before counting paired windows. DFN issued the
+[plan response](notes/timestamps/2026-12-18-paired-plan.tsr) for the
+[plan request](notes/timestamps/2026-12-18-paired-plan.tsq) at
+**2026-12-18 15:51:48 UTC**.
+
+The [paired record](results/paired/run.json), [exploratory follow-up](results/paired/followup.json)
+and [plot](results/paired/comparison.png) are at `7a39ef9`. The
+follow-up checks the three rare 48-period reversals identified in
+the planned counts. The earlier solver and signed records are unchanged.
+DFN issued the [results response](notes/timestamps/2026-12-18-paired.tsr)
+for the [results request](notes/timestamps/2026-12-18-paired.tsq)
+at **2026-12-18 15:57:22 UTC**.
+
+Run `python -I tools/verify_notes.py 2026-12-18-paired-plan 2026-12-18-paired`
+to check the two notes and their nine and twelve manifest entries.
+[Timestamp limits](#dfn-timestamp) apply. The allowlist adds only the
+four exact timestamp paths and hashes. The public scanner used
+supplemental local patterns. The private configuration was unavailable.
