@@ -13,7 +13,15 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install numpy scipy matplotlib pytest
       - run: cd numerics && python -m pytest -q
-      - run: python -I bench/methods/test_propagators.py
+      - name: Check the matrix-free and MPS solvers and the saved controls
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -I bench/methods/test_propagators.py
+          python -I bench/methods/test_mps.py
+          python -I bench/methods/test_methods_audit.py
+          python -I bench/methods/mps_report.py "$RUNNER_TEMP/mps.png"
 
   explorer:
     runs-on: ubuntu-latest
@@ -62,3 +70,22 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
+
+
+  mps-receipt:
+    # One request for the frozen laboratory note. The payload is the
+    # public RFC 3161 query only. No checkout or credentials required.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/study/purified-mps'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Obtain the public DFN receipt for the MPS note
+        run: |
+          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgfK+HgFNeB88bCj3sHXVk3QQKIvq0nahjTmfoT/vBnycCCQDGrJZbzkg7IQEB/w==' | base64 --decode > note.tsq
+          openssl ts -query -in note.tsq -text
+          curl --silent --show-error --fail --max-time 60 \
+            -H 'Content-Type: application/timestamp-query' \
+            --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
+          openssl ts -reply -in note.tsr -text
+          echo "DFN_MPS_RESPONSE=$(base64 -w0 note.tsr)"
