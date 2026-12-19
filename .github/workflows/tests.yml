@@ -13,6 +13,7 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install numpy scipy matplotlib pytest
       - run: cd numerics && python -m pytest -q
+      - run: python -I bench/methods/test_propagators.py
 
   explorer:
     runs-on: ubuntu-latest

@@ -34,6 +34,7 @@ is still rising at both times. All network values come from the simulation.
 
 ## Repository layout
 
+- [Beyond three ions](notes/2026-12-19-methods.md) · Matrix-free Chebyshev propagation with thermal typicality converges the five-ion Fig. 2(a) setting (411,840 dimensions, 48 min on two cores) and gives a cost model and tensor-network outlook for larger mode structures. Code in `bench/methods/`.
 - `numerics/`: pinned copy of the reproduction code (see PROVENANCE.md). Accuracy reference for benchmarks: dense ED, not the paper.
 - [Frozen two-ion prediction](notes/2026-12-19-spin-result.md) · Adding the early information ratio reduced held-out error by 1.13%, below the prespecified threshold. [Plan](notes/2026-12-19-spin-plan.md) · [Forecasts](notes/2026-12-19-spin-lock.md) · [Handoff](notes/2026-12-19-spin-handoff.md)
 - [Spin–mode correlation network](notes/spin-mode-network.md) · A thought experiment on what a time-dependent graph can reveal during a spin revival.
