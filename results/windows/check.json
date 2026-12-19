@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-12-18T15:42:12.871933+00:00",
+  "script_sha256": "b3c865b828babe910829f4e40663965fd329f51da7aa49b9c7d8a96c7fa6ba75",
+  "run_sha256": "d8d0c7837dad001f8692dd10fde7a8d4617447a3aa0cbec40a36eb1829f0de49",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cells": 180,
+  "max_abs_mean_sd_sd0": [
+    3.77493175607313e-14,
+    1.0269562977782698e-13,
+    1.0269562977782698e-13
+  ],
+  "max_abs_block_quantile": 3.917394186814249e-12,
+  "matching_block_ranks": 3,
+  "elapsed_s": 13.047057355997822
+}

@@ -173,3 +173,28 @@ signature, request, note and 13 manifest checks. The [timestamp limits](#dfn-tim
 apply. The scanner allowlist adds only the two exact timestamp paths
 and hashes. Supplemental local patterns were used with the public
 scanner. The original private patterns were unavailable.
+
+### One-ion observation windows
+
+OpenAI Codex prepared this prospective numerical control for human
+review. The [protocol](notes/2026-12-18-windows-plan.md) and
+[settings](experiments/protocols/windows.json) were frozen on GitHub
+at `76949b5` before the comparison. DFN issued the [protocol response](notes/timestamps/2026-12-18-windows-plan.tsr)
+for its [request](notes/timestamps/2026-12-18-windows-plan.tsq)
+at **2026-12-18 15:39:52 UTC**.
+
+The [run](results/windows/run.json), [independent calculation](results/windows/check.json)
+and [plot](results/windows/comparison.png) are at `2905142`. They
+use the unchanged dense one-ion model and no measurement data.
+The cross-detuning ordering in the [results note](notes/2026-12-18-windows.md)
+was identified after computing the planned within-detuning contrasts.
+DFN issued the [results response](notes/timestamps/2026-12-18-windows.tsr)
+for its [request](notes/timestamps/2026-12-18-windows.tsq)
+at **2026-12-18 15:45:29 UTC**.
+
+Use `python -I tools/verify_notes.py 2026-12-18-windows-plan 2026-12-18-windows`.
+The two manifests cover six and fourteen files respectively. The
+[timestamp limitations](#dfn-timestamp) apply. The scanner allowlist
+adds four binary objects by exact path and SHA-256. The public scanner
+used supplemental local patterns because the original private patterns
+were unavailable.
