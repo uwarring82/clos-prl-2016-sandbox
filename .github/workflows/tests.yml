@@ -25,6 +25,11 @@ jobs:
           python -I bench/spin/test_records.py
           python -I bench/spin/niba/test_niba.py
           python -I bench/spin/tree/check.py
+          python -I bench/spin/tree/test_check1.py
+          python -I bench/spin/tree/check1.py 2 > "$RUNNER_TEMP/tree2.json"
+          cmp "$RUNNER_TEMP/tree2.json" bench/spin/tree/report2.json
+          python -I bench/spin/tree/paired.py 2 "$RUNNER_TEMP/paired2"
+          cmp "$RUNNER_TEMP/paired2.json" bench/spin/tree/paired2.json
           python -I bench/spin/tempo/summarize.py > "$RUNNER_TEMP/tempo.json"
           python -I bench/spin/score.py "$RUNNER_TEMP/spin-scores" niba tree
 
