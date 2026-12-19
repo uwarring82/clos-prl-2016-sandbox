@@ -1,6 +1,6 @@
 # Julia tree benchmark
 
-The [one-ion protocol](protocol.md) fixes the preselected stage-0 settings. See [the multi-ion settings](stage1-protocol.md) for the conditional stage-1 runs. All times are in bare periods unless a unit is given. The protocols, scripts, records and the frozen reference files are sufficient to audit the comparison without installing Julia.
+The [one-ion result](stage0.md) summarizes candidate B. The [one-ion protocol](protocol.md) fixes the preselected stage-0 settings. See [the multi-ion settings](stage1-protocol.md) for the conditional stage-1 runs. All times are in bare periods unless a unit is given. The protocols, scripts, records and the frozen reference files are sufficient to audit the comparison without installing Julia.
 
 ## Reproduce
 
@@ -19,10 +19,14 @@ The one-ion run rewrites `runs/` and `trace.json`. To verify archived results wi
 
 ```sh
 python -I launch1.py 2
+python -I check1.py 2 --save
 python -I launch1.py 3
+python -I check1.py 3 --save
 ```
 
 Each completed multi-ion simulation writes one JSON record to `runs2/` or `runs3/`. Matching completed files are reused. For a fresh measurement start in a clean output directory. The Julia driver's hashes include the stage-0 report. After a rerun with different timings this hash will change, so do not mix the original multi-ion records with a new stage-0 report.
+
+The stage-1 score script prints all available diagnostics. The `--save` option writes the summary and any completed candidate traces. It leaves incomplete cases flagged and scores only the last independent refinements. A numerical shape comparison is provided separately for three ions.
 
 The memory figure in a run record is the process high-water mark to that point. Rows share compiled methods and prior allocations. Only the first row starts with a cold Julia process after package-cache preparation. The Julia compilation counter can include compilation inside libraries. The external wall time is the appropriate end-to-end measure.
 

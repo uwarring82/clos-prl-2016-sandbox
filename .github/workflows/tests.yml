@@ -22,6 +22,11 @@ jobs:
           python -I bench/methods/test_mps.py
           python -I bench/methods/test_methods_audit.py
           python -I bench/methods/mps_report.py "$RUNNER_TEMP/mps.png"
+          python -I bench/spin/test_records.py
+          python -I bench/spin/niba/test_niba.py
+          python -I bench/spin/tree/check.py
+          python -I bench/spin/tempo/summarize.py > "$RUNNER_TEMP/tempo.json"
+          python -I bench/spin/score.py "$RUNNER_TEMP/spin-scores" niba tree
 
   explorer:
     runs-on: ubuntu-latest

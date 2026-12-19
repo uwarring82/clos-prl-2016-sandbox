@@ -75,6 +75,52 @@ class Records(unittest.TestCase):
         self.assertEqual(results["archive"]["nominal"]["window"]["n"],177)
         self.assertEqual(results["measured"]["replay"]["published_comparison"]["n"],82)
 
+    def test_saved_scores(self):
+        ref = load("reference/stage0.json")
+        traces = {m:load(m+"/trace.json") for m in ("niba","tree")}
+        archived = load("results/stage0/scores.json")
+        for path, digest in archived.pop("input_sha256").items():
+            self.assertEqual(sha(HERE/path), digest)
+        fresh = score.evaluate(ref, traces)
+        for k in ("tree", "niba"):
+            for name in ("zero", "plus", "minus", "signed_contrast",
+                         "archive_vs_ed", "measured_vs_ed"):
+                a,b = archived[k][name],fresh[k][name]
+                self.assertEqual(a["signed"],b["signed"])
+                for key in ("rms","max_abs","peak_x"):
+                    self.assertAlmostEqual(a[key],b[key],places=13)
+            for series in ("archive","measured"):
+                for window, data in fresh[series][k].items():
+                    self.assertEqual(data["signed"],archived[series][k][window]["signed"])
+        self.assertTrue(fresh["tree"]["within_ed_tolerance"])
+        self.assertTrue(load("tree/report.json")["pass_stage0"])
+        self.assertEqual(set(traces["tree"]),set(traces["niba"]))
+
+    def test_tempo_prefixes_and_control(self):
+        summary = load("tempo/summary.json")
+        self.assertEqual(len(summary["long"]),6)
+        for name, row in summary["long"].items():
+            self.assertIn(row["status"],{"interrupted_checkpoint","resource_stop"})
+            self.assertLess(row["last_step"],row["target"])
+            raw=load("tempo/"+name)
+            if raw["method"]=="pt":
+                self.assertEqual(raw["traces"],{})
+            else:
+                z=raw["traces"][raw["case"]]["z"]
+                self.assertEqual(len(z),row["last_step"]+1)
+            self.assertLess(raw["integral_max_error"],1e-12)
+        self.assertEqual(len(summary["short"]),5)
+        for case in ("zero","plus","minus"):
+            fine = summary["short"]["01_8"][case]
+            for key in ("direct","pt"):
+                self.assertLess(fine[key]["four_points"]["max_abs"],.00024)
+                self.assertEqual(len(fine[key]["residuals"]),4)
+
+    def test_julia_packages(self):
+        lock = json.loads((ROOT / "tools/scan_allow.json").read_text())
+        for path in ("bench/spin/tree/Manifest.toml","bench/spin/tree/Project.toml"):
+            self.assertEqual(sha(ROOT / path), lock["julia_sha256"][path])
+
     def test_reject_partial_trace(self):
         with self.assertRaises(ValueError):
             score.stats([0., .1], [1.], [1.,0.])
