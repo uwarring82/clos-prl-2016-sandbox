@@ -223,3 +223,27 @@ to check the two notes and their nine and twelve manifest entries.
 [Timestamp limits](#dfn-timestamp) apply. The allowlist adds only the
 four exact timestamp paths and hashes. The public scanner used
 supplemental local patterns. The private configuration was unavailable.
+
+### Spectral decomposition of paired one-ion windows
+
+OpenAI Codex prepared this analysis for human review. The paired counts
+were known. The [spectral protocol](notes/2026-12-18-spectral-plan.md)
+and [settings](experiments/protocols/spectral.json) were frozen at
+`60e6f6f` before ranking. DFN issued the [plan response](notes/timestamps/2026-12-18-spectral-plan.tsr)
+for its [request](notes/timestamps/2026-12-18-spectral-plan.tsq)
+at **2026-12-18 16:18:20 UTC**.
+
+The [run](results/spectral/run.json), [independent quadrature check](results/spectral/check.json)
+and [plot](results/spectral/comparison.png) are at `c6b5f41`. They
+use the public one-ion model. The [results note](notes/2026-12-18-spectral.md)
+separates the planned subtraction from the exploratory reconstruction
+of the three exceptional windows. DFN issued the [results response](notes/timestamps/2026-12-18-spectral.tsr)
+for its [request](notes/timestamps/2026-12-18-spectral.tsq)
+at **2026-12-18 16:25:06 UTC**.
+
+Run `python -I tools/verify_notes.py 2026-12-18-spectral-plan 2026-12-18-spectral`
+to check both notes and their 13 and 14 manifest entries.
+[Timestamp limits](#dfn-timestamp) apply. The scanner allowlist adds
+only the four timestamp paths with exact hashes. Supplemental local
+patterns were used with the public scanner. The original private
+configuration was unavailable.
