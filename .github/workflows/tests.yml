@@ -32,6 +32,15 @@ jobs:
           python -I experiments/fig4time/test_quadrature.py
           python -I experiments/fig4time/verify_fig4.py
           python -I tools/verify_notes.py 2026-12-20-fig4-return-plan 2026-12-20-fig4-return
+          python -I tools/verify_notes.py 2026-12-20-mix-plan 2026-12-20-mix-lock 2026-12-20-mix-results
+          python -I experiments/fig4fresh/test_compute.py
+          python -I experiments/fig4fresh/test_predict.py
+          python -I experiments/fig4fresh/test_mixed.py
+          python -I experiments/fig4fresh/audit.py verify
+          python -I experiments/fig4fresh/independent.py
+          python -I experiments/fig4fresh/support.py > "$RUNNER_TEMP/support.json"
+          cmp "$RUNNER_TEMP/support.json" results/fig4fresh/support.json
+          python -I experiments/fig4fresh/verify_mixed.py results/fig4fresh/mixed.json
           python -I experiments/fig4return/test_return.py
           python -I experiments/fig4return/verify_return.py
           python -I experiments/fig4return/study.py score > "$RUNNER_TEMP/return-score.json"

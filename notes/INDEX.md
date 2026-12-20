@@ -27,6 +27,8 @@ These are retrospective reconstructions. The [comparison with the manuscript](20
 
 ## Observation windows
 
+**Mixed or component dimension?** [Twenty held-out detunings](2026-12-20-mix-results.md) separate a predictive advantage for the mixed dimension from a common scaling exponent. Compare the [forecast plot](../results/fig4fresh/forecasts.png) with interpolation before interpreting the slopes. The same note covers the mixed return benchmark and four-ion preparation bounds. [Protocol](2026-12-20-mix-plan.md) · [Prediction lock](2026-12-20-mix-lock.md) · [Independent replay](../experiments/fig4fresh/independent.py)
+
 **Fig. 4(b) · Multiple ions.** In a [prespecified study](2026-12-20-fig4-time-plan.md) with 27 settings at one to three ions, shortening the window to periods 1–13 changes the within-count exponent by +0.06231. The pooled change has the opposite sign. Neither time-matched dimension beats all controls. The nine additional four-ion settings miss both dimension cutoff criteria. [Findings and diagnostics](2026-12-20-fig4-time.md) · [Scores](../results/fig4time/score.json) · [Independent check](../experiments/fig4time/verify_fig4.py)
 
 **Four-ion returns · Cutoff sensitivity.** The [frozen protocol](2026-12-20-fig4-return-plan.md) tested cutoffs 7 and 8 against 5 and 6. Only the six-period component dimension at +0.50 MHz passed both new increments. At 12 periods the dynamics and preparation changes partially cancel for the component definition. The enlarged initial ensemble dominates the mixed-state change. [Results and figures](2026-12-20-fig4-return.md) · [Dimensions and flags](../results/fig4return/dimensions.csv) · [Independent replay](../experiments/fig4return/verify_return.py)

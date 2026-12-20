@@ -24,7 +24,21 @@ python -I tools/verify_notes.py 2026-12-20-fig4-return-plan 2026-12-20-fig4-retu
 python -I experiments/fig4return/verify_return.py
 ```
 
-For a follow-up, first test matrix-free lag integration against the archived finite spectral results for a fixed box and initial support. Include the mixed cross terms. Check component sampling separately from integration before inversion. Keep the ensemble change visible when enlarging the box. A finite-time return calculation alone cannot validate an infinite-time coordinate. Freeze the next selection and accuracy rules before running it.
+Stop the four-ion dense sweep here. On the old preparation the component dynamics term still contributes 2.40–6.43 percentage points at infinity. At 12 periods the ensemble dominates the mixed shift. Preserve the earlier normalised verdict alongside the newer raw-weight analysis.
+
+## Mixed overlap and fresh detunings
+
+The [protocol](notes/2026-12-20-mix-plan.md) and [20 predictions](notes/2026-12-20-mix-lock.md) were DFN-stamped before their respective passes. The [results](notes/2026-12-20-mix-results.md) favour mixed dimension for thermal spin SD at both horizons. Detuning interpolation beats both definitions. A pooled exponent near 0.62 coexists with a within-count exponent near 1.09 at infinity. Three ions at +0.903 MHz still show a 0.612% raw component shift. Inspect the [thermal brackets](results/fig4fresh/audit.json) separately from the dynamics checks.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -I tools/verify_notes.py 2026-12-20-mix-plan 2026-12-20-mix-lock 2026-12-20-mix-results
+python -I experiments/fig4fresh/audit.py verify
+python -I experiments/fig4fresh/independent.py
+python -I experiments/fig4fresh/verify_mixed.py results/fig4fresh/mixed.json
+```
+
+All eight small mixed-overlap checks pass. Next freeze a larger **fixed-support** comparison for the raw overlap, preserving transitions between distinct prepared Fock states. Use a separate propagation basis and test changes to that basis before attributing a residual to sampling. At four ions the total-excitation cap of 16 is promising as initial support only. No dynamics with that projection have been validated. A finite-time return calculation alone cannot validate the infinite-time coordinate.
 
 At one to three ions, refine the sampling rate for the nine six-period SDs that missed 1%. The high-dimension five-ion points remain open.
 

@@ -1,0 +1,16 @@
+[
+ {
+  "support": "total <= 16",
+  "spin_dimension": 9690,
+  "retained": 0.9992144952498823,
+  "omitted_hs": 1.3666800191913249e-05,
+  "width_ratio_minus_one_D200": 0.0003865928399984231
+ },
+ {
+  "support": "each <= 8",
+  "spin_dimension": 13122,
+  "retained": 0.9938137671816243,
+  "omitted_hs": 0.0004223654783258655,
+  "width_ratio_minus_one_D200": 0.011981978273988947
+ }
+]

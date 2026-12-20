@@ -1,0 +1,117 @@
+{
+ "stage": "features",
+ "revision": "477b6aadbd8f0bca70804ffe90c3caae349a17d0",
+ "note_sha256": {
+  "2026-12-20-mix-plan": "85c3b3e900c3a06b81830d0a3dc931047f6f95b697abdc07227cbcb2f474993d"
+ },
+ "started_utc": "2026-12-20T15:46:42.838120+00:00",
+ "elapsed_s": 38.37330832299995,
+ "python": "3.12.16",
+ "machine": "x86_64",
+ "system": "Linux",
+ "numpy": "2.3.5",
+ "scipy": "1.17.0",
+ "threads": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1"
+ },
+ "n": 3,
+ "j": 4,
+ "detuning_MHz": 0.543,
+ "omega_MHz": [
+  0.707,
+  1.2245599209511964,
+  1.7026814734412306
+ ],
+ "eta": [
+  0.3117691453623982,
+  0.290133881592355,
+  0.14205650849031626
+ ],
+ "drive_MHz": 1.28,
+ "tol_MHz": 1e-10,
+ "boxes": {
+  "low": {
+   "nc": 11,
+   "support": 11,
+   "nbar": [
+    0.6,
+    1.1,
+    0.9
+   ],
+   "dimension": 3456,
+   "mass": 0.9994380616994697,
+   "initial_purity": 0.05073050941657399,
+   "inf": {
+    "energy_groups": 3456,
+    "component": 10.367575804362845,
+    "mixed": 54.50186211912472,
+    "energy_groups_fine": 3456,
+    "component_fine": 10.367575804362845,
+    "mixed_fine": 54.50186211912472,
+    "energy_groups_coarse": 3456,
+    "component_coarse": 10.367575804362845,
+    "mixed_coarse": 54.50186211912472
+   },
+   "12": {
+    "component": 6.779764395676524,
+    "mixed": 52.84816863443875
+   }
+  },
+  "bridge": {
+   "nc": 12,
+   "support": 11,
+   "nbar": [
+    0.6,
+    1.1,
+    0.9
+   ],
+   "dimension": 4394,
+   "mass": 0.9994380616994695,
+   "initial_purity": 0.05073050941657398,
+   "inf": {
+    "energy_groups": 4394,
+    "component": 10.387521086632475,
+    "mixed": 54.50094120558742,
+    "energy_groups_fine": 4394,
+    "component_fine": 10.387521086632475,
+    "mixed_fine": 54.50094120558742,
+    "energy_groups_coarse": 4394,
+    "component_coarse": 10.387521086632475,
+    "mixed_coarse": 54.50094120558742
+   },
+   "12": {
+    "component": 6.780206793596907,
+    "mixed": 52.84818654770362
+   }
+  },
+  "high": {
+   "nc": 12,
+   "support": 12,
+   "nbar": [
+    0.6,
+    1.1,
+    0.9
+   ],
+   "dimension": 4394,
+   "mass": 0.9997131819802931,
+   "initial_purity": 0.05073051676091788,
+   "inf": {
+    "energy_groups": 4394,
+    "component": 10.390457153221227,
+    "mixed": 54.500919759865425,
+    "energy_groups_fine": 4394,
+    "component_fine": 10.390457153221227,
+    "mixed_fine": 54.500919759865425,
+    "energy_groups_coarse": 4394,
+    "component_coarse": 10.390457153221227,
+    "mixed_coarse": 54.500919759865425
+   },
+   "12": {
+    "component": 6.781159322034742,
+    "mixed": 52.84816690419709
+   }
+  }
+ }
+}

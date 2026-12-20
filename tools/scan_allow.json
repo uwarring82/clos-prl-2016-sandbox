@@ -103,7 +103,9 @@
   "bench/spin/tree/diagnostics3/n3_zero_primary_64_12-15-13_2",
   "bench/spin/tree/diagnostics3/n3_zero_primary_64_14-17-15_1",
   "notes/timestamps/2026-12-19-spin-multi",
-  "com/uwarring82/clos-prl-2016-sandbox/blob/5a9f6bdc8c2f038b2a45ffd9d073569a6a68f5c1/notes/2026-12-19-spin-benchmark-plan"
+  "com/uwarring82/clos-prl-2016-sandbox/blob/5a9f6bdc8c2f038b2a45ffd9d073569a6a68f5c1/notes/2026-12-19-spin-benchmark-plan",
+  "477b6aadbd8f0bca70804ffe90c3caae349a17d0",
+  "76592a15904bcccd23d6f929be44fe10e91f8bbb"
  ],
  "ipv4": [
   "127.0.0.1"
@@ -199,7 +201,13 @@
   "notes/timestamps/2026-12-20-fig4-return-plan.tsq": "bc58243fc0d5ca703840ff913ad15d72840246006b623d361613caff05468ae8",
   "notes/timestamps/2026-12-20-fig4-return-plan.tsr": "883694e1869f20d481ef4ca4ff234fe43ffc452d0f84b193286767819cc2b58b",
   "notes/timestamps/2026-12-20-fig4-return.tsq": "ee49fe09217a7260bc2fb4b2b49f899d6b6c9b1672141ecd2411a9dbd565f2f0",
-  "notes/timestamps/2026-12-20-fig4-return.tsr": "8b76157c2dbff0d12cbecff3cd807e712e05cfecb0597efe9e31dd87922bab74"
+  "notes/timestamps/2026-12-20-fig4-return.tsr": "8b76157c2dbff0d12cbecff3cd807e712e05cfecb0597efe9e31dd87922bab74",
+  "notes/timestamps/2026-12-20-mix-plan.tsq": "13a96a308a66adcd336178862310cc2a52f8e359b3ae9618c142acf519d54a7a",
+  "notes/timestamps/2026-12-20-mix-plan.tsr": "657d7dbe016ea3dd5dcd13678e5c7a5dbbc12916954c188f857ed1e7f950ab4b",
+  "notes/timestamps/2026-12-20-mix-lock.tsq": "37568a0a899b026eb9649b6f3a56badabe1e9d03547c4ebcf8e5efb12e1f1bcb",
+  "notes/timestamps/2026-12-20-mix-lock.tsr": "3775ebe6ab1aa8a3690373d3cec93417d264dbd0752d2b4acd49258cd5e3ede7",
+  "notes/timestamps/2026-12-20-mix-results.tsq": "98ca315286553a19eb1b848ddc850b6616eadee40f030052696c600e445a7035",
+  "notes/timestamps/2026-12-20-mix-results.tsr": "355e0b585d75d5cc6858b7de7194a625d9abd0092e48e1f139741ce0bc726a8c"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
