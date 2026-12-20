@@ -125,3 +125,17 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
+
+  note-receipt:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/study/fig4-fresh'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Request a fixed DFN receipt for 2026-12-20-mix-plan
+        run: |
+          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQghcOz6QDDoGuBgw0KPckxBH9vlbaXq9wHIny8svR0mT0CCQDdAuAIc1mb2AEB/w==' | base64 --decode > note.tsq
+          openssl ts -query -in note.tsq -text
+          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
+          openssl ts -reply -in note.tsr -text
+          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"
