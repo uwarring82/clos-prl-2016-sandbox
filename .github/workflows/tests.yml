@@ -31,6 +31,8 @@ jobs:
           python -I experiments/fig4time/test_fig4_study.py
           python -I experiments/fig4time/test_quadrature.py
           python -I experiments/fig4time/verify_fig4.py
+          python -I tools/verify_notes.py 2026-12-20-fig4-return-plan
+          python -I experiments/fig4return/test_return.py
       - name: Check the matrix-free and MPS solvers and the saved controls
         env:
           OPENBLAS_NUM_THREADS: "1"
@@ -117,16 +119,33 @@ jobs:
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
 
-  note-receipt:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/study/fig4-return'
+  return-eight:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/study/fig4-return' && github.event.before == '0c3b40fc342d813aaed3b8fd7d12d771f6ab84cc'
+    strategy:
+      fail-fast: false
+      matrix:
+        det: ['0.00', '0.20', '0.50', '0.70', '0.80', '1.00', '1.20', '1.40', '1.60']
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
-    permissions: {}
-    timeout-minutes: 3
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: "4"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      DET: ${{ matrix.det }}
     steps:
-      - name: Request a fixed DFN receipt for 2026-12-20-fig4-return-plan
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Verify the plan and run one four-ion cutoff-8 calculation
         run: |
-          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgwynvykGra2ExO3PdQUKCIW4HafdNiRq8v/0FWbZpM1gCCQD9xDW75WH9jgEB/w==' | base64 --decode > note.tsq
-          openssl ts -query -in note.tsq -text
-          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
-          openssl ts -reply -in note.tsr -text
-          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"
+          python -I experiments/fig4return/study.py run "$DET" 8 "$RUNNER_TEMP/runs"
+          record="$RUNNER_TEMP/runs/n4_det${DET}_nc8.json"
+          echo "RETURN_SHA=$(sha256sum "$record" | cut -d' ' -f1)"
+          echo "RETURN_JSON=$(gzip -nc "$record" | base64 -w0)"
