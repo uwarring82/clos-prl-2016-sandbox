@@ -36,6 +36,7 @@ jobs:
           python -I tools/verify_notes.py 2026-12-20-prep-plan 2026-12-20-prep-lock 2026-12-20-prep-results 2026-12-20-prep-amend
           python -I tools/verify_notes.py 2026-12-20-relax-plan
           python -I experiments/relax/test_relax.py
+          python -I experiments/relax/test_supplement.py
           python -I experiments/relax/moments.py
           python -I experiments/relax/pilot.py > "$RUNNER_TEMP/pilot.json"
           cmp "$RUNNER_TEMP/pilot.json" results/relax/pilot.json
@@ -148,3 +149,17 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
+
+  note-receipt:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/study/spin-relaxation'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Request a fixed DFN receipt for 2026-12-20-relax-amend
+        run: |
+          printf '%s' 'MEMCAQEwMTANBglghkgBZQMEAgEFAAQgWdf1Uecg32kCW4maGRZA4s5KHauxtiDWTUuD0Cd6ZTECCBS5rnTs0SrKAQH/' | base64 --decode > note.tsq
+          openssl ts -query -in note.tsq -text
+          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
+          openssl ts -reply -in note.tsr -text
+          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"
