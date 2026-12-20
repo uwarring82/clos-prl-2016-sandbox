@@ -27,6 +27,8 @@ These are retrospective reconstructions. The [comparison with the manuscript](20
 
 ## Observation windows
 
+**Proposed test · [Changing thermal preparation](2026-12-20-prep-plan.md).** The [frozen forecasts](../results/fig4prep/frozen.json) compare changed and nominal occupations at fixed detuning and separate the five-ion predictions at 12 periods and infinity. No new outcomes have been scored.
+
 **Mixed or component dimension?** [Twenty held-out detunings](2026-12-20-mix-results.md) separate a predictive advantage for the mixed dimension from a common scaling exponent. Compare the [forecast plot](../results/fig4fresh/forecasts.png) with interpolation before interpreting the slopes. The same note covers the mixed return benchmark and four-ion preparation bounds. [Protocol](2026-12-20-mix-plan.md) · [Prediction lock](2026-12-20-mix-lock.md) · [Independent replay](../experiments/fig4fresh/independent.py)
 
 **Fig. 4(b) · Multiple ions.** In a [prespecified study](2026-12-20-fig4-time-plan.md) with 27 settings at one to three ions, shortening the window to periods 1–13 changes the within-count exponent by +0.06231. The pooled change has the opposite sign. Neither time-matched dimension beats all controls. The nine additional four-ion settings miss both dimension cutoff criteria. [Findings and diagnostics](2026-12-20-fig4-time.md) · [Scores](../results/fig4time/score.json) · [Independent check](../experiments/fig4time/verify_fig4.py)

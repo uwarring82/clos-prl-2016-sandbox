@@ -33,6 +33,8 @@ jobs:
           python -I experiments/fig4time/verify_fig4.py
           python -I tools/verify_notes.py 2026-12-20-fig4-return-plan 2026-12-20-fig4-return
           python -I tools/verify_notes.py 2026-12-20-mix-plan 2026-12-20-mix-lock 2026-12-20-mix-results
+          python -I tools/verify_notes.py 2026-12-20-prep-plan
+          python -I experiments/fig4prep/test_forecast.py
           python -I experiments/fig4fresh/test_compute.py
           python -I experiments/fig4fresh/test_predict.py
           python -I experiments/fig4fresh/test_mixed.py
@@ -134,17 +136,3 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
-
-  note-receipt:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/plan/thermal-preparation'
-    runs-on: ubuntu-latest
-    permissions: {}
-    timeout-minutes: 3
-    steps:
-      - name: Request a fixed DFN receipt for 2026-12-20-prep-plan
-        run: |
-          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQg9OcB4jjiEef62O3mIXCmQnlNZKnKCfTum6cL0nYSNSkCCQCwmk4zQYz5QQEB/w==' | base64 --decode > note.tsq
-          openssl ts -query -in note.tsq -text
-          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
-          openssl ts -reply -in note.tsr -text
-          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"
