@@ -12,7 +12,7 @@ Which calculations produced the published curves, and how much can a finite spin
 | Trace Figs. 2 and 3 | [Fig. 2 archive](notes/2026-12-18-fig2-archive.md) · [Fig. 3 tables and paths](notes/2026-12-18-fig3.md) | [Fig. 2](experiments/fig2_archive.py) and [Fig. 3](experiments/fig3_provenance.py) one-ion scripts, <1 s each |
 | Reconstruct Fig. 4 | [Effective dimension](notes/2026-12-18-deff.md) · [Scaling review](notes/2026-12-18-review.md) | [Zero-detuning check](experiments/deff_history.py), <1 s |
 | Investigate finite windows and predictions | [Window and beat studies](notes/INDEX.md#observation-windows) · [Two-ion forecast](notes/2026-12-19-spin-result.md) | [Window scan](experiments/windows.py) ~11 s · [Score audit](experiments/test_spin_prediction.py) <1 s |
-| Benchmark a solver | [Dense and matrix-free results](bench/results.md) · [Newer branch studies](notes/INDEX.md#solver-studies) | [One-ion benchmark](bench/harness.py) below, ~3.5 s |
+| Benchmark a solver | [Dense and matrix-free results](bench/results.md) · [MPS and tree studies](notes/INDEX.md#solver-studies) | [One-ion benchmark](bench/harness.py) below, ~3.5 s |
 
 Times are indicative wall times for the small commands below on Linux x86-64, Python 3.12, one BLAS thread. The full figure and many-ion studies take longer and may require external inputs.
 
@@ -28,7 +28,7 @@ Times are indicative wall times for the small commands below on Linux x86-64, Py
 
 **Explorer limits.** In the [two-ion comparison](notes/2026-12-18-entanglement.md), mode 2 leads in mutual information and mode 1 in logarithmic negativity. All links and currents come from the simulated joint state in the bare spin–Fock basis. The dashed curve comes from [numerical artwork](explorer/FIGURE.md). **Three ions at cutoff 6 are qualitative**, especially for weak links and currents. [Download the standalone HTML](explorer/index.html) with GitHub’s download button to work offline.
 
-**Solver work outside main.** The [branch guide](notes/INDEX.md#solver-studies) follows the Chebyshev, matrix-product state (MPS) and Julia tree calculations. The three-ion tree met the ED accuracy target but missed refinement tests. The four- and five-ion MPS traces still change by more than 0.001 with bond dimension. These results have separate records and remain under review.
+**Solver studies under review.** The [three-ion tree](notes/2026-12-19-spin-multi.md) meets the ED target at resonance but misses the rank and time-step criteria. At four and five ions the [two cap-96 runs](bench/methods/CAP96.md) differ by at most 0.000088 and 0.000170 respectively. Each comparison is one pair. Both 64→96 increments still exceed 0.001. At 6.7 periods [fresh phases](notes/2026-12-19-phases.md) reduce the five-ion gap from +0.03843 to +0.01349. Shared bias remains possible.
 
 ## Replay locally
 
@@ -58,7 +58,9 @@ python -I experiments/test_spin_prediction.py
 
 ## Verification and publication
 
-- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. Together these jobs check the current 29 DFN receipts, including earlier explorer revisions.
+[Pre-release scope](RELEASE.md) · [Current handoff](HANDOFF.md)
+
+- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. Together these jobs check 38 DFN receipts, including earlier explorer and solver revisions, and compare the two cap-96 pairs.
 - **On pushes to main or manual dispatch**, [Pages](.github/workflows/pages.yml) independently checks the explorer build and publishes the [site](https://uwarring82.github.io/clos-prl-2016-sandbox/). Each note links to source and, where available, its verification revision. [Actions history](https://github.com/uwarring82/clos-prl-2016-sandbox/actions).
 - **Manual work** includes external PDF and legacy comparisons, full trajectory generation and larger solver sweeps. A [DFN timestamp](PROVENANCE.md#dfn-timestamp) establishes that a digest existed by issuance. It cannot certify the physics or historical attribution.
 

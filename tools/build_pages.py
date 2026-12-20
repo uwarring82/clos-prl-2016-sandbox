@@ -131,7 +131,7 @@ def restore_math(html, store):
     return re.sub(r"\x00MATH(\d+)\x00", lambda m: escape(store[int(m.group(1))], quote=False), html)
 
 
-def rewrite(html, note, out):
+def rewrite(html, note, out, rev):
     """Notes stay on the site; images are copied; everything else points at GitHub at this commit."""
     def fix(m):
         attr, target = m.group(1), m.group(2)
@@ -157,7 +157,9 @@ def rewrite(html, note, out):
             new = "../" + rel
         else:
             kind = "tree" if resolved.is_dir() else "blob"
-            new = f"{GH}/{kind}/{SHA}/{rel}{hash_}"
+            # Signed notes can name files subsequently moved or replaced.
+            ref = rev if rev and rel.startswith("bench/") else SHA
+            new = f"{GH}/{kind}/{ref}/{rel}{hash_}"
         return f'{attr}="{escape(new)}"'
     return re.sub(r'(href|src)="([^"]+)"', fix, html)
 
@@ -165,7 +167,7 @@ def rewrite(html, note, out):
 def stamped_revision(stem):
     if not (ROOT / "notes/timestamps" / f"{stem}.tsr").exists():
         return None
-    rev = git("log", "--diff-filter=A", "-1", "--format=%H", "--", f"notes/{stem}.md")
+    rev = git("log", "--diff-filter=A", "-1", "--format=%H", "--", f"notes/timestamps/{stem}.tsr")
     if not rev:
         raise ValueError(f"No recorded revision for {stem}")
     return rev
@@ -199,8 +201,8 @@ def main(outdir):
         title = (re.search(r"^# (.+)$", text, re.M) or [None, note.stem])[1]
         protected, store = protect_math(text)
         body = restore_math(md.reset().convert(protected), store)
-        body = rewrite(body, note, out)
         rev = stamped_revision(note.stem)
+        body = rewrite(body, note, out, rev)
         html = page(title, record(note, rev) + body, 1, has_math=bool(store))
         (out / "notes" / f"{note.stem}.html").write_text(html, encoding="utf-8")
         if note.name == "INDEX.md":

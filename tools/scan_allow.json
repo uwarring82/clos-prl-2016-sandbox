@@ -11,7 +11,10 @@
   "uwarring82.github.io",
   "cdn.jsdelivr.net",
   "doku.tid.dfn.de",
-  "matplotlib.org"
+  "matplotlib.org",
+  "shareloqs.github.io",
+  "oqupy.readthedocs.io",
+  "pmc.ncbi.nlm.nih.gov"
  ],
  "filenames_like_domains": [
   "numpy.linalg",
@@ -49,7 +52,52 @@
   "20prl/ergodic_band_matrix_2015_05_07",
   "20prl/SummaryDeffVsDet_AllIons_fig4",
   "com/uwarring82/clos-prl-2016-sandbox/blob/ebf3b27fd5e5/notes/2026-12-19-spin-benchmark-plan",
-  "20collection/matlabscripts/script_omegaz_nions_allinone"
+  "20collection/matlabscripts/script_omegaz_nions_allinone",
+  "notes/2026-12-19-mps-convergence",
+  "notes/timestamps/2026-12-19-mps-convergence",
+  "notes/2026-12-19-spin-benchmark-plan",
+  "notes/timestamps/2026-12-19-spin-benchmark-plan",
+  "/notes/2026-12-19-spin-benchmark-plan",
+  "notes/timestamps/2026-12-19-spin-one",
+  "notes/timestamps/2026-12-19-mps-96",
+  "bench/spin/tree/runs3/n3_zero_primary_48_14-17-15_2",
+  "bench/spin/tree/runs3/n3_zero_primary_64_14-17-15_2",
+  "bench/spin/tree/runs2/n2_minus_primary_10_13-18_2",
+  "bench/spin/tree/runs2/n2_minus_primary_16_13-18_2",
+  "bench/spin/tree/runs2/n2_minus_primary_24_13-18_2",
+  "bench/spin/tree/runs2/n2_minus_primary_32_13-18_2",
+  "bench/spin/tree/runs2/n2_minus_primary_40_13-18_2",
+  "bench/spin/tree/runs2/n2_minus_primary_48_11-16_2",
+  "bench/spin/tree/runs2/n2_minus_primary_48_13-18_1",
+  "bench/spin/tree/runs2/n2_minus_primary_48_13-18_2",
+  "bench/spin/tree/runs2/n2_plus_primary_10_13-18_2",
+  "bench/spin/tree/runs2/n2_plus_primary_16_13-18_2",
+  "bench/spin/tree/runs2/n2_plus_primary_24_13-18_2",
+  "bench/spin/tree/runs2/n2_plus_primary_32_13-18_2",
+  "bench/spin/tree/runs2/n2_plus_primary_40_13-18_2",
+  "bench/spin/tree/runs2/n2_plus_primary_48_11-16_2",
+  "bench/spin/tree/runs2/n2_plus_primary_48_13-18_1",
+  "bench/spin/tree/runs2/n2_plus_primary_48_13-18_2",
+  "bench/spin/tree/runs2/n2_zero_primary_10_13-18_2",
+  "bench/spin/tree/runs2/n2_zero_primary_16_13-18_2",
+  "bench/spin/tree/runs2/n2_zero_primary_24_13-18_2",
+  "bench/spin/tree/runs2/n2_zero_primary_32_13-18_2",
+  "bench/spin/tree/runs2/n2_zero_primary_40_13-18_2",
+  "bench/spin/tree/runs2/n2_zero_primary_48_11-16_2",
+  "bench/spin/tree/runs2/n2_zero_primary_48_13-18_1",
+  "bench/spin/tree/runs2/n2_zero_primary_48_13-18_2",
+  "bench/spin/tree/runs3/n3_zero_primary_10_14-17-15_2",
+  "bench/spin/tree/runs3/n3_zero_primary_16_14-17-15_2",
+  "bench/spin/tree/runs3/n3_zero_primary_24_14-17-15_2",
+  "bench/spin/tree/runs3/n3_zero_primary_32_14-17-15_2",
+  "bench/spin/tree/runs3/n3_zero_primary_40_14-17-15_2",
+  "bench/spin/tree/replay3/n3_zero_primary_48_14-17-15_2",
+  "bench/spin/tree/replay3/n3_zero_primary_64_14-17-15_2",
+  "bench/spin/tree/diagnostics3/n3_zero_frequency_64_14-17-15_2",
+  "bench/spin/tree/diagnostics3/n3_zero_primary_64_12-15-13_2",
+  "bench/spin/tree/diagnostics3/n3_zero_primary_64_14-17-15_1",
+  "notes/timestamps/2026-12-19-spin-multi",
+  "com/uwarring82/clos-prl-2016-sandbox/blob/5a9f6bdc8c2f038b2a45ffd9d073569a6a68f5c1/notes/2026-12-19-spin-benchmark-plan"
  ],
  "ipv4": [
   "127.0.0.1"
@@ -58,7 +106,8 @@
   "checkout@v4",
   "setup-python@v5",
   "setup-node@v4",
-  "mathjax@3"
+  "mathjax@3",
+  "rho@SZ"
  ],
  "timestamp_sha256": {
   "notes/timestamps/2026-12-19-explorer.tsq": "5d2498932b135f916465539c43ec24ad5fd04487221f2fd815b103c14fe2c122",
@@ -118,9 +167,31 @@
   "notes/timestamps/2026-12-18-transfer-lock.tsq": "462829d6d582c2d5ec63ed3b53925fb47e86509eb5505cd4081269d10255a074",
   "notes/timestamps/2026-12-18-transfer-lock.tsr": "95036b1e3ee68fa9de896834276f28c877976ad9b246836c7f503c54c765a9e7",
   "notes/timestamps/2026-12-18-transfer.tsq": "054a80a89b5207ba31a3b6d347249d2d04c61ede10980df66228aa0f86c1119e",
-  "notes/timestamps/2026-12-18-transfer.tsr": "4b84b4ff049a44a924f9480d2abcbe70731c12577e7117c0af5f39b643f3e2e9"
+  "notes/timestamps/2026-12-18-transfer.tsr": "4b84b4ff049a44a924f9480d2abcbe70731c12577e7117c0af5f39b643f3e2e9",
+  "notes/timestamps/2026-12-19-mps.tsq": "ccec92f700595c48ae2bd3af7975b960b5fc8450e0f7002e062fe2ace658e736",
+  "notes/timestamps/2026-12-19-mps.tsr": "7b9d45d38f89535de522c3158f974b96811a323e3823ea65322235646024c8e3",
+  "notes/timestamps/2026-12-19-mps-convergence.tsq": "fe23c95f2dc6ca0e4eb39e3fc8f29e4c91693813eaa4626643d7781c15a65f3f",
+  "notes/timestamps/2026-12-19-mps-convergence.tsr": "a77675a1f9de22cd17f2074c212272177dc66125db5fdf9097d0ab9e27e03e37",
+  "notes/timestamps/2026-12-19-spin-benchmark-plan.tsq": "700213310cb9c3c108819b39c6c86c9236eb79e3b4d42909e1e28c3651f7b8f1",
+  "notes/timestamps/2026-12-19-spin-benchmark-plan.tsr": "44d13e554ef3e400ceb9f510844bb4cf0d584cf5efbcae411e11bd3726bb4d44",
+  "notes/timestamps/2026-12-19-spin-one.tsr": "ceb5983449610022db12715c99d36672159f99c2d2cdffc0ca07aafbf91d2104",
+  "notes/timestamps/2026-12-19-spin-one.tsq": "d6722bedcf5769b39e1a892961c3d56a5b21a9873e936364d67e24133f2404e7",
+  "notes/timestamps/2026-12-19-mps-96.tsr": "fdc65093964b75a1e002f3f0d04b90852356606d5d51878130a8f334b67fa5f1",
+  "notes/timestamps/2026-12-19-mps-96.tsq": "278c3db57760dc3b6523ef0c8756b073c222a1d52bd07eb764a8311d4a3ca140",
+  "notes/timestamps/2026-12-19-spin-multi.tsr": "8ad9c6e64ff62f1751d9e8285c93d686d3baa2e14d4a11b2ed377fb4490809b0",
+  "notes/timestamps/2026-12-19-spin-multi.tsq": "ecb32758d27f9aef9e1bc2c44ccd7336b32daa20d59ee3bf2457ad1e77eae354",
+  "notes/timestamps/2026-12-19-mps-cap96.tsq": "fc0a29f7f6956e13c33f99596ae315a5f4d4c5513946bec068ae56493e2210f8",
+  "notes/timestamps/2026-12-19-mps-cap96.tsr": "2f11ca2d20b21f862528a3d99f5eb6fb30465e74224679a5bfbce79a28080860",
+  "notes/timestamps/2026-12-19-phases.tsq": "52b924487f9d6fa8c7ea11fef215fc9a0c5d9c3ae158c56c77c0f036472ad1d6",
+  "notes/timestamps/2026-12-19-phases.tsr": "6df40a858378690d1a272453547a8f0d7de46461602a8dbb346085f47608337b",
+  "notes/timestamps/2026-12-19-ed-mps.tsq": "66e4bcba5f9d08007c3e78dfc26ff63da35f7c09f17d16c87382410b522e3903",
+  "notes/timestamps/2026-12-19-ed-mps.tsr": "bed35af5599bb210c8bb115970d03b490b552ebcdd4ced9627bc0ce89f18e77d"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
+ },
+ "julia_sha256": {
+  "bench/spin/tree/Manifest.toml": "f3fa31e46ab488671f80bab42274b4de6d930de6a05e52456ad3d8276d7e57ef",
+  "bench/spin/tree/Project.toml": "2311fbc4159832e3e3c84336a1c5bb42e2ce73288044c42cb945545bc9243348"
  }
 }

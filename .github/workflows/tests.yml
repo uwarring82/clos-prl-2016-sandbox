@@ -21,7 +21,30 @@ jobs:
             2026-12-18-{phase-plan,phase,reversal,residual,transfer-plan,transfer-lock,transfer}
       - run: python -m pip install numpy scipy matplotlib pytest
       - run: cd numerics && python -m pytest -q
-
+      - name: Check the matrix-free and MPS solvers and the saved controls
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -I bench/methods/test_propagators.py
+          python -I bench/methods/test_mps.py
+          python -I bench/methods/test_methods_audit.py
+          python -I bench/methods/mps_report.py "$RUNNER_TEMP/mps.png"
+          python -I bench/methods/test_cap96_records.py
+          python -I bench/methods/test_phase_audit.py
+          python -I bench/spin/test_records.py
+          python -I bench/spin/reference/test_cap96.py
+          python -I bench/spin/niba/test_niba.py
+          python -I bench/spin/tree/check.py
+          python -I bench/spin/tree/test_check1.py
+          python -I bench/spin/tree/check1.py 2 > "$RUNNER_TEMP/tree2.json"
+          cmp "$RUNNER_TEMP/tree2.json" bench/spin/tree/report2.json
+          python -I bench/spin/tree/paired.py 2 "$RUNNER_TEMP/paired2"
+          cmp "$RUNNER_TEMP/paired2.json" bench/spin/tree/paired2.json
+          python -I bench/spin/tree/audit_multi.py > "$RUNNER_TEMP/controls3.json"
+          cmp "$RUNNER_TEMP/controls3.json" bench/spin/tree/controls3.json
+          python -I bench/spin/tempo/summarize.py > "$RUNNER_TEMP/tempo.json"
+          python -I bench/spin/score.py "$RUNNER_TEMP/spin-scores" niba tree
   explorer:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -39,7 +62,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: Verify the explorer DFN notes at their recorded revisions
+      - name: Verify explorer and solver DFN notes at their recorded revisions
         run: |
           verify_note() {
             local dir="$RUNNER_TEMP/$2"
@@ -53,6 +76,11 @@ jobs:
           first=$(git log --diff-filter=A -1 --format=%H -- notes/2026-12-19-explorer.md)
           test -n "$first"
           verify_note "$first" 2026-12-19-explorer
+          for stem in 2026-12-19-{mps,mps-convergence,mps-96,mps-cap96,phases,ed-mps,spin-benchmark-plan,spin-one,spin-multi}; do
+            record=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
+            test -n "$record"
+            verify_note "$record" "$stem"
+          done
       - name: Compare the standalone file byte for byte
         run: |
           python -I explorer/build.py "$RUNNER_TEMP/check.html"
@@ -62,6 +90,11 @@ jobs:
         run: |
           python -I tools/build_pages.py "$RUNNER_TEMP/site"
           python -I tools/check_pages.py "$RUNNER_TEMP/site"
+          for stem in 2026-12-19-{mps,mps-convergence,mps-96,mps-cap96,phases,ed-mps,spin-benchmark-plan,spin-one,spin-multi}; do
+            record=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
+            test -n "$record"
+            grep -Fq "/tree/$record\"" "$RUNNER_TEMP/site/notes/$stem.html"
+          done
       - name: Check both solvers and scientific regressions
         run: |
           node --test explorer/*.test.js

@@ -1,0 +1,10 @@
+{
+ "exit_code": -15,
+ "reason": "rss",
+ "peak_sampled_MiB": 3589.171875,
+ "min_host_available_MiB": 1966.15625,
+ "seconds": 131.87885497500247,
+ "rss_stop_MiB": 3584,
+ "available_floor_MiB": 1750,
+ "polling_s": 0.2
+}

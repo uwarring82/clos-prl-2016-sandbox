@@ -1,0 +1,58 @@
+{
+  "observable": "spin z expectation at zero detuning",
+  "step_periods": 0.05,
+  "sampling_periods": 0.1,
+  "comparison_inclusive": [
+    0,
+    13
+  ],
+  "comparison_samples": 131,
+  "sd_inclusive": [
+    1,
+    13
+  ],
+  "sd_samples": 121,
+  "sd_ddof": 1,
+  "records": [
+    {
+      "ions": 4,
+      "input_sha256": {
+        "bench/methods/results/mps/n4_64_2.json": "49dc5a049f5a83ee8c4df215ac4ea407201ef9553f3557c974885465692ce002",
+        "bench/methods/results/mps/n4_96_2.json": "b7c6372580c2e161be9059de1646bb8b3e48c2996775abe40d889bf199095b60",
+        "bench/methods/results/mps/phase-audit/n4_96_2.json": "f7e7dee632132507c47036af68a350d4e1531ab2881e5c38c7daf42d6926a0cb"
+      },
+      "max_abs": 8.799003287596197e-05,
+      "peak_period": 13.0,
+      "rms": 1.5216595938049601e-05,
+      "sample_sd": {
+        "baseline64": 0.1294104815949003,
+        "spin96": 0.12932646530852526,
+        "phase96": 0.12932879527581492
+      },
+      "relative_sd_change": {
+        "spin96": -0.0006492231953670279,
+        "phase96": -0.0006312187241607928
+      }
+    },
+    {
+      "ions": 5,
+      "input_sha256": {
+        "bench/methods/results/mps/n5_64_2.json": "e9017687d5b630ee6754617935a522b1b4850b3212525732a8f4afab40ab901c",
+        "bench/methods/results/mps/n5_96_2.json": "a14791a0ffd885bb6827f8f09a2d1ef372ba97eab13c9e6fbd2ef3752baab357",
+        "bench/methods/results/mps/phase-audit/n5_96_2.json": "6a162821f614f7fb21b081afc8f6a4187ea888dad1c3064a25fd3b9e0d326cdd"
+      },
+      "max_abs": 0.0001694198743570352,
+      "peak_period": 11.8,
+      "rms": 3.843501107774147e-05,
+      "sample_sd": {
+        "baseline64": 0.12296546931090874,
+        "spin96": 0.12286187407378157,
+        "phase96": 0.12286713857369004
+      },
+      "relative_sd_change": {
+        "spin96": -0.0008424742141652021,
+        "phase96": -0.0007996613827421317
+      }
+    }
+  ]
+}
