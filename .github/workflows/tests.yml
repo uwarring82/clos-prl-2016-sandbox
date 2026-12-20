@@ -57,7 +57,11 @@ jobs:
         run: |
           python -I explorer/build.py "$RUNNER_TEMP/check.html"
           cmp "$RUNNER_TEMP/check.html" explorer/index.html
-      - run: python -m pip install numpy scipy playwright
+      - run: python -m pip install numpy scipy playwright markdown
+      - name: Check the assembled site and its local links
+        run: |
+          python -I tools/build_pages.py "$RUNNER_TEMP/site"
+          python -I tools/check_pages.py "$RUNNER_TEMP/site"
       - name: Check both solvers and scientific regressions
         run: |
           node --test explorer/*.test.js

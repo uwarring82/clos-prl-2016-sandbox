@@ -1,382 +1,71 @@
-# clos-prl-2016-sandbox
+# Spin dynamics in trapped ions · Clos et al. (2016)
 
-**Public review site: [uwarring82.github.io/clos-prl-2016-sandbox](https://uwarring82.github.io/clos-prl-2016-sandbox/)** · the [spin–mode explorer](https://uwarring82.github.io/clos-prl-2016-sandbox/explorer/) and every lab note, rebuilt from `main` on each push by [`tools/build_pages.py`](tools/build_pages.py). Comments are welcome as GitHub issues.
+[Research site](https://uwarring82.github.io/clos-prl-2016-sandbox/) · [Spin–mode explorer](https://uwarring82.github.io/clos-prl-2016-sandbox/explorer/) · [Reading guide](notes/INDEX.md) · [Provenance](PROVENANCE.md) · [Issues](https://github.com/uwarring82/clos-prl-2016-sandbox/issues)
 
-[Research handoff](HANDOFF.md) · [Two-detuning test](notes/2026-12-18-transfer.md) · [Variance residuals](notes/2026-12-18-residual.md) · [Missed reversals](notes/2026-12-18-reversal.md) · [Start-phase scan](notes/2026-12-18-phase.md) · [Three-beat forecast](notes/2026-12-18-forecast.md) · [Spectral analysis](notes/2026-12-18-spectral.md) · [Paired windows](notes/2026-12-18-paired.md)
+Which calculations produced the published curves, and how much can a finite spin trace tell us about thermalisation? This open lab notebook revisits [Clos, Porras, Warring and Schaetz, *Phys. Rev. Lett.* **117**, 170401 (2016)](https://doi.org/10.1103/PhysRevLett.117.170401). The sandbox studies have **not been peer reviewed**. We compare solvers with dense exact diagonalisation (ED), replays with archived numerics and figure paths with the [authors’ arXiv v2 manuscript](https://arxiv.org/abs/1509.07712v2). These comparisons alone cannot establish agreement with experimental populations.
 
-[Figure 4 population audit](notes/2026-12-18-population.md) · [Figure 4 scaling](notes/2026-12-18-scaling.md) · [Independent review](notes/2026-12-18-review.md)
+## Start here
 
-Sandbox for trying angles on the spin-boson numerics behind Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401:
-effective dimensionality and network views of the dynamics, quantum speed limits, and benchmarks of faster solvers against dense exact diagonalisation.
-Small, readable notebooks and scripts; every result carries a provenance line (commit, parameters, run time).
+| Goal | Start with | First run |
+|---|---|---|
+| Inspect a spin revival | [Explorer](https://uwarring82.github.io/clos-prl-2016-sandbox/explorer/) → **2 ions** → **Compare revival** · [Guide](explorer/README.md) | Browser, no install |
+| Trace Figs. 2 and 3 | [Fig. 2 archive](notes/2026-12-18-fig2-archive.md) · [Fig. 3 tables and paths](notes/2026-12-18-fig3.md) | [Fig. 2](experiments/fig2_archive.py) and [Fig. 3](experiments/fig3_provenance.py) one-ion scripts, <1 s each |
+| Reconstruct Fig. 4 | [Effective dimension](notes/2026-12-18-deff.md) · [Scaling review](notes/2026-12-18-review.md) | [Zero-detuning check](experiments/deff_history.py), <1 s |
+| Investigate finite windows and predictions | [Window and beat studies](notes/INDEX.md#observation-windows) · [Two-ion forecast](notes/2026-12-19-spin-result.md) | [Window scan](experiments/windows.py) ~11 s · [Score audit](experiments/test_spin_prediction.py) <1 s |
+| Benchmark a solver | [Dense and matrix-free results](bench/results.md) · [Newer branch studies](notes/INDEX.md#solver-studies) | [One-ion benchmark](bench/harness.py) below, ~3.5 s |
 
-## Interactive spin–mode explorer
+Times are indicative wall times for the small commands below on Linux x86-64, Python 3.12, one BLAS thread. The full figure and many-ion studies take longer and may require external inputs.
 
-[Download the standalone instrument](explorer/index.html) with the GitHub
-download button, then open the saved HTML in a browser. Start with **Compare
-revival** in the two-ion preset. At 2.95 and 3.00 periods the simulated spin
-projections nearly coincide. The digitized numerical curve from Fig. 2(a)
-is still rising at both times. All network values come from the simulation.
+## What the evidence supports
 
-- Compare **Correlations** and **Entanglement**. Mode 2 leads by total
-  mutual information while mode 1 leads by logarithmic negativity in the
-  bare spin–Fock partition. The spin versus all modes is a bipartition.
-- Switch to **Currents**. Near the simulated peak at 2.977 periods, the
-  carrier and transitions changing only mode 2 almost cancel. The arrows
-  represent contributions to spin-up probability.
-- Treat the three-ion browser model at cutoff 6 as qualitative. Weak links
-  and currents are sensitive to truncation. MI spoke counts measure
-  evenness. Their value as predictors of equilibration remains open.
+| Status | Finding | Limit |
+|---|---|---|
+| **Retrospective replay** · [Fig. 2](notes/2026-12-18-fig2-archive.md) | The nominal solver gives RMS 0.09466 against the 201 numerical samples. With inferred parameters and levels 0–10, a finite oscillator gives 3.90 × 10⁻¹⁴. | The filename and Table II indicate cutoff 20. The [publication run](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/1) remains unidentified. |
+| **Source reconstruction** · [Fig. 3](notes/2026-12-18-fig3.md) | All 111 archived rows match with cutoff 6 and the transient included. Different settings recover 214 of 216 solid-curve pairs. All 103 dashed knots trace to a separate summary. | The last two four-ion pairs and the final APS paths remain open. |
+| **Numerical reconstruction** · [Fig. 4](notes/2026-12-18-deff.md) | The historical fourth-order displacement gives 2.85726 at one ion and zero detuning. The finite exponential gives 2.90069. | The [population coordinate](notes/2026-12-18-population.md) is inferred. The original fitting code is missing. |
+| **Descriptive fit** · [Fig. 4(b)](notes/2026-12-18-review.md) | For 51 symbols with effective dimension ≤25, the pooled exponent is 0.533. With separate intercepts per ion count it falls to 0.208. | All symbols above 25 come from five ions. The pooled slope alone cannot determine a scaling law at fixed ion count. |
+| **Prespecified criteria missed** · [One ion](notes/2026-12-18-transfer.md) and [two ions](notes/2026-12-19-spin-result.md) | A 32-line model found all five reversal intervals but recalled 89.01% of positive starts against a 90% target. Early information reduced two-ion mean absolute error by 0.000312 against 0.002 required. | The first test used overlapping windows on a later segment of one noiseless trajectory. The second used 16 held-out simulations. |
 
-[Guide and export conventions](explorer/README.md) ·
-[Review of the original branch](notes/2026-12-19-review.md) ·
-[Corrections and verification](notes/2026-12-19-explorer.md)
+**Explorer limits.** In the [two-ion comparison](notes/2026-12-18-entanglement.md), mode 2 leads in mutual information and mode 1 in logarithmic negativity. All links and currents come from the simulated joint state in the bare spin–Fock basis. The dashed curve comes from [numerical artwork](explorer/FIGURE.md). **Three ions at cutoff 6 are qualitative**, especially for weak links and currents. [Download the standalone HTML](explorer/index.html) with GitHub’s download button to work offline.
 
-## Repository layout
+**Solver work outside main.** The [branch guide](notes/INDEX.md#solver-studies) follows the Chebyshev, matrix-product state (MPS) and Julia tree calculations. The three-ion tree met the ED accuracy target but missed refinement tests. The four- and five-ion MPS traces still change by more than 0.001 with bond dimension. These results have separate records and remain under review.
 
-- `numerics/`: pinned copy of the reproduction code (see PROVENANCE.md). Accuracy reference for benchmarks: dense ED, not the paper.
-- [Frozen two-ion prediction](notes/2026-12-19-spin-result.md) · Adding the early information ratio reduced held-out error by 1.13%, below the prespecified threshold. [Plan](notes/2026-12-19-spin-plan.md) · [Forecasts](notes/2026-12-19-spin-lock.md) · [Handoff](notes/2026-12-19-spin-handoff.md)
-- [Spin–mode correlation network](notes/spin-mode-network.md) · A thought experiment on what a time-dependent graph can reveal during a spin revival.
-- `notes/`: plans and brainstorms. `experiments/`, `bench/`: new work.
-- Source project: "clos-prl-2016" on the University of Freiburg GitLab (sign-in required).
+## Replay locally
 
-Code: MIT. Text and figures: CC BY 4.0 (see LICENSE and LICENSE-text). Cite via CITATION.cff. AI assistance is stated in PROVENANCE.md.
-
-## Replay the one-ion Fig. 2 archive
-
-The [lab note](notes/2026-12-18-fig2-archive.md) records a match to all 201
-archived numerical points. The pinned solver retains its original RMS of
-0.09466. A separate finite calculation gives RMS below 10⁻¹³ at cutoff 10.
-The filename and supplemental Table II indicate 20. The published run
-remains unidentified. See [issue #1](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/1).
-
-Run from a checkout with NumPy and SciPy. Verification uses Python and
-OpenSSL 3 offline. The test suite also needs Matplotlib and pytest.
+From the repository root, use a Python 3.12 or 3.13 environment with NumPy and SciPy. Install Matplotlib and pytest for the suite. Offline timestamp verification uses OpenSSL 3. The commands below need no Freiburg login.
 
 ```sh
-python -I experiments/fig2_archive.py
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I tools/verify_pin.py
 python -I tools/verify_fig2_note.py
+python -I tools/verify_notes.py 2026-12-18-fig3 2026-12-18-deff
+python -I experiments/fig2_archive.py
+python -I experiments/fig3_provenance.py
+python -I experiments/deff_history.py
 (cd numerics && python -m pytest -q)
 ```
 
-[Run record](results/fig2_archive/2026-12-18.json) ·
-[DFN timestamp and verification](PROVENANCE.md#dfn-timestamp)
-
-## Compare with the authors’ figure paths
-
-[Issue #3](https://github.com/uwarring82/clos-prl-2016-sandbox/issues/3) ·
-[Comparison PDF](results/figures/Clos-2016-figure-comparison.pdf) ·
-[DFN-timestamped note](notes/2026-12-18-comparison.md) ·
-[Analysis script](experiments/clos_figure_check.py)
-
-Both one-ion curves in Fig. 2 favor a finite cutoff of 10 under the
-inferred settings. The comparison uses the authors’ arXiv v2 artwork.
-The original APS paths, sampling masks and readout conventions remain
-open. See the note for the pinned PDF digest and reproduction procedure.
-
-## Trace Figure 3 to its sources
-
-The [Figure 3 lab note](notes/2026-12-18-fig3.md) separates three kinds
-of evidence. The archived tables reproduce with cutoff 6 and the transient
-included. The solid curves favor other settings, with a change at the
-high-detuning end. The dashed curves agree at all 103 knots with a
-separate archived microcanonical summary. Two of 58 Fig. 4 markers require
-clarification of the selection rule. These results concern arXiv v2.
-
-[Run records](results/fig3/) · [One-ion replay](experiments/fig3_provenance.py) ·
-[Two and three ions](experiments/fig3_modes.py) · [Four ions](experiments/fig3_four.py) ·
-[Final detunings](experiments/fig3_tail.py) · [Legacy tables](experiments/fig3_legacy_links.py) ·
-[Selection check](experiments/fig4_selection.py)
+These three scripts print one-ion JSON records. [Full Fig. 3 instructions](notes/2026-12-18-fig3.md#reproduce-the-checks) identify the manuscript and historical checkout. For a small benchmark and two follow-ups, write fresh outputs outside the archive.
 
 ```sh
-python -I experiments/fig3_provenance.py
-python -I tools/verify_notes.py 2026-12-18-comparison 2026-12-18-fig3
+work=$(mktemp -d)
+python -I bench/harness.py --N 1 --nc 6 --methods mf_exact \
+  --out-json "$work/bench.jsonl" --out-md "$work/bench.md"
+cat "$work/bench.md"
+python -I experiments/windows.py > "$work/windows.json"
+python -I experiments/test_spin_prediction.py
 ```
 
-The note gives the full commands and pinned external inputs for replaying
-the graphical comparisons. The checks above run offline.
+## Verification and publication
 
-## Reconstruct the effective dimension in Fig. 4
+- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. Together these jobs check the current 29 DFN receipts, including earlier explorer revisions.
+- **On pushes to main or manual dispatch**, [Pages](.github/workflows/pages.yml) independently checks the explorer build and publishes the [site](https://uwarring82.github.io/clos-prl-2016-sandbox/). Each note links to source and, where available, its verification revision. [Actions history](https://github.com/uwarring82/clos-prl-2016-sandbox/actions).
+- **Manual work** includes external PDF and legacy comparisons, full trajectory generation and larger solver sweeps. A [DFN timestamp](PROVENANCE.md#dfn-timestamp) establishes that a digest existed by issuance. It cannot certify the physics or historical attribution.
 
-The [DFN-timestamped lab note](notes/2026-12-18-deff.md) traces the
-one-ion value of 2.857 to the historical fourth-order displacement.
-The finite exponential at the same settings gives 2.90069. The
-[replay](experiments/deff_history.py) matches all 1,096 July 17 rows
-tested. The larger calculations remain open. The note links the earlier
-MATLAB plotters and documents the search for the final figure sources.
+## Source and reuse
 
-[Comparison plot](results/deff/comparison.png) ·
-[Run records](results/deff/) · [Plotting script](experiments/deff_plot.py) ·
-[OneWorld investigation](https://github.com/uwarring82/things-to-consider-for-one-world/issues/7)
+[Original numerics](numerics/) · [Replay scripts](experiments/) · [Run records](results/) · [Benchmark](bench/) · [Research questions](notes/INDEX.md) · [AI assistance and file history](PROVENANCE.md)
 
-```sh
-python -I experiments/deff_history.py
-python -I tools/verify_notes.py 2026-12-18-deff
-```
+The Freiburg GitLab project `clos-prl-2016` requires sign-in. The [16-file manifest](tools/numerics.sha256) checks the public import. See [access and comparison instructions](PROVENANCE.md#verify-the-public-numerics) for the upstream revision `6ff363c`. The [reference files](numerics/params/ref/) include one measured Fig. 2 trace, one archived numerical trace and three earlier numerical sweeps. The raw measurement archive and measured Fig. 3 files are absent.
 
-## Check the Figure 4 population coordinate
-
-The [population audit](notes/2026-12-18-population.md) reproduces the
-five-ion coordinate 0.642883 using normalized square roots of thermal
-weights. The ordinary retained probability is 0.934525. The inferred
-convention also matches all 79 horizontal positions in the authors’
-Fig. 6. With that coordinate, the last two printed sweep values predict
-65 of 82 Fig. 4 summary centers and half-widths within 10⁻⁶, including
-all 29 four- and five-ion settings. The historical fitting code remains
-unidentified.
-
-[Five-ion comparison](results/population/population.png) ·
-[All settings](results/population/fig4.json) ·
-[Extrapolation test](experiments/fig4_population.py) ·
-[Fig. 6 check](experiments/fig6_population.py) ·
-[Fig. 1(c) control](experiments/fig1_population.py)
-
-```sh
-python -I tools/verify_notes.py 2026-12-18-population
-python -I experiments/population_plot.py new-plot.png
-```
-
-## How much does the population convention affect Fig. 4(b)?
-
-With the original 51 symbols at effective dimension up to 25, the
-pooled power-law exponent changes from 0.533 to 0.548 when the five-ion
-extrapolation uses ordinary thermal probabilities. A common slope with
-a separate intercept per ion count gives exponents near 0.21 in both
-cases. All points above 25 are five-ion observations. These are
-descriptive checks of the authors’ arXiv v2 figure.
-
-[DFN-stamped note](notes/2026-12-18-scaling.md) ·
-[Scaling plot](results/scaling/scaling.png) ·
-[58 symbols](results/scaling/fig4.json) ·
-[July comparison](results/scaling/july.json)
-
-```sh
-python -I experiments/fig4_scaling.py
-python -I tools/verify_notes.py 2026-12-18-scaling
-```
-
-## What does the slope at fixed ion count measure?
-
-An [independent computational review](notes/2026-12-18-review.md)
-recovered all 58 symbols from opposite bar tips. Of the original 51
-symbols at effective dimension up to 25, only four come from five ions,
-at two settings. The four-ion series supplies 64% of the within-count
-variation in log effective dimension. Giving each distinct setting equal
-weight changes the common within-count exponent from 0.208 to 0.171.
-
-[Pooled and within-count plot](results/review/fig4.png) ·
-[Review record](results/review/fig4.json) ·
-[Reproduction](notes/2026-12-18-review.md#reproduction-and-limits)
-
-## How much does the observation window matter?
-
-In the noiseless one-ion model, the first 12 periods give a spin
-fluctuation 4.38% below the 3,072-period value at zero detuning,
-7.28% above at +0.70 MHz and 17.28% below at +1.40 MHz. The ordering
-of the first two settings reverses with time. This exploratory
-observation holds across all twelve cutoff and cadence combinations.
-The long window is finite. The five-ion interpretation remains open.
-
-[Protocol](notes/2026-12-18-windows-plan.md) ·
-[Results and interpretation](notes/2026-12-18-windows.md) ·
-[Plot](results/windows/comparison.png) ·
-[All 180 cases](results/windows/run.json) ·
-[Independent calculation](experiments/windows_check.py)
-
-```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -I experiments/windows.py > replay.json
-python -I experiments/windows_check.py
-python -I tools/verify_notes.py 2026-12-18-windows-plan 2026-12-18-windows
-```
-
-## How often does the short-window ordering reverse?
-
-In the same one-ion model, 87 of 256 matched 12-period windows give
-a larger spin fluctuation at +0.70 MHz than at zero detuning, opposite
-to the 3,072-period ordering. A difference within ±0.001 counts as a
-near-tie. At 48 periods none of 64 disjoint windows reverses. Sliding
-the start by whole periods reveals three reversals among 3,025 starts.
-These are descriptive counts over a finite trace.
-
-[Protocol](notes/2026-12-18-paired-plan.md) ·
-[Paired results](notes/2026-12-18-paired.md) ·
-[Plot](results/paired/comparison.png) ·
-[All primary pairs and controls](results/paired/run.json) ·
-[Exploratory 48-period check](results/paired/followup.json)
-
-```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -I experiments/paired.py > replay.json
-python -I experiments/paired_followup.py > followup.json
-python -I tools/verify_notes.py 2026-12-18-paired-plan 2026-12-18-paired
-```
-
-## Why does the fluctuation ordering depend on observation time?
-
-A 48-period window covers almost two cycles of the 28.84 kHz beat
-that dominates the 12-period one-ion variance difference. Its amplitude
-drops by a factor of 12.45. The 12.08 kHz beat becomes the largest.
-Across 3,025 matched centers the spread of the variance difference
-shrinks by a factor of 6.33 and reversals fall from 980 to three.
-The five largest 48-period terms plus the constant contribution still
-give the wrong sign at all three exceptional starts. This last check
-is exploratory.
-
-[Protocol](notes/2026-12-18-spectral-plan.md) ·
-[Results and limits](notes/2026-12-18-spectral.md) ·
-[Beat comparison](results/spectral/comparison.png) ·
-[Run](results/spectral/run.json) ·
-[Independent quadrature check](results/spectral/check.json)
-
-```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -I experiments/spectral_study.py > replay.json
-python -I experiments/spectral_check.py
-python -I experiments/spectral_plot.py replay.png
-python -I tools/verify_notes.py 2026-12-18-spectral-plan 2026-12-18-spectral
-```
-
-## Can three beats predict the spread at other durations?
-
-At 24, 36, 60 and 72 bare Rabi periods the three fixed beats predict
-the spread of the one-ion variance difference across 3,001 matched
-positions with 2.63% mean absolute relative error. The inverse-length
-baseline gives 28.29%. The separate SD proxy misses the only 60-period
-reversal on this grid. We recorded the numerical predictions before
-scoring. The local scan around the miss was exploratory.
-
-[Protocol](notes/2026-12-18-forecast-plan.md) ·
-[Frozen predictions](notes/2026-12-18-forecast-lock.md) ·
-[Results and limitations](notes/2026-12-18-forecast.md) ·
-[Figure](results/forecast/comparison.png) ·
-[Scores](results/forecast/scores.json) · [Local scan](results/forecast/miss.json)
-
-```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -I tools/verify_notes.py 2026-12-18-forecast-plan 2026-12-18-forecast-lock 2026-12-18-forecast
-python -I experiments/forecast.py > predictions.json
-python -I experiments/forecast_score.py > scores.json
-python -I experiments/forecast_miss.py > miss.json
-python -I experiments/forecast_plot.py replay.png
-```
-
-## Which reversals fall between whole-period starts?
-
-At 60 periods, integer starts catch only one of seven reversal
-intervals. Any fixed once-per-period grid catches at most three in
-this noiseless one-ion model. At 72 periods the difference in spin
-SD stays negative even between sampled start times, conditional on
-the numerical bounds. In the exploratory shift check a start spacing
-of 1/32 period catches all seven at every offset. The rate inside
-each window remains fixed during this comparison.
-
-[Protocol](notes/2026-12-18-phase-plan.md) ·
-[Results and bounds](notes/2026-12-18-phase.md) ·
-[Figure](results/phase/comparison.png) ·
-[Planned scan](results/phase/run.json) ·
-[Exploratory offsets](results/phase/shifts.json)
-
-```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -I tools/verify_notes.py 2026-12-18-phase-plan 2026-12-18-phase
-python -I experiments/phase.py > replay.json
-python -I experiments/phase_shift.py > shifts.json
-python -I experiments/phase_plot.py replay.png
-```
-
-## Why does the three-beat proxy miss the reversals?
-
-Even at their combined amplitude limit, the frozen beats keep the
-predicted SD difference negative at 60 and 72 periods. At 60 periods
-the full model reverses in seven intervals. Restoring only the
-+0.70 MHz SD recovers part of one interval and produces 50 false
-alarms at the primary setting. Restoring only the resonant SD recovers
-none. This retrospective calculation uses the three numerical settings
-with [frozen coefficients](results/forecast/predictions.json).
-
-[Signed lab note](notes/2026-12-18-reversal.md) ·
-[Figure](results/reversal/comparison.png) ·
-[Substitution results](results/reversal/run.json) ·
-[Independent calculation](results/reversal/check.json)
-
-```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -I tools/verify_notes.py 2026-12-18-reversal
-python -I experiments/reversal.py > replay.json
-python -I experiments/reversal_check.py > crosscheck.json
-python -I experiments/reversal_plot.py replay.png
-```
-
-## Which omitted terms support the 60-period reversals?
-
-The 29.29 kHz term at +0.70 MHz is the largest omitted product in
-the detuned variance at the seven peaks. Subtracting it leaves 49
-of 190 positive starts in two intervals on the primary grid. The
-resonant beats favor all seven peaks and oppose the strongest false
-alarm. Even six perfectly aligned detuned beats cannot reverse the
-ordering with the resonant SD fixed. These are retrospective checks
-of the noiseless one-ion model.
-
-[Signed lab note](notes/2026-12-18-residual.md) ·
-[Figure](results/residual/comparison.png) ·
-[Variance budgets](results/residual/run.json) ·
-[Grid subtraction](results/residual/grid.json) ·
-[Independent calculation](results/residual/check.json)
-
-```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -I tools/verify_notes.py 2026-12-18-residual
-python -I experiments/residual.py > replay.json
-python -I experiments/residual_check.py > check.json
-python -I experiments/residual_grid.py > grid.json
-python -I experiments/residual_plot.py comparison.png
-```
-
-## Can a reduced spectrum predict reversals in a later block?
-
-On bare Rabi periods [3073,6145), the frozen 32-line model at
-resonance and +0.70 MHz found all five 60-period reversal intervals.
-It identified 162 of 182 positive starts with three false alarms.
-Recall of 89.01% fell two hits short of the required 90%. The secondary
-64-line model matched all binary reversal labels. At 72 periods
-the full simulation and all predictors gave zero reversals. These
-are overlapping windows of the same noiseless one-ion trajectory.
-
-[Protocol](notes/2026-12-18-transfer-plan.md) ·
-[Frozen predictions](notes/2026-12-18-transfer-lock.md) ·
-[Signed results](notes/2026-12-18-transfer.md) ·
-[Figure](results/transfer/comparison.png) ·
-[All scores](results/transfer/scores.json) ·
-[Independent calculation](results/transfer/audit.json)
-
-```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -I tools/verify_notes.py 2026-12-18-transfer-plan 2026-12-18-transfer-lock 2026-12-18-transfer
-python -I experiments/transfer_select.py > replay-selection.json
-python -I experiments/transfer.py > replay-predictions.json
-python -I experiments/transfer_score.py > replay-scores.json
-python -I experiments/transfer_audit.py > replay-audit.json
-python -I experiments/transfer_plot.py replay.png
-```
-
-## Disclaimers
-- Exploratory sandbox, **not peer reviewed**; results are scratch runs on one laptop unless marked otherwise.
-- New results here are regression pins and benchmarks against dense exact diagonalisation, **not** agreement with the paper. The nominal N=1 baseline differs from the 2015 numerical archive by 0.09466 RMS. A [retrospective replay](https://github.com/uwarring82/clos-prl-2016-sandbox/pull/2) matches the 201 points with a finite oscillator at cutoff 10 and inferred settings. The original invocation remains unidentified.
-- Solver benchmarks use dense exact diagonalisation as their reference. The Fig. 2 archive replay compares against historical numerics. Neither establishes agreement with measured populations.
-- The anchor data below come from Clos et al., Phys. Rev. Lett. 117, 170401 (2016), DOI 10.1103/PhysRevLett.117.170401, and the group's 2014-2016 work. Cite the paper, not this repository, for them.
-- Not included: the original measured Fig. 3 data files, the group's raw measurement archive, and any unpublished material.
-
-## Anchor data (numerics/params/ref/)
-| File | Year | Figure | Kind | Source |
-|---|---|---|---|---|
-| 1ion_wz0_exp.dat | 2014-15 | Fig. 2, N=1, wz=0 | measured (time [inferred: Rabi periods], sigma_z, error) | experiment of the PRL (group data) |
-| 1ion_wz0_num_nc20.dat | 2015 | Fig. 2, N=1, wz=0 | numerical (time, sigma_z), filename says nc=20, see replay above | group numerics of 2015 |
-| old_1ion_nums.txt | 2015-16 | Earlier sweep including the transient, N=1 | numerical (wz, mean, fluctuation) | group numerics of 2015/16 |
-| old_2ion_nums.txt | 2015-16 | same, N=2 | numerical | group numerics of 2015/16 |
-| old_3ion_nums.txt | 2015-16 | same, N=3 | numerical | group numerics of 2015/16 |
-Columns of the old_* files are omega_z (MHz), mean mu, fluctuation delta, as read by numerics/stats_clos.py. The numbers are used as reference values only.
-
-## Licences
-- Code: MIT, see [LICENSE](LICENSE).
-- Text, figures and the anchor data files: CC BY 4.0, see [LICENSE-text](LICENSE-text). The underlying publication retains its own terms. See [the reference-line provenance](explorer/FIGURE.md) for the scope of the digitized comparison.
+Cite [the paper](CITATION.cff) for the underlying work and identify the note and revision when citing a sandbox calculation. [MIT](LICENSE) covers code and [CC BY 4.0](LICENSE-text) covers project text and figures. For the anchor data the author offers CC BY 4.0 subject to [confirmation where rights holders differ](PROVENANCE.md). The publication retains its own terms.

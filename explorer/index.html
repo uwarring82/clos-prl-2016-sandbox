@@ -1046,16 +1046,17 @@ function error(text) {
   $('alert').hidden=!text;
   $('alert').textContent=text||'';
 }
+const reducedThree=()=>c.N===3 && c.nc<11;
 function warning(){
-  if(c.N===3 && c.nc<11)return 'Qualitative · Reduced cutoff. Full-trace convergence is unverified. Weak pairs and currents can change.';
+  if(reducedThree())return `Qualitative · Cutoff ${c.nc} vs 11 in Table II. Weak links and currents can change. Full-trace convergence is unverified.`;
   if(c.N===3)return 'Full-trace convergence is unverified. Check weak pairs and currents at higher cutoffs.';
   if(run.retained<.999)return 'Less than 99.9% of the initial weight is retained. Check sensitivity to the cutoff.';
   return '';
 }
 const checks=()=>c.N===3 && run.preset?highCheck:{};
 function prepared() {
-  $('configText').textContent=`${run.preset?'Nominal preset':run.batch?'Batch model':'Custom model'}  ·  Ω/2π ${nice(c.drive)}\u00a0MHz  ·  ωz/2π ${nice(c.det)}\u00a0MHz  ·  cutoff ${c.nc}`;
-  $('cutoff').textContent=`${2*(c.nc+1)**c.N} states  ·  ${fnum(100*run.retained,5)}% initial weight retained${c.N===3 && c.nc<11?'  ·  Reduced cutoff (paper 11)':''}`;
+  $('configText').textContent=`${run.preset?'Nominal preset':run.batch?'Batch model':'Custom model'}  ·  Ω/2π ${nice(c.drive)}\u00a0MHz  ·  ωz/2π ${nice(c.det)}\u00a0MHz`;
+  $('cutoff').textContent=`${2*(c.nc+1)**c.N} states  ·  ${fnum(100*run.retained,5)}% initial weight retained`;
   $('cutoffWarning').textContent=warning();
   $('cutoffWarning').hidden=!warning();
   $('seek').max=c.steps-1;
@@ -1149,7 +1150,12 @@ function currentPositions() {
 }
 function drawGraph(f) {
   const z=run.trace?.[idx], center=[300,150];
-  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" font-family="Arial, sans-serif">
+  // Keep the model scope attached to the network in screenshots and SVG downloads.
+  const scope=`Simulation only · N = ${c.N} · cutoff ${c.nc}${reducedThree()?' · Qualitative':''}`;
+  const scopeWidth=reducedThree()?480:360;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -42 600 382" font-family="Arial, sans-serif">
+  <rect x="${300-scopeWidth/2}" y="-37" width="${scopeWidth}" height="34" rx="8" fill="#091f29"/>
+  ${glyph(300,-13,scope,21,reducedThree()?'#ffd69b':'#9ae8df','id="networkScope" font-weight="600"')}
   <g fill="none" stroke="#6996a3" opacity=".21"><ellipse cx="300" cy="150" rx="211" ry="113" stroke-dasharray="3 8"/>
   <circle cx="300" cy="150" r="95" stroke-dasharray="1 7" stroke-width="2"/><circle cx="300" cy="150" r="75"/></g>`;
   let nodes='';
@@ -1206,7 +1212,7 @@ function drawGraph(f) {
   if(Number.isFinite(z)) s+=`<circle cx="300" cy="150" r="46" stroke="#f1ca82" fill="none" stroke-width="5" pathLength="100" stroke-dasharray="${clamp(50*(z+1),0,100)} 100" transform="rotate(-90 300 150)"/>`;
   s+=glyph(300,143,'SPIN',14,'#bbd5dc','letter-spacing="1.6"')+glyph(300,168,signed(z,3),19,'white','font-family="monospace"')+widthKey()+'</svg>';
   $('graph').innerHTML=s;
-  $('graph').setAttribute('aria-label',(currents?'Signed transition currents':entangled?'Pairwise logarithmic negativity':'Pair correlations')+' at '+fnum(period(idx),3)+' periods. Central ring shows spin-up probability. Numerical values follow.');
+  $('graph').setAttribute('aria-label',scope+'. '+(currents?'Signed transition currents':entangled?'Pairwise logarithmic negativity':'Pair correlations')+' at '+fnum(period(idx),3)+' periods. Central ring shows spin-up probability. Numerical values follow.');
 }
 function key(color,label){return `<span><i style="--key:${color}"></i>${label}</span>`;}
 function statistics(f) {
@@ -1584,14 +1590,14 @@ $('svg').onclick=()=>{
   meta.textContent=JSON.stringify({...context(),view:label,residual:diff});
   const details=[
     `${label}  ·  ${fnum(period(idx))} τS  ·  ${conventions().frame}`,
-    `Model  ·  cutoff ${c.nc}  ·  ${fnum(100*run.retained,5)}% retained  ·  Model − ED ${signed(diff,5)}`,
+    `${fnum(100*run.retained,5)}% initial weight retained  ·  Model − ED ${signed(diff,5)}`,
     currents?'Each box groups flips by the occupations changed.': 'Dashed links are unresolved at the display threshold.',
     warning(),
     check?`Cutoff 11 spot check  ·  joint LN ${neg(check.joint)}  ·  spin–M2 LN ${neg(check.mode2,5)}`:''
   ].filter(Boolean);
-  const height=350+details.length*22;
-  svg.setAttribute('viewBox',`0 0 600 ${height}`);
-  svg.insertAdjacentHTML('afterbegin',`<rect width="600" height="${height}" fill="#0e2732"/>`);
+  const top=svg.viewBox.baseVal.y, height=350+details.length*22-top;
+  svg.setAttribute('viewBox',`0 ${top} 600 ${height}`);
+  svg.insertAdjacentHTML('afterbegin',`<rect y="${top}" width="600" height="${height}" fill="#0e2732"/>`);
   svg.insertAdjacentHTML('beforeend',details.map((row,i)=>glyph(300,356+i*22,row.replaceAll('<','&lt;'),row===warning()?11:14,
     row===warning()?'#ffd69b':'#d3e4e6')).join(''));
   svg.prepend(meta);

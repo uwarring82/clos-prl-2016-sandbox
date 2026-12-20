@@ -463,3 +463,42 @@ exact timestamp digests. The original private patterns were unavailable.
 differs from the committed file, then renders every note under `notes/` to HTML
 and deploys to GitHub Pages. Notes link to code and data at the exact commit the
 site was built from. The rendering changes no note, manifest or timestamp file.
+
+## Reading guide and site maintenance · 20 December 2026
+
+OpenAI Codex prepared the [reading guide](notes/INDEX.md), README, site
+and explorer presentation changes for human review. Research summaries
+use the linked notes. The solver section cites separate Git snapshots
+at `fdd68bb4abc2` and `ebf3b27fd5e5`. Those calculations remain outside
+the main-branch benchmark. The short runtime examples on the README
+were timed at `ea03359` on Linux x86-64, Python 3.12.16, NumPy 2.3.5,
+SciPy 1.17.0, with one BLAS thread, including interpreter startup.
+
+The [builder](tools/build_pages.py) uses the [Fig. 2 record](results/fig2_archive/2026-12-18.json)
+and [replay functions](experiments/fig2_archive.py) to draw the archived
+points, nominal solver and inferred finite calculation. The chart reports
+the archived RMS values. The build rechecks the nominal RMS and all
+201 replay samples. The dots are the archived numerical values. Both lines use the same time grid.
+No measurements enter the plot. A full Git clone with NumPy, SciPy
+and Python-Markdown is sufficient to build the site offline. Typesetting
+equations in the browser uses MathJax from jsDelivr.
+
+```sh
+work=$(mktemp -d)
+python -I tools/build_pages.py "$work/site"
+python -I tools/check_pages.py "$work/site"
+```
+
+The [site check](tools/check_pages.py) runs in the existing explorer job.
+The [interface](explorer/app.js) and its SVG export now label the simulated
+network, ion count, active cutoff and reduced three-ion truncation.
+[UI checks](explorer/check_ui.py) cover these labels. Solver code,
+preset values, dated notes and receipts are unchanged. The earlier
+explorer manifest includes the previous README and interface. Verify
+it at [f7907ad](https://github.com/uwarring82/clos-prl-2016-sandbox/tree/f7907adad74d)
+using the [worktree instructions](notes/INDEX.md#verification).
+
+The scanner allowlist records the public Pages host, the existing
+MathJax source and a public branch reference. Changed files were
+checked with local supplemental patterns. The original private pattern
+file was unavailable.
