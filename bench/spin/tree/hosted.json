@@ -1,0 +1,35 @@
+{
+ "primary_and_diagnostics": {
+  "repository": "uwarring82/clos-prl-2016-sandbox",
+  "commit": "e4e6106b3d72",
+  "workflow": ".github/workflows/tests.yml",
+  "run_id": 50539471208,
+  "job_id": 155943783901,
+  "artifact_id": 17332651484,
+  "artifact_created": "2026-12-19T21:57:28Z",
+  "artifact_sha256": "bde2d0b19e89a272a254ebaf0ceff943e0d1b707e78b24a0cd411958b3a207b8",
+  "output_sha256": {
+   "bench/spin/tree/runs3/n3_zero_primary_64_14-17-15_2.json": "2e4c0a94ee4f7acb9912558c3df774701c3d3dd563bc69695be263a9b43761b1",
+   "bench/spin/tree/diagnostics3/n3_zero_frequency_64_14-17-15_2.json": "3a9b345654efe2c7525a5951aba8dc83d486ce12a6afa782d31632e08b150354",
+   "bench/spin/tree/diagnostics3/n3_zero_primary_64_12-15-13_2.json": "e50ebce391c1ff03cc1bd1e560e079a287a02588b16a8dbd8f70d629f12c6ddf",
+   "bench/spin/tree/diagnostics3/n3_zero_primary_64_14-17-15_1.json": "881bb607bc25c2e44b652acb67bef7d4e95bac908e30d4d8da5bf71c8bb81a0f",
+   "bench/spin/tree/report3.json": "611f2205955ef24c39ca45524f632305664a5e08ee2aaf600ec2e26df8f7cf59",
+   "bench/spin/tree/terminal3_zero.json": "113289c9f9097168a3162f0ff172e9e88b90474280fe23d1ac7393a54cc486e6"
+  }
+ },
+ "same_host_pair": {
+  "repository": "uwarring82/clos-prl-2016-sandbox",
+  "commit": "7f3f5f8af4be",
+  "workflow": ".github/workflows/tests.yml",
+  "run_id": 50542309563,
+  "job_id": 155952680136,
+  "artifact_id": 17332807616,
+  "artifact_created": "2026-12-19T22:05:53Z",
+  "artifact_sha256": "39931c35f72dfd5b81a2d1c3122c7c544a7f25d97e0f36317a799a65bf983eed",
+  "output_sha256": {
+   "bench/spin/tree/replay3/n3_zero_primary_48_14-17-15_2.json": "6b38314e107e8ce8ffd65682bc3bdb62134f7cfdf95ef735f760a909060e52e4",
+   "bench/spin/tree/replay3/n3_zero_primary_64_14-17-15_2.json": "21c1d97cb51df53e1385d5765e0f052822428dde857d8fb140c94a477198e4d0",
+   "bench/spin/tree/replay3/summary.json": "fc348d28651dee5b2aa07bd87603e5952cfcbe1e5629ab60297e78c017b4f684"
+  }
+ }
+}

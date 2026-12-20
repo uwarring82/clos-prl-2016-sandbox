@@ -1,0 +1,61 @@
+{
+ "description": "max |<sz>_mapped - <sz>_lab| over 131 samples, 0-13 bare periods",
+ "rows": [
+  {
+   "N": 1,
+   "cutoff": 60,
+   "detuning_MHz": 0.0,
+   "sign": 1,
+   "max_abs_difference": 8.844869281432466e-13
+  },
+  {
+   "N": 1,
+   "cutoff": 60,
+   "detuning_MHz": 0.0,
+   "sign": -1,
+   "max_abs_difference": 8.844869281432466e-13
+  },
+  {
+   "N": 1,
+   "cutoff": 60,
+   "detuning_MHz": 0.5,
+   "sign": 1,
+   "max_abs_difference": 7.526201883933936e-13
+  },
+  {
+   "N": 1,
+   "cutoff": 60,
+   "detuning_MHz": 0.5,
+   "sign": -1,
+   "max_abs_difference": 7.526201883933936e-13
+  },
+  {
+   "N": 1,
+   "cutoff": 60,
+   "detuning_MHz": -0.5,
+   "sign": 1,
+   "max_abs_difference": 1.0350609258580334e-12
+  },
+  {
+   "N": 1,
+   "cutoff": 60,
+   "detuning_MHz": -0.5,
+   "sign": -1,
+   "max_abs_difference": 1.0350609258580334e-12
+  },
+  {
+   "N": 2,
+   "cutoff": 22,
+   "detuning_MHz": 0.0,
+   "sign": 1,
+   "max_abs_difference": 1.4255799773155164e-06
+  },
+  {
+   "N": 2,
+   "cutoff": 22,
+   "detuning_MHz": 0.0,
+   "sign": -1,
+   "max_abs_difference": 1.4255799766493826e-06
+  }
+ ]
+}

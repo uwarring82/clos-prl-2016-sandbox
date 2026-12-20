@@ -74,9 +74,11 @@
 </section>
 
 <section aria-labelledby="solvers">
-  <div class="heading"><h2 id="solvers">Solver benchmarks</h2><a href="notes/INDEX.html#solver-studies">Methods and branch records →</a></div>
-  <p><strong>On main.</strong> The <a href="$blob/bench/results.md">small-system benchmarks</a> compare matrix-free propagation with dense exact diagonalisation (ED).</p>
-  <p><strong>Separate branches under review.</strong> The Julia tree calculation passes for one and two ions. At three ions it meets the ED accuracy target but misses rank and time-step refinement limits. In separate four- and five-ion matrix-product state calculations, raising the bond cap from 64 to 96 changes the spin traces by more than 0.001 at late times.</p>
+  <div class="heading"><h2 id="solvers">Solver benchmarks</h2><a href="notes/INDEX.html#solver-studies">Methods and records →</a></div>
+  <p>The <a href="$blob/bench/results.md">small-system benchmarks</a> compare matrix-free propagation with dense exact diagonalisation (ED).</p>
+  <p><strong>Three ions.</strong> At resonance the <a href="notes/2026-12-19-spin-multi.html">Julia tree calculation</a> meets its ED target (0.002558 against 0.003). Rank and time-step changes exceed the 0.001 limit.</p>
+  <p><strong>Four and five ions.</strong> Raising the matrix-product state bond cap from 64 to 96 changes each spin trace by more than 0.001. The <a href="$blob/bench/methods/CAP96.md">two runs at 96</a> differ by at most 0.000088 and 0.000170. One pair per ion count cannot establish a noise floor.</p>
+  <p>At 6.7 periods, <a href="notes/2026-12-19-phases.html">16 fresh phase trajectories</a> reduce the five-ion discrepancy from +0.03843 to +0.01349. Both estimates could still share a bias. <a href="notes/2026-12-19-ed-mps.html">Timing comparison →</a></p>
 </section>
 
 <section id="archive" aria-labelledby="lab-notes">

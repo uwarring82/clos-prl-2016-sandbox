@@ -502,3 +502,288 @@ The scanner allowlist records the public Pages host, the existing
 MathJax source and a public branch reference. Changed files were
 checked with local supplemental patterns. The original private pattern
 file was unavailable.
+
+## Solver benchmarks beyond three ions · 19 December 2026
+
+Claude (Anthropic) wrote the initial `bench/methods/` files (propagators, runs, report, cost
+model, tests) and `notes/2026-12-19-methods.md` at the author's request, on
+branch `bench/methods` from `ea03359`. The propagators use the pinned
+projected displacement from `numerics/clos_ed.py`; the pinned solver and all
+earlier notes are unchanged. The original top-level files in `bench/methods/results/` contain single
+runs on a two-core cloud machine. The note carries no DFN timestamp.
+
+## Purified MPS and spectator sampling · 19 December 2026
+
+OpenAI Codex prepared the [independent analysis](notes/2026-12-19-mps.md)
+for human review on `study/purified-mps` from PR #20 at `1b385f00dab8`.
+Commit `2c476a079be4` corrects the spectator standard errors and spectral
+bounds for negative detunings. The analysis and numerical records are
+in `e16eb768e728`. The original simulations, their reported standard
+errors, the earlier note and the pinned dense solver are preserved.
+See the note for test conditions, timings and limits of inference.
+
+DFN granted the [request](notes/timestamps/2026-12-19-mps.tsq) at
+**2026-12-19 15:09:34 UTC**. The [signed receipt](notes/timestamps/2026-12-19-mps.tsr)
+and the note can be checked with `python -I tools/verify_notes.py 2026-12-19-mps`
+at the revision that introduced the note. The verification covers the
+request nonce, note digest and all 42 file hashes. It establishes
+existence by issuance. The two diagnostic times were selected post hoc.
+The [verification limitations](#dfn-timestamp) apply.
+
+A one-time, read-only Actions job submitted the fixed timestamp request.
+The permanent workflow verifies the receipt offline and runs the solver
+and audit tests. The scanner allowlist adds the two exact timestamp
+paths and their digests, plus the author's existing Pages host in the
+README. The changed files were screened using supplementary
+local patterns because the private scanner configuration was unavailable.
+New code is MIT. New text, figures and numerical results are CC BY 4.0.
+
+## MPS convergence follow-up and archived review · 19 December 2026
+
+Claude (Anthropic) ran `bench/methods/run_mps.py` unchanged from `e40ae08`
+at caps 48 and 64 (one and two substeps) and cap 40 (two substeps), plus two
+small-box settings, and wrote `bench/methods/mps_convergence.py` and
+`notes/2026-12-19-mps-convergence.md` at the author's request. The folder
+`review/2026-12-19-independent/` archives the independent review of
+`concept/spin-mode-network` at `7309e8d`: the review text exported from
+Claude Docs and the scripts and outputs behind it, with repository-relative
+paths. No earlier note, record or timestamp changes.
+
+### Convergence timestamp
+
+OpenAI Codex checked all 68 manifest entries and reproduced the archived
+`convergence.json` byte for byte from the saved runs. The [note](notes/2026-12-19-mps-convergence.md)
+is unchanged from `11aa654d20bf`. Its statement about the absence of a DFN
+request describes the initial commit.
+
+DFN granted the [request](notes/timestamps/2026-12-19-mps-convergence.tsq)
+at **2026-12-19 18:50:04 UTC**. The [signed receipt](notes/timestamps/2026-12-19-mps-convergence.tsr)
+establishes the existence of the note digest by that time. The
+[verification limits](#dfn-timestamp) apply. The following commands verify
+the nonce, signature, note digest and 68 files at the receipt revision
+from a checkout with full history.
+
+```sh
+set -eu
+stem=2026-12-19-mps-convergence
+rev=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
+test -n "$rev"
+dir=$(mktemp -d)
+git worktree add --detach "$dir" "$rev"
+python -I "$dir/tools/verify_notes.py" "$stem"
+git worktree remove "$dir"
+```
+
+A one-time job sent only the fixed timestamp query. CI now verifies the
+receipt offline and checks that the rendered note links to the revision
+adding the receipt. The scanner records the exact request and response
+digests and recognizes the note and timestamp paths as public filenames.
+The scan used supplementary patterns because the original private file
+was unavailable. The two existing matches on the MathJax script URL in
+`tools/build_pages.py` were reviewed against the parent. The URL and
+domain rules are unchanged.
+
+## Plan for alternative spin-dynamics methods · 19 December 2026
+
+Claude (Anthropic) wrote `notes/2026-12-19-spin-benchmark-plan.md` and
+`bench/spin/mapping_check.py` at the author's request, on branch
+`plan/spin-benchmarks` from `bcc02d3`. The check compares the pinned dense
+solver with an independently built spin–boson form; no benchmark of the
+proposed methods has been run.
+
+### Spin benchmark protocol freeze
+
+OpenAI Codex revised the draft at `fa10b22799c1` for the author's full
+one-ion comparison and Julia choice. The [frozen protocol](notes/2026-12-19-spin-benchmark-plan.md)
+at `5005cc0e958b` adopts the suggested ±0.700 MHz for one and two ions.
+The archived ±0.500 MHz check remains unchanged. Only the module
+docstring of the mapping script changed to distinguish bath parity from
+the sign of detuning. The executable syntax tree was checked against
+the draft. No candidate benchmark or new reference simulation was run
+for this revision.
+
+The protocol specifies a 0.003 accuracy target. The last MPS cap
+increment informs investigation of the reference. It cannot raise
+the accuracy target. The measured and retrospective residuals are
+reported separately. The complete native time grids were checked
+before the freeze. The nominal predictions at ±0.700 MHz remain to be
+computed.
+
+DFN granted the [request](notes/timestamps/2026-12-19-spin-benchmark-plan.tsq)
+at **2026-12-19 19:11:05 UTC**. The [signed receipt](notes/timestamps/2026-12-19-spin-benchmark-plan.tsr)
+establishes existence of the plan digest by issuance. It cannot certify
+the order of execution elsewhere. The [verification limits](#dfn-timestamp)
+apply. To verify the receipt, nonce, plan digest and all 19 input hashes,
+use a checkout with full history.
+
+```sh
+set -eu
+stem=2026-12-19-spin-benchmark-plan
+rev=$(git log --diff-filter=A -1 --format=%H -- "notes/timestamps/$stem.tsr")
+test -n "$rev"
+dir=$(mktemp -d)
+git worktree add --detach "$dir" "$rev"
+python -I "$dir/tools/verify_notes.py" "$stem"
+git worktree remove "$dir"
+```
+
+A one-time job sent the fixed timestamp query. CI checks the receipt
+offline and verifies the link in the rendered plan. The scan allowlist
+records the two timestamp digests, the plan and timestamp path stems,
+and the two package documentation hosts. The original private patterns
+were unavailable, so the scan used supplementary local patterns.
+
+## One-ion method benchmarks · 19 December 2026
+
+OpenAI Codex executed the [frozen protocol](notes/2026-12-19-spin-benchmark-plan.md)
+on a shared cloud host and prepared the [stage-0 report](notes/2026-12-19-spin-one.md)
+for human review. See the [reproduction guide](bench/spin/README.md).
+The underlying records are in `8fcb7ead14c0` (NIBA and reference controls),
+`4e595d9bfe12` (Julia tree and common scores) and `9b390df25a8f`
+(OQuPy, partial records, resource stops and diagnostics). The method-specific
+settings were written locally before each candidate evaluation. The
+short-window OQuPy diagnostics and higher-memory retries followed the
+initial resource stops. Only local compute was used for the numerical
+results. Repository automation checks the records and the rendered links.
+
+DFN granted the [request](notes/timestamps/2026-12-19-spin-one.tsq) at
+**2026-12-19 19:49:05 UTC**. The [receipt](notes/timestamps/2026-12-19-spin-one.tsr)
+and 91 hashes can be verified at the receipt revision using
+`python -I tools/verify_notes.py 2026-12-19-spin-one`. Only the fixed query
+was submitted. The [verification limits](#dfn-timestamp) apply.
+
+The scanner reads Julia files as text. It recognizes package identifiers
+and tree hashes only on matching metadata lines in two byte-pinned
+Julia package files. The added exceptions also cover the public method
+reference host, relative protocol path, a matrix product expression
+and exact timestamp paths and digests. The changed files were screened
+with supplementary patterns because the original private patterns were
+unavailable. The original software dependencies retain their own licences.
+New code is MIT. The new notes, plots and derived data use CC BY 4.0.
+
+## MPS at cap 96 · 19 December 2026
+
+OpenAI Codex ran the unchanged purified-MPS solver locally on a shared
+cloud host for four and five ions at cap 96, and replayed the two
+archived cap-64 conditions as a software and host control. The
+[reference note](notes/2026-12-19-mps-96.md) covers the data and analysis
+at `96f0dce0fbc5`. The two archived cap-64 trajectories remain unchanged.
+DFN granted the [fixed query](notes/timestamps/2026-12-19-mps-96.tsq)
+at **2026-12-19 20:38:38 UTC**. The
+[receipt](notes/timestamps/2026-12-19-mps-96.tsr) and 20 file hashes can
+be checked at the receipt revision with
+`python -I tools/verify_notes.py 2026-12-19-mps-96`. The
+[verification limits](#dfn-timestamp) apply. The screening used
+supplementary local patterns and pinned the timestamp files by digest.
+New code is MIT. Derived data, plots and notes use CC BY 4.0.
+
+## Two- and three-ion Julia checks · 19 December 2026
+
+OpenAI Codex prepared the [branching test](notes/2026-12-19-spin-multi.md)
+and [audit](bench/spin/tree/audit_multi.py) for human review.
+The two-ion sweep and three-ion ranks through 48 ran on the local
+shared host. That host became unavailable during the last primary rank.
+The authorized [restart](bench/spin/tree/resumption.md) used the same
+solver and pinned environment at `e4e6106b3d72`.
+A [paired replay](bench/spin/tree/replay3.md) at `7f3f5f8af4be`
+checked the effect of replacing the host. The two GitHub Actions jobs
+had read-only repository access. Their [archived digests](bench/spin/tree/hosted.json)
+and the raw numerical records are permanent inputs to the audit.
+The one-time benchmark steps have been removed from the current workflow.
+The ordinary test jobs check the archived results without rerunning Julia.
+
+The lab note covers the records at `3ac282ede117`. DFN granted the
+[fixed request](notes/timestamps/2026-12-19-spin-multi.tsq) at
+**2026-12-19 22:08:11 UTC**. The [receipt](notes/timestamps/2026-12-19-spin-multi.tsr)
+and 108 hashes can be checked at the receipt revision with
+`python -I tools/verify_notes.py 2026-12-19-spin-multi`.
+The [verification limits](#dfn-timestamp) apply. The private screening
+patterns from the original author were unavailable. Screening used
+supplementary local patterns and literal exceptions for the public
+trajectory paths, plus path and digest pins for the timestamp files.
+New code is MIT. Derived data, figures and notes use CC BY 4.0.
+
+## MPS at bond cap 96 · 19 December 2026
+
+Claude (Anthropic) ran `bench/methods/run_mps.py` unchanged from `bcc02d3`
+at cap 96 with two substeps for four and five ions, and wrote
+`bench/methods/mps_cap96.py` and `notes/2026-12-19-mps-cap96.md` at the
+author's request. No earlier note, record or timestamp changes.
+
+### Cap-96 timestamp
+
+OpenAI Codex verified the 19 SHA-256 entries in the [original note](notes/2026-12-19-mps-cap96.md)
+at `030e3c2cb7ad` and reproduced `cap96.json` byte for byte from the saved runs.
+The note remains byte-identical. Its statement about the absence of a DFN
+request describes the initial revision.
+
+A [one-time job](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50537062134/job/155936242424)
+with no repository permissions submitted the fixed [request](notes/timestamps/2026-12-19-mps-cap96.tsq).
+DFN issued the [receipt](notes/timestamps/2026-12-19-mps-cap96.tsr) at
+**2026-12-19 20:39:38 UTC**. The [verification limits](#dfn-timestamp) apply.
+Use the [convergence verification commands](#convergence-timestamp) with
+`stem=2026-12-19-mps-cap96` to check the nonce, signature, note and
+manifest at the receipt revision. CI repeats this offline and checks the
+rendered link. The scanner records the exact request and receipt hashes.
+The private pattern file was unavailable, so the public scan used
+supplementary local patterns.
+
+The [trajectory audit design](bench/methods/phase_protocol.md) records
+the diagnostics before analysis of the recovered columns or propagation
+of the second five-ion ensemble. The archived gaps were already known.
+The cap-96 receipt covers the original note and its manifest only.
+
+## Whole-trajectory phase audit · 19 December 2026
+
+OpenAI Codex recovered the original 80 phase trajectories from the
+archived inputs, ran 16 new five-ion trajectories and analyzed them
+under the [design](bench/methods/phase_protocol.md) at `077b0b046664`.
+The [audit](notes/2026-12-19-phases.md) at `9887bf8587a9` describes
+the numerical method, simulation limits, uncertainties, run environment
+and replay commands. It qualifies the interpretation of the original
+cap-96 note without modifying it. Code is MIT. Text, figure and
+simulation records are CC BY 4.0.
+
+### Trajectory audit timestamp
+
+A [one-time job](https://github.com/uwarring82/clos-prl-2016-sandbox/actions/runs/50537762084/job/155938419077)
+with no repository permissions submitted the fixed [request](notes/timestamps/2026-12-19-phases.tsq).
+DFN issued the [receipt](notes/timestamps/2026-12-19-phases.tsr)
+at **2026-12-19 20:46:40 UTC**. The [verification limits](#dfn-timestamp)
+apply. Use the [convergence verification commands](#convergence-timestamp)
+with `stem=2026-12-19-phases` to check the nonce, signature, note and
+21 hashes at the receipt revision. The audit timestamp covers the
+completed study. The design has a separate earlier Git revision.
+
+CI verifies the receipt offline, checks the rendered verification link
+and tests the archived sampling statistics without repeating the large
+propagations. The scanner records the exact request and receipt hashes
+and the public link to the frozen benchmark plan. The public scan used
+supplementary local patterns because the original private configuration
+was unavailable.
+
+## Dense ED and purified MPS timings · 19 December 2026
+
+OpenAI Codex prepared the [comparison and handoff](notes/2026-12-19-ed-mps.md)
+for human review. The solver revision was `e40ae085d8c8`. The [single-run
+records](bench/methods/results/ed_mps.jsonl) and the [replay
+script](bench/methods/compare_ed_mps.py) are in `41057e792d9e`. Peak RSS
+includes the Linux process. These are contemporary timings. The historical
+MATLAB runtime remains unknown.
+
+A one-time job sent a fixed [digest request](notes/timestamps/2026-12-19-ed-mps.tsq)
+to DFN, which granted the [receipt](notes/timestamps/2026-12-19-ed-mps.tsr)
+at **2026-12-19 18:44:55 UTC**. The permanent workflow verifies the
+receipt offline at the revision introducing the note. Run
+`python -I tools/verify_notes.py 2026-12-19-ed-mps` there to check the
+nonce, note digest and 14 file hashes. The [verification limits](#dfn-timestamp)
+apply. The scanner allowlist adds only these two timestamp paths with
+their exact digests. The changed files were screened with supplementary
+local patterns because the original private configuration was unavailable.
+New code is MIT. New text and timing records are CC BY 4.0.
+
+## Solver integration and pre-release · 20 December 2026
+
+OpenAI Codex prepared the combined tree and documentation for human review at the maintainer’s request. It preserves the histories of `ebf3b27fd5e5`, `fdd68bb4abc2` and `65adb077c4e9` alongside the site work at `1110adac61c2`. The [amendment](bench/methods/CAP96.md) records the only two colliding result paths. The original signed notes, timestamp requests, replies and numerical outputs are unchanged. The two phase-study consumers now use the relocated copies. The new comparison script and test check the inputs and document the trace differences. The comparison itself is retrospective and has no separate DFN receipt.
+
+All 402 entries in the nine incoming DFN manifests were verified in the trees that first added the receipts. They represent 288 distinct path and digest pairs over 286 paths. CI checks the solver records and receipt revisions. The site uses the receipt commit for verification and for links from stamped notes into the benchmark directory. The [handoff](HANDOFF.md) and [release notes](RELEASE.md) list outstanding limitations. The citation metadata omits the placeholder software DOI and retains the article DOI. Schema validation used cffconvert. The local publication scan used supplementary patterns because the maintainer’s private pattern file was unavailable.

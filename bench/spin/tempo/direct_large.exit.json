@@ -1,0 +1,7 @@
+{
+  "record": "direct_large.json",
+  "exit_code": 137,
+  "shell_message": "Killed",
+  "last_saved_step": 60,
+  "interpretation": "The child was killed during the higher-memory retry. The shell did not identify a cause. Wall time, rank and RSS in the record describe its last checkpoint only."
+}

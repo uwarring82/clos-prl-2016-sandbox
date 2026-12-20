@@ -1,0 +1,78 @@
+{
+ "N": 3,
+ "rows": 7,
+ "diagnostics": {
+  "n3_zero_primary_10_14-17-15_2": {
+   "max_abs": 0.1362998836628814,
+   "rms": 0.04887724322249022,
+   "peak_x": 12.0
+  },
+  "n3_zero_primary_16_14-17-15_2": {
+   "max_abs": 0.03889763154293666,
+   "rms": 0.011015440576870627,
+   "peak_x": 12.5
+  },
+  "n3_zero_primary_24_14-17-15_2": {
+   "max_abs": 0.02655258546726922,
+   "rms": 0.007017050334565353,
+   "peak_x": 12.5
+  },
+  "n3_zero_primary_32_14-17-15_2": {
+   "max_abs": 0.016356205018885683,
+   "rms": 0.003856165064579258,
+   "peak_x": 12.3
+  },
+  "n3_zero_primary_40_14-17-15_2": {
+   "max_abs": 0.004920182630927222,
+   "rms": 0.001620153121720589,
+   "peak_x": 9.6
+  },
+  "n3_zero_primary_48_14-17-15_2": {
+   "max_abs": 0.005521090175260146,
+   "rms": 0.0012121709759933702,
+   "peak_x": 10.7
+  },
+  "n3_zero_primary_64_14-17-15_2": {
+   "max_abs": 0.0025583135262349233,
+   "rms": 0.0005510525358776412,
+   "peak_x": 10.7
+  }
+ },
+ "settings": {
+  "zero": {
+   "id": "n3_zero_primary_64_14-17-15_2",
+   "vs_ed": {
+    "max_abs": 0.0025583135262349233,
+    "rms": 0.0005510525358776412,
+    "peak_x": 10.7
+   },
+   "comparisons": {
+    "cap": {
+     "id": "n3_zero_primary_48_14-17-15_2",
+     "max_abs": 0.0030628763640419554,
+     "rms": 0.0009533629452897869,
+     "peak_x": 11.1
+    }
+   },
+   "initial_caps": [
+    10,
+    16,
+    24,
+    32,
+    40,
+    48,
+    64
+   ],
+   "missing_initial_caps": [],
+   "alternate_topology": {
+    "status": "missing"
+   },
+   "status": "incomplete"
+  }
+ },
+ "topology": "degree-three junction",
+ "peak_MiB": 2136.58203125,
+ "max_norm2_drift": 1.4765966227514582e-13,
+ "max_isometry_error": 1.5543122344752192e-15,
+ "passed": false
+}

@@ -1,0 +1,8 @@
+## Trajectory audit design
+
+Before inspecting any full-trajectory resampling result, fix the following descriptive checks. The archived means and errors, peak and cap changes are already known. This is a post-hoc diagnostic.
+
+* Reconstruct all four- and five-ion columns of the original full typicality ensemble (seed 7, base 30, R = 64 or 16). Match each archived mean and marginal standard error within 1e-10. Run a second five-ion ensemble with seed 8, R = 16, unchanged grid and cutoffs. Keep results separate.
+* Use cap 96 minus random phases at the same times. Omit the deterministic zero sample from trajectory-wide maxima, RMS and standardization. Use 6.7 periods for the signed five-ion comparison on the second ensemble. It was chosen from the first ensemble. Report the 5 through 13 period sample average and its across-column standard error.
+* Resample complete columns with replacement. Take 100,000 draws using NumPy PCG64 seeded by 20161219 + 100 times the ion count + phase seed. Center on the empirical trace and scale the mean fluctuations by sqrt(R/(R-1)) to match the estimated covariance of a sample mean. Compare observed max absolute and RMS deviations to their 95th percentiles and report empirical exceedance fractions. Also examine the maximum absolute deviation divided by pointwise SE, with both a fixed denominator and a denominator re-estimated on each bootstrap draw (ordinary bootstrap t without the variance correction).
+* These empirical distributions quantify phase sampling conditional on the observed columns. They cannot exclude a common numerical bias or certify MPS convergence. No test threshold or stage decision will be fitted to these diagnostics.
