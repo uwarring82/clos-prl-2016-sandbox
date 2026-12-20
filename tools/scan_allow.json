@@ -105,7 +105,9 @@
   "notes/timestamps/2026-12-19-spin-multi",
   "com/uwarring82/clos-prl-2016-sandbox/blob/5a9f6bdc8c2f038b2a45ffd9d073569a6a68f5c1/notes/2026-12-19-spin-benchmark-plan",
   "477b6aadbd8f0bca70804ffe90c3caae349a17d0",
-  "76592a15904bcccd23d6f929be44fe10e91f8bbb"
+  "76592a15904bcccd23d6f929be44fe10e91f8bbb",
+  "4ac6afad945c5f99bfb258ad780deb44cbd12970",
+  "0c870951c198e5659c6532b1fbcbec053d7f0161"
  ],
  "ipv4": [
   "127.0.0.1"
@@ -209,7 +211,13 @@
   "notes/timestamps/2026-12-20-mix-results.tsq": "98ca315286553a19eb1b848ddc850b6616eadee40f030052696c600e445a7035",
   "notes/timestamps/2026-12-20-mix-results.tsr": "355e0b585d75d5cc6858b7de7194a625d9abd0092e48e1f139741ce0bc726a8c",
   "notes/timestamps/2026-12-20-prep-plan.tsq": "767a84ab9a49424a42352b10bf1abff77b4fae7e1de2cd7b6fd6c623ef553701",
-  "notes/timestamps/2026-12-20-prep-plan.tsr": "9d82a04e368a6af702ba93ae6ea7d7732404119260ab37e8e52442e60be9c2c3"
+  "notes/timestamps/2026-12-20-prep-plan.tsr": "9d82a04e368a6af702ba93ae6ea7d7732404119260ab37e8e52442e60be9c2c3",
+  "notes/timestamps/2026-12-20-prep-lock.tsq": "222b1dd5d054426a66cf10127130d9e6ba84376476b9dde8fc064ef3bdc38fb9",
+  "notes/timestamps/2026-12-20-prep-lock.tsr": "fe2b028d6d948cf9370e092e25dbbf5fbe52b58b35ea5897ca79a4dbd18d024a",
+  "notes/timestamps/2026-12-20-prep-results.tsq": "41a07bba56719b59da15f42b3ba864a5d19a8938e31dedc7c3bb1e264f67b51b",
+  "notes/timestamps/2026-12-20-prep-results.tsr": "cbfbbdf26ec03a72898ddb2c1b6fe20aece626beb4da2d421e2a2cb185bbe47a",
+  "notes/timestamps/2026-12-20-prep-amend.tsq": "81ee26aaca31e457795c0725da72183b56bc223bec596c222511e3d8e7495f92",
+  "notes/timestamps/2026-12-20-prep-amend.tsr": "33a694feab229bac9fb2e89fee6d843ac10c4d0ffb0a3036b554d1c355386187"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"

@@ -2,6 +2,22 @@
 
 [Reading guide](notes/INDEX.md) · [Pre-release scope](RELEASE.md) · [18 December checkpoint](https://github.com/uwarring82/clos-prl-2016-sandbox/blob/1110adac61c2/HANDOFF.md)
 
+## Current decision · Five ions
+
+Read the [forecast amendment](notes/2026-12-20-prep-amend.md) alongside the [locked predictions](notes/2026-12-20-prep-lock.md) and [results](notes/2026-12-20-prep-results.md). The full model failed twice. With occupations varied at fixed Hamiltonian, the preparation term alone gave log-SD change RMSE 0.0152 at infinity and 0.1719 at 12 periods. The frozen gain correction worsened every scale arm. The between-count fit cannot distinguish all effects of ion count, preparation and bath energy.
+
+- **Retain the original G and mixed-dimension ranges** at all seven detunings. The SD centres remain conditional comparison values. Retire 0.06282 as the 12-period planning estimate. Do not infer a new absolute level from paired changes.
+- **Next test** the two stochastic mixed-overlap estimators in the [protocol](notes/2026-12-20-prep-plan.md) against full-support ED in a common finite box. Freeze seeds, independent batch counts, sample sizes, accuracy and interval-coverage criteria first. Check bias after inversion and vary the propagation basis separately. No new five-ion run has been made.
+- The [archived traces](results/fig4prep/five_check.json) are at zero detuning and 10 intervals per period. The seven settings use 0.20–1.60 MHz and 20 intervals per period. No mixed gain can be inferred from spin traces alone.
+
+```sh
+python -I tools/verify_notes.py 2026-12-20-prep-plan 2026-12-20-prep-lock 2026-12-20-prep-results 2026-12-20-prep-amend
+python -I experiments/fig4prep/test_forecast.py
+python -I experiments/fig4prep/test_thermal.py
+python -I experiments/fig4prep/audit.py
+python -I experiments/fig4prep/five_check.py
+```
+
 ## Integrated evidence
 
 The solver stack through `ebf3b27`, fresh-phase audit at `fdd68bb` and timing comparison at `65adb07` are included with their histories. Use the [cap-96 path amendment](bench/methods/CAP96.md) before replaying either run. The two sets of trace files differ, and both are retained. The [phase audit](notes/2026-12-19-phases.md) qualifies the initial five-ion typicality discrepancy. [Dense versus MPS timings](notes/2026-12-19-ed-mps.md) compare specific implementations at unequal accuracy.
@@ -38,7 +54,7 @@ python -I experiments/fig4fresh/independent.py
 python -I experiments/fig4fresh/verify_mixed.py results/fig4fresh/mixed.json
 ```
 
-All eight small mixed-overlap checks pass. Next freeze a larger **fixed-support** comparison for the raw overlap, preserving transitions between distinct prepared Fock states. Use a separate propagation basis and test changes to that basis before attributing a residual to sampling. At four ions the total-excitation cap of 16 is promising as initial support only. No dynamics with that projection have been validated. A finite-time return calculation alone cannot validate the infinite-time coordinate.
+All eight small mixed-overlap checks pass with explicit Fock columns. Omitting transitions between distinct prepared Fock states lost 20–35% of integrated purity on these supports. At four ions the total-excitation cap of 16 is promising as initial support only. No dynamics with that projection have been validated. A finite-time return calculation alone cannot validate the infinite-time coordinate.
 
 At one to three ions, refine the sampling rate for the nine six-period SDs that missed 1%. The high-dimension five-ion points remain open.
 

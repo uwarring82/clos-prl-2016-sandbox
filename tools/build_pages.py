@@ -175,6 +175,10 @@ def stamped_revision(stem):
 
 def record(note, rev):
     source = f'<a href="{GH}/blob/{SHA}/notes/{note.name}">Markdown source</a>'
+    if note.stem in {"2026-12-20-prep-plan", "2026-12-20-prep-results"}:
+        # Keep the new interpretation outside the signed Markdown.
+        source += (' · <a href="2026-12-20-prep-amend.html">Later amendment to the '
+                   'five-ion SD forecast</a>')
     if not rev:
         return f'<p class="meta">{source}</p>'
     command = ("python -I tools/verify_fig2_note.py" if note.stem == "2026-12-18-fig2-archive"

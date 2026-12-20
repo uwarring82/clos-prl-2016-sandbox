@@ -33,8 +33,15 @@ jobs:
           python -I experiments/fig4time/verify_fig4.py
           python -I tools/verify_notes.py 2026-12-20-fig4-return-plan 2026-12-20-fig4-return
           python -I tools/verify_notes.py 2026-12-20-mix-plan 2026-12-20-mix-lock 2026-12-20-mix-results
-          python -I tools/verify_notes.py 2026-12-20-prep-plan
+          python -I tools/verify_notes.py 2026-12-20-prep-plan 2026-12-20-prep-lock 2026-12-20-prep-results 2026-12-20-prep-amend
           python -I experiments/fig4prep/test_forecast.py
+          python -I experiments/fig4prep/test_thermal.py
+          python -I experiments/fig4prep/score.py score results/fig4prep/Q.json results/fig4prep/lock.json results/fig4prep/SD.json > "$RUNNER_TEMP/prep-score.json"
+          python -I experiments/fig4prep/audit.py > "$RUNNER_TEMP/prep-audit.json"
+          python -I experiments/fig4prep/five_check.py > "$RUNNER_TEMP/prep-five.json"
+          cmp "$RUNNER_TEMP/prep-score.json" results/fig4prep/score.json
+          cmp "$RUNNER_TEMP/prep-audit.json" results/fig4prep/audit.json
+          cmp "$RUNNER_TEMP/prep-five.json" results/fig4prep/five_check.json
           python -I experiments/fig4fresh/test_compute.py
           python -I experiments/fig4fresh/test_predict.py
           python -I experiments/fig4fresh/test_mixed.py

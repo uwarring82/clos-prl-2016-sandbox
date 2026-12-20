@@ -1,0 +1,54 @@
+{
+ "stage": "features",
+ "revision": "4ac6afad945c5f99bfb258ad780deb44cbd12970",
+ "note_sha256": {
+  "2026-12-20-prep-plan": "f4e701e238e211e7fad8ede62170a642794d64a9ca09f4ee9ba70bd276123529"
+ },
+ "started_utc": "2026-12-20T16:34:20.136292+00:00",
+ "elapsed_s": 15.511713884999978,
+ "python": "3.13.18",
+ "machine": "x86_64",
+ "system": "Linux",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "threads": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": null,
+  "OMP_NUM_THREADS": "1"
+ },
+ "n": 3,
+ "j": 4,
+ "kHz": 543,
+ "dimension": 4394,
+ "drive_MHz": 1.28,
+ "omega_MHz": [
+  0.707,
+  1.2245599209511964,
+  1.7026814734412306
+ ],
+ "eta": [
+  0.3117691453623982,
+  0.290133881592355,
+  0.14205650849031626
+ ],
+ "arms": {
+  "half3": {
+   "nc": 12,
+   "support": 12,
+   "nbar": [
+    0.3,
+    0.55,
+    0.45
+   ],
+   "mass": 0.9999983331578317,
+   "initial_purity": 0.15664160400970223,
+   "12": 0.053113019494077075,
+   "inf": 0.05218090634121969,
+   "energy_groups": 4394,
+   "inf_fine": 0.05218090634121969,
+   "energy_groups_fine": 4394,
+   "inf_coarse": 0.05218090634121969,
+   "energy_groups_coarse": 4394
+  }
+ }
+}

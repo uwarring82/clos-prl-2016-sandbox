@@ -1,0 +1,85 @@
+{
+ "stage": "features",
+ "revision": "4ac6afad945c5f99bfb258ad780deb44cbd12970",
+ "note_sha256": {
+  "2026-12-20-prep-plan": "f4e701e238e211e7fad8ede62170a642794d64a9ca09f4ee9ba70bd276123529"
+ },
+ "started_utc": "2026-12-20T16:33:45.512570+00:00",
+ "elapsed_s": 0.43543515900000784,
+ "python": "3.13.18",
+ "machine": "x86_64",
+ "system": "Linux",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "threads": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": null,
+  "OMP_NUM_THREADS": "1"
+ },
+ "n": 2,
+ "j": 1,
+ "kHz": 153,
+ "dimension": 1058,
+ "drive_MHz": 0.95,
+ "omega_MHz": [
+  0.707,
+  1.2245599209511961
+ ],
+ "eta": [
+  0.38183766184073564,
+  0.2901338815923563
+ ],
+ "arms": {
+  "half2": {
+   "nc": 22,
+   "support": 22,
+   "nbar": [
+    0.15,
+    0.5
+   ],
+   "mass": 0.9999999999893778,
+   "initial_purity": 0.38461538461538464,
+   "12": 0.1370531892299061,
+   "inf": 0.13491948686049368,
+   "energy_groups": 1058,
+   "inf_fine": 0.13491948686049368,
+   "energy_groups_fine": 1058,
+   "inf_coarse": 0.13491948686049368,
+   "energy_groups_coarse": 1058
+  },
+  "double2": {
+   "nc": 22,
+   "support": 22,
+   "nbar": [
+    0.6,
+    2.0
+   ],
+   "mass": 0.9999108950524338,
+   "initial_purity": 0.09090909018730331,
+   "12": 0.03744380741629393,
+   "inf": 0.03655906244264318,
+   "energy_groups": 1058,
+   "inf_fine": 0.03655906244264318,
+   "energy_groups_fine": 1058,
+   "inf_coarse": 0.03655906244264318,
+   "energy_groups_coarse": 1058
+  },
+  "swap2": {
+   "nc": 22,
+   "support": 22,
+   "nbar": [
+    1.0,
+    0.3
+   ],
+   "mass": 0.9999998807907083,
+   "initial_purity": 0.20833333333333032,
+   "12": 0.08530411386572251,
+   "inf": 0.08496616086723074,
+   "energy_groups": 1058,
+   "inf_fine": 0.08496616086723074,
+   "energy_groups_fine": 1058,
+   "inf_coarse": 0.08496616086723074,
+   "energy_groups_coarse": 1058
+  }
+ }
+}

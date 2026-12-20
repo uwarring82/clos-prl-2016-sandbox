@@ -27,7 +27,9 @@ These are retrospective reconstructions. The [comparison with the manuscript](20
 
 ## Observation windows
 
-**Proposed test · [Changing thermal preparation](2026-12-20-prep-plan.md).** The [frozen forecasts](../results/fig4prep/frozen.json) compare changed and nominal occupations at fixed detuning and separate the five-ion predictions at 12 periods and infinity. No new outcomes have been scored.
+**Changing preparation at fixed detuning.** The [two-factor forecast](2026-12-20-prep-plan.md) lost to the fitted preparation baseline at infinity and at 12 periods. Compare the [30 matched pairs](../results/fig4prep/transfer.png) with the ten separate mode swaps in the [results](2026-12-20-prep-results.md). The [purity-only lock](2026-12-20-prep-lock.md) preceded the spin readout.
+
+**Before extrapolating to five ions**, read the [forecast amendment](2026-12-20-prep-amend.md). The two cap-96 spin traces give a 12-period SD near 0.123 at resonance. The seven predictions concern other detunings. The original 0.06282 is a conditional model output. There is no replacement SD estimate. [Trace replay](../experiments/fig4prep/five_check.py) · [Numerical comparison](../results/fig4prep/five_check.json)
 
 **Mixed or component dimension?** [Twenty held-out detunings](2026-12-20-mix-results.md) separate a predictive advantage for the mixed dimension from a common scaling exponent. Compare the [forecast plot](../results/fig4fresh/forecasts.png) with interpolation before interpreting the slopes. The same note covers the mixed return benchmark and four-ion preparation bounds. [Protocol](2026-12-20-mix-plan.md) · [Prediction lock](2026-12-20-mix-lock.md) · [Independent replay](../experiments/fig4fresh/independent.py)
 
