@@ -1,0 +1,103 @@
+<div class="intro">
+  <div>
+    <p class="kicker">Open lab notebook · Clos et al. (2016)</p>
+    <h1>Spin dynamics<br>in trapped ions</h1>
+    <p>How much can a single spin reveal about thermalisation? Revisit the numerical curves, follow a revival and test what changes when the observation window moves.</p>
+    <div class="actions">
+      <a class="button" href="explorer/">Open the explorer <span aria-hidden="true">→</span></a>
+      <a href="notes/INDEX.html">Reading guide</a>
+    </div>
+    <p class="meta">Unreviewed calculations · <a href="https://doi.org/10.1103/PhysRevLett.117.170401">Original paper</a></p>
+  </div>
+  <figure class="trace">
+    <figcaption><a href="notes/2026-12-18-fig2-archive.html">Fig. 2(a) · One ion at resonance</a></figcaption>
+    <fieldset>
+      <legend>Compare with the numerical archive</legend>
+      <input id="nominal" type="radio" name="model" checked><label for="nominal">Pinned solver</label>
+      <input id="inferred" type="radio" name="model"><label for="inferred">Inferred replay</label>
+      $trace
+      <div class="key"><span>201 archived values</span><span>Simulation</span></div>
+      <p class="nominal"><strong>RMS 0.09466</strong> · Nominal parameters, projected displacement, cutoff 20.</p>
+      <p class="inferred"><strong>RMS 3.90 × 10⁻¹⁴</strong> · Inferred parameters, finite oscillator, cutoff 10.</p>
+    </fieldset>
+  </figure>
+</div>
+
+<section aria-labelledby="figures">
+  <div class="heading"><h2 id="figures">Reconstructing the figures</h2><a href="notes/INDEX.html#figure-provenance">Sources and scripts →</a></div>
+  <p>These retrospective checks use the numerical archive and the <a href="https://arxiv.org/abs/1509.07712v2">authors’ manuscript</a>. The final APS artwork remains unverified.</p>
+  <div class="figures">
+    <article>
+      <span class="kicker">Fig. 2 · Archive replay</span>
+      <h3><a href="notes/2026-12-18-fig2-archive.html">Which cutoff fits the trace?</a></h3>
+      <p>Levels 0–10 reproduce every numerical sample to roundoff. The filename and Table II indicate 20. The original run remains unidentified.</p>
+      <a href="notes/2026-12-18-comparison.html">Compare with the artwork</a>
+    </article>
+    <article>
+      <span class="kicker">Fig. 3 · Provenance</span>
+      <h3><a href="notes/2026-12-18-fig3.html">Where do the curves come from?</a></h3>
+      <p>The archived tables include the transient. Different settings recover 214 of 216 solid-curve pairs. All 103 dashed knots trace to a separate summary.</p>
+      <a href="$src/results/fig3/">Inspect the records</a>
+    </article>
+    <article>
+      <span class="kicker">Fig. 4 · Interpretation</span>
+      <h3><a href="notes/2026-12-18-review.html">What sets the fitted slope?</a></h3>
+      <p>At effective dimension ≤25, the pooled exponent is 0.533. Giving each ion count its own intercept reduces it to 0.208 for the same 51 symbols.</p>
+      <a href="notes/2026-12-18-deff.html">Effective dimension</a> · <a href="notes/2026-12-18-population.html">Population</a>
+    </article>
+  </div>
+</section>
+
+<section class="instrument" aria-labelledby="spin">
+  <div>
+    <span class="kicker">Explorer · Simulation only</span>
+    <h2 id="spin">Same spin, different correlations?</h2>
+    <p>Choose <strong>2 ions</strong> and <strong>Compare revival</strong>. At 2.95 and 3.00 periods, mode 2 leads in mutual information while mode 1 leads in logarithmic negativity in the bare spin–Fock basis.</p>
+    <a href="explorer/#entanglement">Compare entanglement →</a>
+  </div>
+  <div>
+    <p>Every edge and current comes from the simulated state. The dashed curve follows the digitised numerical line in Fig. 2(a). The measured points are absent.</p>
+    <p><strong>Three ions · cutoff 6 · qualitative.</strong> Weak links and currents can change with truncation. <a href="notes/2026-12-19-explorer.html">Read the checks</a></p>
+  </div>
+</section>
+
+<section aria-labelledby="tests">
+  <div class="heading"><h2 id="tests">What survived prediction?</h2><a href="notes/INDEX.html#observation-windows">Windows and beats →</a></div>
+  <dl class="findings">
+    <dt><span class="outcome">Target met</span><a href="notes/2026-12-18-forecast.html">Spread across windows</a></dt>
+    <dd>Three fixed beats predict the spread of the one-ion variance difference at four durations with 2.63% mean absolute relative error. The inverse-length baseline gives 28.29%.</dd>
+    <dt><span class="outcome miss">Target missed</span><a href="notes/2026-12-18-transfer.html">Rare reversals</a></dt>
+    <dd>On a later segment of the same noiseless trajectory, 32 lines per detuning locate all five reversal intervals at 60 periods. Recall over overlapping starts is 162/182, or 89.01%, below the required 90%.</dd>
+    <dt><span class="outcome miss">Target missed</span><a href="notes/2026-12-19-spin-result.html">Early spin–mode information</a></dt>
+    <dd>On 16 held-out two-ion simulations, the early information ratio reduces mean absolute error by 0.000312. The prespecified minimum improvement was 0.002.</dd>
+  </dl>
+</section>
+
+<section aria-labelledby="solvers">
+  <div class="heading"><h2 id="solvers">Solver benchmarks</h2><a href="notes/INDEX.html#solver-studies">Methods and branch records →</a></div>
+  <p><strong>On main.</strong> The <a href="$blob/bench/results.md">small-system benchmarks</a> compare matrix-free propagation with dense exact diagonalisation (ED).</p>
+  <p><strong>Separate branches under review.</strong> The Julia tree calculation passes for one and two ions. At three ions it meets the ED accuracy target but misses rank and time-step refinement limits. In separate four- and five-ion matrix-product state calculations, raising the bond cap from 64 to 96 changes the spin traces by more than 0.001 at late times.</p>
+</section>
+
+<section id="archive" aria-labelledby="lab-notes">
+  <div class="heading"><h2 id="lab-notes">Lab notes <small>$count</small></h2>
+    <label class="filter" hidden>Find a note <input type="search" placeholder="Title, date or filename" aria-controls="notes"></label>
+  </div>
+  <p class="meta">$stamped notes carry a DFN timestamp. Each receipt establishes the existence of a digest by issuance. Verification commands refer to the recorded revision.</p>
+  <p role="status" id="matches"></p>
+  <ul id="notes">$rows</ul>
+</section>
+<script>
+const input = document.querySelector('.filter input');
+input.parentElement.hidden = false;
+input.addEventListener('input', () => {
+  const words = input.value.toLowerCase().trim().split(/\s+/);
+  let count = 0;
+  for (const item of document.querySelectorAll('#notes li')) {
+    const haystack = (item.textContent + ' ' + item.querySelector('a').getAttribute('href').replace('.html', '.md')).toLowerCase();
+    item.hidden = !words.every(word => haystack.includes(word));
+    if (!item.hidden) count++;
+  }
+  document.getElementById('matches').textContent = input.value ? count + ' matching ' + (count === 1 ? 'note' : 'notes') : '';
+});
+</script>

@@ -5,6 +5,25 @@
 - Tests at the pin: `cd numerics && python -I -m pytest -q` gives 11 passed, 3 subtests (numpy 2.x, scipy 1.1x, Python 3.13, macOS arm64).
 - The numerical tests are regression pins, not agreement with the paper.
 - AI assistance: notes and new scripts are drafted with AI help (Claude Sonnet 5.5 from Anthropic, and a university-hosted GPT-class chat model; Codex where stated per file) and reviewed by the author, except where identified as awaiting review.
+
+## Verify the public numerics
+
+Run `python -I tools/verify_pin.py` from the repository root. This offline
+check needs only the Python standard library. The [SHA-256 manifest](tools/numerics.sha256)
+covers all 16 files under `numerics/` in the [first public import](https://github.com/uwarring82/clos-prl-2016-sandbox/tree/7b0cbb0b8550/numerics),
+including the five reference tables. Later sandbox tests are outside the pin.
+The check compares exact bytes, including line endings.
+
+The public import is the comparison point. Independent confirmation of
+the upstream revision requires access to the University of Freiburg GitLab
+project `clos-prl-2016`. Ask the repository maintainer for access guidance
+and cite `6ff363c`. With a checkout of that revision, pass its root as the
+optional argument to the [verifier](tools/verify_pin.py).
+
+On 20 December 2026 OpenAI Codex derived the manifest from the Git blobs
+at `7b0cbb0`, prepared the verifier and extended the [unit job](.github/workflows/tests.yml)
+to check the import and the previously uncovered DFN receipts.
+
 ## Origin of the reference files (numerics/params/ref/)
 - 1ion_wz0_exp.dat: measured Fig. 2 trace (N=1, wz=0; columns time [unit inferred], sigma_z, error), the experimental data behind the published figure [source: group measurement data, copied into the source code project at the pin].
 - 1ion_wz0_num_nc20.dat and old_{1,2,3}ion_nums.txt: the group's 2015/16 numerics (the Fig. 2 filename indicates nc=20, with conflicting numerical evidence below) used as comparison references by the source project. Not output of the new ED code in this repository.
@@ -444,3 +463,42 @@ exact timestamp digests. The original private patterns were unavailable.
 differs from the committed file, then renders every note under `notes/` to HTML
 and deploys to GitHub Pages. Notes link to code and data at the exact commit the
 site was built from. The rendering changes no note, manifest or timestamp file.
+
+## Reading guide and site maintenance · 20 December 2026
+
+OpenAI Codex prepared the [reading guide](notes/INDEX.md), README, site
+and explorer presentation changes for human review. Research summaries
+use the linked notes. The solver section cites separate Git snapshots
+at `fdd68bb4abc2` and `ebf3b27fd5e5`. Those calculations remain outside
+the main-branch benchmark. The short runtime examples on the README
+were timed at `ea03359` on Linux x86-64, Python 3.12.16, NumPy 2.3.5,
+SciPy 1.17.0, with one BLAS thread, including interpreter startup.
+
+The [builder](tools/build_pages.py) uses the [Fig. 2 record](results/fig2_archive/2026-12-18.json)
+and [replay functions](experiments/fig2_archive.py) to draw the archived
+points, nominal solver and inferred finite calculation. The chart reports
+the archived RMS values. The build rechecks the nominal RMS and all
+201 replay samples. The dots are the archived numerical values. Both lines use the same time grid.
+No measurements enter the plot. A full Git clone with NumPy, SciPy
+and Python-Markdown is sufficient to build the site offline. Typesetting
+equations in the browser uses MathJax from jsDelivr.
+
+```sh
+work=$(mktemp -d)
+python -I tools/build_pages.py "$work/site"
+python -I tools/check_pages.py "$work/site"
+```
+
+The [site check](tools/check_pages.py) runs in the existing explorer job.
+The [interface](explorer/app.js) and its SVG export now label the simulated
+network, ion count, active cutoff and reduced three-ion truncation.
+[UI checks](explorer/check_ui.py) cover these labels. Solver code,
+preset values, dated notes and receipts are unchanged. The earlier
+explorer manifest includes the previous README and interface. Verify
+it at [f7907ad](https://github.com/uwarring82/clos-prl-2016-sandbox/tree/f7907adad74d)
+using the [worktree instructions](notes/INDEX.md#verification).
+
+The scanner allowlist records the public Pages host, the existing
+MathJax source and a public branch reference. Changed files were
+checked with local supplemental patterns. The original private pattern
+file was unavailable.

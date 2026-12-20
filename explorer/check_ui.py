@@ -21,6 +21,22 @@ def trace_csv(page):
     return rows
 
 
+def check_network_scope(page, n, cutoff):
+    """Keep the live cutoff and simulation label inside the visible graphic."""
+    badge = page.locator("#graph svg #networkScope")
+    expected = f"Simulation only · N = {n} · cutoff {cutoff}"
+    if n == 3 and cutoff < 11:
+        expected += " · Qualitative"
+    assert badge.is_visible() and badge.text_content() == expected
+    assert expected in page.locator("#graph").get_attribute("aria-label")
+    assert badge.evaluate("""text => {
+        const box = text.getBBox(), view = text.ownerSVGElement.viewBox.baseVal;
+        return box.x >= view.x && box.y >= view.y &&
+            box.x + box.width <= view.x + view.width &&
+            box.y + box.height <= view.y + view.height;
+    }""")
+
+
 def check_cutoff(page):
     """Pin the weak-edge comparison, then move away from the validated samples."""
     get = page.locator
@@ -31,9 +47,10 @@ def check_cutoff(page):
     get("#pin").click()
     for control in ("correlate", "current", "entangle"):
         get("#" + control).click()
+        check_network_scope(page, 3, 6)
         warning = get("#cutoffWarning")
         assert warning.is_visible() and "Qualitative" in warning.inner_text()
-        assert "convergence" in warning.inner_text()
+        assert "convergence" in warning.inner_text() and "11 in Table II" in warning.inner_text()
     assert "0.00032" in get("#foot").inner_text()
     assert "Pinned" in get("#foot").inner_text()
     get("#prev").click()
@@ -98,6 +115,7 @@ def exercise(page):
     page.set_default_timeout(12000)
     page.goto(Path(__file__).with_name("index.html").resolve().as_uri()+"#entanglement")
     get = page.locator
+    check_network_scope(page, 2, 20)
     assert get("#modelZ").inner_text() == "+0.497"
     assert get("#refZ").inner_text() == "+0.566"
     assert get("#residual").inner_text() == "−0.06842"
@@ -154,6 +172,7 @@ def exercise(page):
         for n in [3, 1, 2]:
             get(f'[data-n="{n}"]').click()
             get("#correlate").click()
+            check_network_scope(page, n, 6 if n == 3 else 20)
             assert get(".metric").count() == n*(n+1)//2
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             get("#current").click()
@@ -180,6 +199,7 @@ def exercise(page):
         get("#cycles").fill("16")
         get("#form .solid").click()
         page.wait_for_function("document.getElementById('status').textContent.includes('31 / 31')")
+        check_network_scope(page, n, {1: 15, 2: 7, 3: 3}[n])
         get("#plot").focus()
         page.keyboard.press("Home")
         assert get("#modelZ").inner_text() == "−1.000"
@@ -220,6 +240,9 @@ def exercise(page):
             assert row["model_minus_figure2a"] == row["figure2a_digitized_ed"] == ""
     svg = ET.fromstring(download(page, "svg"))
     assert svg.tag.endswith("svg") and "Log negativity" in "".join(svg.itertext())
+    badge = svg.find("{*}text[@id='networkScope']")
+    assert badge.text == get("#networkScope").text_content()
+    assert float(badge.attrib["y"]) > float(svg.attrib["viewBox"].split()[1])
     metadata = json.loads(svg.find("{*}metadata").text)
     assert metadata["config"] == record["config"]
     assert metadata["warning"] == record["warning"]

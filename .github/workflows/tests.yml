@@ -11,6 +11,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Compare the original numerics with the public import
+        run: python -I tools/verify_pin.py
+      - name: Verify the Fig. 2 and spectral study receipts outside pytest
+        run: |
+          python -I tools/verify_fig2_note.py
+          python -I tools/verify_notes.py \
+            2026-12-18-{spectral-plan,spectral,forecast-plan,forecast-lock,forecast} \
+            2026-12-18-{phase-plan,phase,reversal,residual,transfer-plan,transfer-lock,transfer}
       - run: python -m pip install numpy scipy matplotlib pytest
       - run: cd numerics && python -m pytest -q
 
@@ -49,7 +57,11 @@ jobs:
         run: |
           python -I explorer/build.py "$RUNNER_TEMP/check.html"
           cmp "$RUNNER_TEMP/check.html" explorer/index.html
-      - run: python -m pip install numpy scipy playwright
+      - run: python -m pip install numpy scipy playwright markdown
+      - name: Check the assembled site and its local links
+        run: |
+          python -I tools/build_pages.py "$RUNNER_TEMP/site"
+          python -I tools/check_pages.py "$RUNNER_TEMP/site"
       - name: Check both solvers and scientific regressions
         run: |
           node --test explorer/*.test.js

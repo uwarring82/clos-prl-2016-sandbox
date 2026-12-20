@@ -8,6 +8,8 @@
   "creativecommons.org",
   "w3.org",
   "github.com",
+  "uwarring82.github.io",
+  "cdn.jsdelivr.net",
   "doku.tid.dfn.de",
   "matplotlib.org"
  ],
@@ -46,6 +48,7 @@
   "com/uwarring82/iontrap-dynamics/commit/70bd440ef18fd32766a9b9d3b9c8104b99a4d3b9",
   "20prl/ergodic_band_matrix_2015_05_07",
   "20prl/SummaryDeffVsDet_AllIons_fig4",
+  "com/uwarring82/clos-prl-2016-sandbox/blob/ebf3b27fd5e5/notes/2026-12-19-spin-benchmark-plan",
   "20collection/matlabscripts/script_omegaz_nions_allinone"
  ],
  "ipv4": [
@@ -54,7 +57,8 @@
  "other": [
   "checkout@v4",
   "setup-python@v5",
-  "setup-node@v4"
+  "setup-node@v4",
+  "mathjax@3"
  ],
  "timestamp_sha256": {
   "notes/timestamps/2026-12-19-explorer.tsq": "5d2498932b135f916465539c43ec24ad5fd04487221f2fd815b103c14fe2c122",

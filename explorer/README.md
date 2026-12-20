@@ -8,6 +8,12 @@ An optional local launch from the repository root is
 `python -m http.server 8026 --bind 127.0.0.1 --directory explorer`.
 Open the loopback address on that computer in a browser.
 
+**Simulation only** labels the network in every view and in the SVG export.
+The label gives the ion count and the highest Fock level retained per mode.
+The three-ion preset uses cutoff 6. Table II lists 11. Treat weak links
+and currents as qualitative because the higher-cutoff checks cover only
+[selected times](three-check.json).
+
 ## First comparison
 
 1. Select **2 ions** and **Compare revival**. The pin is at 2.95 bare
