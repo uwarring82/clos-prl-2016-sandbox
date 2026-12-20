@@ -15,7 +15,18 @@ python -I tools/verify_notes.py 2026-12-20-fig4-time-plan 2026-12-20-fig4-time
 python -I experiments/fig4time/verify_fig4.py
 ```
 
-The next priority is truncation. All nine four-ion settings fail both dimension checks. The higher cutoff 6 belongs to the dynamics row of Table II. The historical Fig. 4 dimension row used 12. Prespecify a larger-box comparison or matrix-free return benchmark against the saved ED records. Validate the integrated return before inversion, and handle cross terms separately for mixed purity. At one to three ions, refine the sampling rate for the nine six-period SDs that missed 1%. Keep these follow-ups distinct from the original frozen scores. The high-dimension five-ion points remain open.
+## Four-ion returns at cutoffs 7 and 8
+
+The [cutoff protocol](notes/2026-12-20-fig4-return-plan.md) and [result](notes/2026-12-20-fig4-return.md) are both stamped. All 18 new runs used `a8160bc29344`. Review the [cell table](results/fig4return/dimensions.csv) and [signed contributions](results/fig4return/score.json) together. The only two-step pass is the component definition at +0.50 MHz and six periods. Its 6→7 dynamics contribution of +0.783 percentage points is offset by the ensemble change, leaving +0.4964%. Keep the four-ion slope labelled box-sensitive. At infinity the largest 7→8 component change remains 7.062%.
+
+```sh
+python -I tools/verify_notes.py 2026-12-20-fig4-return-plan 2026-12-20-fig4-return
+python -I experiments/fig4return/verify_return.py
+```
+
+For a follow-up, first test matrix-free lag integration against the archived finite spectral results for a fixed box and initial support. Include the mixed cross terms. Check component sampling separately from integration before inversion. Keep the ensemble change visible when enlarging the box. A finite-time return calculation alone cannot validate an infinite-time coordinate. Freeze the next selection and accuracy rules before running it.
+
+At one to three ions, refine the sampling rate for the nine six-period SDs that missed 1%. The high-dimension five-ion points remain open.
 
 ## Independent method work
 
