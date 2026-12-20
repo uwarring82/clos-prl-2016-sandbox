@@ -137,3 +137,17 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
+
+  note-receipt:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/study/thermal-preparation'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Request a fixed DFN receipt for 2026-12-20-prep-lock
+        run: |
+          printf '%s' 'MEMCAQEwMTANBglghkgBZQMEAgEFAAQgogiZLX5iByr6q5bMXJdna0QjOEQ9UOHyu/8w2Oz3Mt8CCAcZcLnFaxt5AQH/' | base64 --decode > note.tsq
+          openssl ts -query -in note.tsq -text
+          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
+          openssl ts -reply -in note.tsr -text
+          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"
