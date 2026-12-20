@@ -5,6 +5,25 @@
 - Tests at the pin: `cd numerics && python -I -m pytest -q` gives 11 passed, 3 subtests (numpy 2.x, scipy 1.1x, Python 3.13, macOS arm64).
 - The numerical tests are regression pins, not agreement with the paper.
 - AI assistance: notes and new scripts are drafted with AI help (Claude Sonnet 5.5 from Anthropic, and a university-hosted GPT-class chat model; Codex where stated per file) and reviewed by the author, except where identified as awaiting review.
+
+## Verify the public numerics
+
+Run `python -I tools/verify_pin.py` from the repository root. This offline
+check needs only the Python standard library. The [SHA-256 manifest](tools/numerics.sha256)
+covers all 16 files under `numerics/` in the [first public import](https://github.com/uwarring82/clos-prl-2016-sandbox/tree/7b0cbb0b8550/numerics),
+including the five reference tables. Later sandbox tests are outside the pin.
+The check compares exact bytes, including line endings.
+
+The public import is the comparison point. Independent confirmation of
+the upstream revision requires access to the University of Freiburg GitLab
+project `clos-prl-2016`. Ask the repository maintainer for access guidance
+and cite `6ff363c`. With a checkout of that revision, pass its root as the
+optional argument to the [verifier](tools/verify_pin.py).
+
+On 20 December 2026 OpenAI Codex derived the manifest from the Git blobs
+at `7b0cbb0`, prepared the verifier and extended the [unit job](.github/workflows/tests.yml)
+to check the import and the previously uncovered DFN receipts.
+
 ## Origin of the reference files (numerics/params/ref/)
 - 1ion_wz0_exp.dat: measured Fig. 2 trace (N=1, wz=0; columns time [unit inferred], sigma_z, error), the experimental data behind the published figure [source: group measurement data, copied into the source code project at the pin].
 - 1ion_wz0_num_nc20.dat and old_{1,2,3}ion_nums.txt: the group's 2015/16 numerics (the Fig. 2 filename indicates nc=20, with conflicting numerical evidence below) used as comparison references by the source project. Not output of the new ED code in this repository.
