@@ -26,7 +26,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
         run: |
-          python -I tools/verify_notes.py 2026-12-20-fig4-time-plan
+          python -I tools/verify_notes.py 2026-12-20-fig4-time-plan 2026-12-20-fig4-time
           python -I experiments/fig4time/test_fig4_ed.py
           python -I experiments/fig4time/test_fig4_study.py
           python -I experiments/fig4time/test_quadrature.py
@@ -116,17 +116,3 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
-
-  note-receipt:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/study/fig4-time'
-    runs-on: ubuntu-latest
-    permissions: {}
-    timeout-minutes: 3
-    steps:
-      - name: Request a fixed DFN receipt for 2026-12-20-fig4-time
-        run: |
-          printf '%s' 'MEMCAQEwMTANBglghkgBZQMEAgEFAAQgRDPn/vTDlKNmWETl6GCKk9F84sXU54LpjeI2VceQ6cECCG314IOJQPKQAQH/' | base64 --decode > note.tsq
-          openssl ts -query -in note.tsq -text
-          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
-          openssl ts -reply -in note.tsr -text
-          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"

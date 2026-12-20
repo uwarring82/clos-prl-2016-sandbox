@@ -24,6 +24,7 @@ Times are indicative wall times for the small commands below on Linux x86-64, Py
 | **Source reconstruction** · [Fig. 3](notes/2026-12-18-fig3.md) | All 111 archived rows match with cutoff 6 and the transient included. Different settings recover 214 of 216 solid-curve pairs. All 103 dashed knots trace to a separate summary. | The last two four-ion pairs and the final APS paths remain open. |
 | **Numerical reconstruction** · [Fig. 4](notes/2026-12-18-deff.md) | The historical fourth-order displacement gives 2.85726 at one ion and zero detuning. The finite exponential gives 2.90069. | The [population coordinate](notes/2026-12-18-population.md) is inferred. The original fitting code is missing. |
 | **Descriptive fit** · [Fig. 4(b)](notes/2026-12-18-review.md) | For 51 symbols with effective dimension ≤25, the pooled exponent is 0.533. With separate intercepts per ion count it falls to 0.208. | All symbols above 25 come from five ions. The pooled slope alone cannot determine a scaling law at fixed ion count. |
+| **Prospective simulation** · [Fig. 4(b) windows](notes/2026-12-20-fig4-time.md) | Across 27 one- to three-ion settings the within-count exponent changes by +0.06231 from infinite time to periods 1–13. Neither matched dimension beats all controls. | Nine short windows miss the cadence check. All nine four-ion settings miss the dimension cutoff criteria. The five-ion region is open. |
 | **Prespecified criteria missed** · [One ion](notes/2026-12-18-transfer.md) and [two ions](notes/2026-12-19-spin-result.md) | A 32-line model found all five reversal intervals but recalled 89.01% of positive starts against a 90% target. Early information reduced two-ion mean absolute error by 0.000312 against 0.002 required. | The first test used overlapping windows on a later segment of one noiseless trajectory. The second used 16 held-out simulations. |
 
 **Explorer limits.** In the [two-ion comparison](notes/2026-12-18-entanglement.md), mode 2 leads in mutual information and mode 1 in logarithmic negativity. All links and currents come from the simulated joint state in the bare spin–Fock basis. The dashed curve comes from [numerical artwork](explorer/FIGURE.md). **Three ions at cutoff 6 are qualitative**, especially for weak links and currents. [Download the standalone HTML](explorer/index.html) with GitHub’s download button to work offline.
@@ -45,7 +46,7 @@ python -I experiments/deff_history.py
 (cd numerics && python -m pytest -q)
 ```
 
-These three scripts print one-ion JSON records. [Full Fig. 3 instructions](notes/2026-12-18-fig3.md#reproduce-the-checks) identify the manuscript and historical checkout. For a small benchmark and two follow-ups, write fresh outputs outside the archive.
+These three scripts print one-ion JSON records. [Full Fig. 3 instructions](notes/2026-12-18-fig3.md#reproduce-the-checks) identify the manuscript and historical checkout. For a small benchmark and three follow-ups, write fresh outputs outside the archive.
 
 ```sh
 work=$(mktemp -d)
@@ -54,13 +55,14 @@ python -I bench/harness.py --N 1 --nc 6 --methods mf_exact \
 cat "$work/bench.md"
 python -I experiments/windows.py > "$work/windows.json"
 python -I experiments/test_spin_prediction.py
+python -I experiments/fig4time/verify_fig4.py
 ```
 
 ## Verification and publication
 
 [Pre-release scope](RELEASE.md) · [Current handoff](HANDOFF.md)
 
-- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. Together these jobs check 38 DFN receipts, including earlier explorer and solver revisions, and compare the two cap-96 pairs.
+- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. Together these jobs check 40 DFN receipts, including earlier explorer and solver revisions, and compare the two cap-96 pairs.
 - **On pushes to main or manual dispatch**, [Pages](.github/workflows/pages.yml) independently checks the explorer build and publishes the [site](https://uwarring82.github.io/clos-prl-2016-sandbox/). Each note links to source and, where available, its verification revision. [Actions history](https://github.com/uwarring82/clos-prl-2016-sandbox/actions).
 - **Manual work** includes external PDF and legacy comparisons, full trajectory generation and larger solver sweeps. A [DFN timestamp](PROVENANCE.md#dfn-timestamp) establishes that a digest existed by issuance. It cannot certify the physics or historical attribution.
 

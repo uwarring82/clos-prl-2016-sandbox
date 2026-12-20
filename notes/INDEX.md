@@ -27,7 +27,9 @@ These are retrospective reconstructions. The [comparison with the manuscript](20
 
 ## Observation windows
 
-**Model scope.** These studies follow one noiseless ion. A reversal means that the sample standard deviation of spin projection at +0.70 MHz exceeds its resonant value by more than 0.001. Starts can overlap and share the same trajectory. Counts describe the chosen windows. The 3,072-period comparison is finite.
+**Fig. 4(b) · Multiple ions.** In a [prespecified study](2026-12-20-fig4-time-plan.md) with 27 settings at one to three ions, shortening the window to periods 1–13 changes the within-count exponent by +0.06231. The pooled change has the opposite sign. Neither time-matched dimension beats all controls. The nine additional four-ion settings miss both dimension cutoff criteria. [Findings and diagnostics](2026-12-20-fig4-time.md) · [Scores](../results/fig4time/score.json) · [Independent check](../experiments/fig4time/verify_fig4.py)
+
+**Single-ion series.** The following studies follow one noiseless ion. A reversal means that the sample standard deviation of spin projection at +0.70 MHz exceeds its resonant value by more than 0.001. Starts can overlap and share the same trajectory. Counts describe the chosen windows. The 3,072-period comparison is finite.
 
 1. **Window length.** In the first 12 periods, the fluctuation differs from its long-window value by −4.38% at resonance, +7.28% at +0.70 MHz and −17.28% at +1.40 MHz. [Plan](2026-12-18-windows-plan.md) · [Result](2026-12-18-windows.md) · [Replay](../experiments/windows.py) · [180 cases](../results/windows/run.json)
 2. **Paired starts.** The ordering reverses in 87 of 256 disjoint 12-period windows. At 48 periods, the disjoint set yields zero reversals and the sliding grid yields three. [Plan](2026-12-18-paired-plan.md) · [Result](2026-12-18-paired.md) · [Replay](../experiments/paired.py) · [Sliding check](../results/paired/followup.json)
