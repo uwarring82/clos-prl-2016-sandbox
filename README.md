@@ -11,7 +11,7 @@ Which calculations produced the published curves, and how much can a finite spin
 | Inspect a spin revival | [Explorer](https://uwarring82.github.io/clos-prl-2016-sandbox/explorer/) → **2 ions** → **Compare revival** · [Guide](explorer/README.md) | Browser, no install |
 | Trace Figs. 2 and 3 | [Fig. 2 archive](notes/2026-12-18-fig2-archive.md) · [Fig. 3 tables and paths](notes/2026-12-18-fig3.md) | [Fig. 2](experiments/fig2_archive.py) and [Fig. 3](experiments/fig3_provenance.py) one-ion scripts, <1 s each |
 | Reconstruct Fig. 4 | [Effective dimension](notes/2026-12-18-deff.md) · [Scaling review](notes/2026-12-18-review.md) | [Zero-detuning check](experiments/deff_history.py), <1 s |
-| Investigate finite windows and predictions | [Window and beat studies](notes/INDEX.md#observation-windows) · [Two-ion forecast](notes/2026-12-19-spin-result.md) | [Window scan](experiments/windows.py) ~11 s · [Score audit](experiments/test_spin_prediction.py) <1 s |
+| Investigate finite windows and predictions | [Window and beat studies](notes/INDEX.md#observation-windows) · [Preparation test](notes/2026-12-20-prep-results.md) | [Window scan](experiments/windows.py) ~11 s · [Preparation audit](experiments/fig4prep/audit.py) <1 s |
 | Benchmark a solver | [Dense and matrix-free results](bench/results.md) · [MPS and tree studies](notes/INDEX.md#solver-studies) | [One-ion benchmark](bench/harness.py) below, ~3.5 s |
 
 Times are indicative wall times for the small commands below on Linux x86-64, Python 3.12, one BLAS thread. The full figure and many-ion studies take longer and may require external inputs.
@@ -27,6 +27,7 @@ Times are indicative wall times for the small commands below on Linux x86-64, Py
 | **Prospective simulation** · [Fig. 4(b) windows](notes/2026-12-20-fig4-time.md) | Across 27 one- to three-ion settings the within-count exponent changes by +0.06231 from infinite time to periods 1–13. Neither matched dimension beats all controls. | Nine short windows miss the cadence check. All nine four-ion settings miss the dimension cutoff criteria. The five-ion region is open. |
 | **Cutoff test** · [Four-ion returns](notes/2026-12-20-fig4-return.md) | At 12 periods, five of nine component dimensions pass the 7→8 change. For the mixture, changing the initial ensemble contributes +1.256 to +1.259 percentage points. | Neither definition meets the 0.5% criterion for both 6→7 and 7→8 at 12 periods. [All 72 comparisons](results/fig4return/dimensions.csv). |
 | **Held-out prediction** · [Which dimension?](notes/2026-12-20-mix-results.md) | At 20 fresh two- and three-ion detunings, mixed dimension lowered log-SD error versus component by 50.8% at infinity and 32.4% at 12 periods. | [Detuning interpolation](results/fig4fresh/forecasts.png) did better. The fresh infinite-time mixed exponent was 1.09 within counts and 0.62 pooled. |
+| **Prediction missed** · [Changing preparation](notes/2026-12-20-prep-results.md) | Across 30 matched pairs the two-factor model lost to the fitted preparation baseline at both horizons. The [arm means](results/fig4prep/transfer.png) were near 0.60 at infinity and 0.40–0.54 at 12 periods. | [Five-ion amendment](notes/2026-12-20-prep-amend.md) · The 12-period SD estimate of 0.06282 is retired. The gain ranges remain untested. |
 | **Prespecified criteria missed** · [One ion](notes/2026-12-18-transfer.md) and [two ions](notes/2026-12-19-spin-result.md) | A 32-line model found all five reversal intervals but recalled 89.01% of positive starts against a 90% target. Early information reduced two-ion mean absolute error by 0.000312 against 0.002 required. | The first test used overlapping windows on a later segment of one noiseless trajectory. The second used 16 held-out simulations. |
 
 **Explorer limits.** In the [two-ion comparison](notes/2026-12-18-entanglement.md), mode 2 leads in mutual information and mode 1 in logarithmic negativity. All links and currents come from the simulated joint state in the bare spin–Fock basis. The dashed curve comes from [numerical artwork](explorer/FIGURE.md). **Three ions at cutoff 6 are qualitative**, especially for weak links and currents. [Download the standalone HTML](explorer/index.html) with GitHub’s download button to work offline.
@@ -61,13 +62,15 @@ python -I experiments/fig4time/verify_fig4.py
 python -I experiments/fig4return/verify_return.py
 python -I experiments/fig4fresh/audit.py verify
 python -I experiments/fig4fresh/verify_mixed.py results/fig4fresh/mixed.json
+python -I experiments/fig4prep/audit.py > "$work/preparation.json"
+python -I experiments/fig4prep/five_check.py
 ```
 
 ## Verification and publication
 
 [Pre-release scope](RELEASE.md) · [Current handoff](HANDOFF.md)
 
-- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. The [mixed-state study](notes/2026-12-20-mix-results.md) also has independent score checks and a small matrix-free overlap replay. Together these jobs check 46 DFN receipts, including earlier explorer and solver revisions, and compare the two cap-96 pairs.
+- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. The [mixed-state study](notes/2026-12-20-mix-results.md) also has independent score checks and a small matrix-free overlap replay. The [thermal preparation replay](notes/2026-12-20-prep-amend.md) checks the saved scores, cutoff diagnostics and archived resonance traces. Together these jobs check 49 DFN receipts, including earlier explorer and solver revisions, and compare the two cap-96 pairs.
 - **On pushes to main or manual dispatch**, [Pages](.github/workflows/pages.yml) independently checks the explorer build and publishes the [site](https://uwarring82.github.io/clos-prl-2016-sandbox/). Each note links to source and, where available, its verification revision. [Actions history](https://github.com/uwarring82/clos-prl-2016-sandbox/actions).
 - **Manual work** includes external PDF and legacy comparisons, full trajectory generation and larger solver sweeps. A [DFN timestamp](PROVENANCE.md#dfn-timestamp) establishes that a digest existed by issuance. It cannot certify the physics or historical attribution.
 
