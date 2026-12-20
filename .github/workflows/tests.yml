@@ -31,6 +31,15 @@ jobs:
           python -I experiments/fig4time/test_fig4_study.py
           python -I experiments/fig4time/test_quadrature.py
           python -I experiments/fig4time/verify_fig4.py
+          python -I tools/verify_notes.py 2026-12-20-fig4-return-plan 2026-12-20-fig4-return
+          python -I experiments/fig4return/test_return.py
+          python -I experiments/fig4return/verify_return.py
+          python -I experiments/fig4return/study.py score > "$RUNNER_TEMP/return-score.json"
+          python -I experiments/fig4return/diagnostics.py > "$RUNNER_TEMP/diagnostics.json"
+          python -I experiments/fig4return/diagnostics.py --table > "$RUNNER_TEMP/dimensions.csv"
+          cmp "$RUNNER_TEMP/return-score.json" results/fig4return/score.json
+          cmp "$RUNNER_TEMP/diagnostics.json" results/fig4return/diagnostics.json
+          cmp "$RUNNER_TEMP/dimensions.csv" results/fig4return/dimensions.csv
       - name: Check the matrix-free and MPS solvers and the saved controls
         env:
           OPENBLAS_NUM_THREADS: "1"

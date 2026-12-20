@@ -37,6 +37,10 @@
  "emails": [],
  "path_prefixes": [],
  "tokens": [
+  "notes/timestamps/2026-12-20-fig4-return",
+  "a8160bc293448b0310b4c1dc9c83872ae33f81e4",
+  "notes/2026-12-20-fig4-return-plan",
+  "notes/timestamps/2026-12-20-fig4-return-plan",
   "notes/timestamps/2026-12-20-fig4-time-plan",
   "notes/timestamps/2026-12-20-fig4-time",
   "b7f1d7bea783d98119781ff2966b3939f9958346/",
@@ -191,7 +195,11 @@
   "notes/timestamps/2026-12-20-fig4-time-plan.tsq": "0cb292e80541fca25cf2338ac7353f3eeb5ad1235a9d36ccc227fae8e3a72cf9",
   "notes/timestamps/2026-12-20-fig4-time-plan.tsr": "91ecb94f63dbdf737d8a37bdb4c97c962f7ed5faa7caee71d0729f46346c26e7",
   "notes/timestamps/2026-12-20-fig4-time.tsq": "53993eb464a6fbdc56dc183abe949e312478516b18c2c53c888a736ac1f77fe0",
-  "notes/timestamps/2026-12-20-fig4-time.tsr": "7b6cd6a6e0bb575621d030d0d6a249cb00c0f96b3030e02ac57b0bd06640ab1c"
+  "notes/timestamps/2026-12-20-fig4-time.tsr": "7b6cd6a6e0bb575621d030d0d6a249cb00c0f96b3030e02ac57b0bd06640ab1c",
+  "notes/timestamps/2026-12-20-fig4-return-plan.tsq": "bc58243fc0d5ca703840ff913ad15d72840246006b623d361613caff05468ae8",
+  "notes/timestamps/2026-12-20-fig4-return-plan.tsr": "883694e1869f20d481ef4ca4ff234fe43ffc452d0f84b193286767819cc2b58b",
+  "notes/timestamps/2026-12-20-fig4-return.tsq": "ee49fe09217a7260bc2fb4b2b49f899d6b6c9b1672141ecd2411a9dbd565f2f0",
+  "notes/timestamps/2026-12-20-fig4-return.tsr": "8b76157c2dbff0d12cbecff3cd807e712e05cfecb0597efe9e31dd87922bab74"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"

@@ -1,0 +1,430 @@
+{
+ "retained": {
+  "7": 0.9875102083912104,
+  "8": 0.9938137671816242
+ },
+ "lag_peaks": [
+  {
+   "detuning_MHz": 0.0,
+   "kind": "component",
+   "max_abs": 0.002829370880522153,
+   "lag_periods": 14.1
+  },
+  {
+   "detuning_MHz": 0.0,
+   "kind": "mixed",
+   "max_abs": 0.0001995573977291009,
+   "lag_periods": 0.0
+  },
+  {
+   "detuning_MHz": 0.2,
+   "kind": "component",
+   "max_abs": 0.002481346987483618,
+   "lag_periods": 14.1
+  },
+  {
+   "detuning_MHz": 0.2,
+   "kind": "mixed",
+   "max_abs": 0.00019955739772909917,
+   "lag_periods": 0.0
+  },
+  {
+   "detuning_MHz": 0.5,
+   "kind": "component",
+   "max_abs": 0.002594128734171308,
+   "lag_periods": 19.6
+  },
+  {
+   "detuning_MHz": 0.5,
+   "kind": "mixed",
+   "max_abs": 0.00019955739772911825,
+   "lag_periods": 0.0
+  },
+  {
+   "detuning_MHz": 0.7,
+   "kind": "component",
+   "max_abs": 0.0023098180639766763,
+   "lag_periods": 0.8
+  },
+  {
+   "detuning_MHz": 0.7,
+   "kind": "mixed",
+   "max_abs": 0.00019955739772909396,
+   "lag_periods": 0.0
+  },
+  {
+   "detuning_MHz": 0.8,
+   "kind": "component",
+   "max_abs": 0.002681172263699627,
+   "lag_periods": 0.8
+  },
+  {
+   "detuning_MHz": 0.8,
+   "kind": "mixed",
+   "max_abs": 0.00019955739772912172,
+   "lag_periods": 0.0
+  },
+  {
+   "detuning_MHz": 1.0,
+   "kind": "component",
+   "max_abs": 0.003306410030019191,
+   "lag_periods": 0.8
+  },
+  {
+   "detuning_MHz": 1.0,
+   "kind": "mixed",
+   "max_abs": 0.00019955739772915988,
+   "lag_periods": 0.0
+  },
+  {
+   "detuning_MHz": 1.2,
+   "kind": "component",
+   "max_abs": 0.0037011565911245214,
+   "lag_periods": 0.8
+  },
+  {
+   "detuning_MHz": 1.2,
+   "kind": "mixed",
+   "max_abs": 0.00019955739772917723,
+   "lag_periods": 0.0
+  },
+  {
+   "detuning_MHz": 1.4,
+   "kind": "component",
+   "max_abs": 0.004003023038071485,
+   "lag_periods": 1.3
+  },
+  {
+   "detuning_MHz": 1.4,
+   "kind": "mixed",
+   "max_abs": 0.000199557397729146,
+   "lag_periods": 0.0
+  },
+  {
+   "detuning_MHz": 1.6,
+   "kind": "component",
+   "max_abs": 0.005191435027947722,
+   "lag_periods": 16.8
+  },
+  {
+   "detuning_MHz": 1.6,
+   "kind": "mixed",
+   "max_abs": 0.00019955739772908009,
+   "lag_periods": 0.0
+  }
+ ],
+ "signed_ranges": [
+  {
+   "nc": 7,
+   "kind": "component",
+   "duration": "6",
+   "evolution": [
+    0.00706219848517378,
+    0.020866260338136596
+   ],
+   "ensemble": [
+    -0.003959291184009594,
+    -0.0014123605018958635
+   ],
+   "change": [
+    0.004964009302876982,
+    0.016906969154127004
+   ],
+   "opposite_signs": 9
+  },
+  {
+   "nc": 7,
+   "kind": "mixed",
+   "duration": "6",
+   "evolution": [
+    0.00010197240940787242,
+    0.0005673059096792048
+   ],
+   "ensemble": [
+    0.02530433095899167,
+    0.02538451852181192
+   ],
+   "change": [
+    0.025486490931219793,
+    0.025924226204272264
+   ],
+   "opposite_signs": 0,
+   "norm_only": 0.02560662013411752,
+   "max_abs_raw_ratio_minus_one": 0.00032605889469672356
+  },
+  {
+   "nc": 7,
+   "kind": "component",
+   "duration": "12",
+   "evolution": [
+    0.009746550066011737,
+    0.02247523742889652
+   ],
+   "ensemble": [
+    -0.004830534795880051,
+    -0.001263895148329051
+   ],
+   "change": [
+    0.00739548450999578,
+    0.01764470263301647
+   ],
+   "opposite_signs": 9
+  },
+  {
+   "nc": 7,
+   "kind": "mixed",
+   "duration": "12",
+   "evolution": [
+    0.00011468424718705986,
+    0.0006708936004636986
+   ],
+   "ensemble": [
+    0.025283726704736696,
+    0.025376912707525085
+   ],
+   "change": [
+    0.025491596954712144,
+    0.0259667543555777
+   ],
+   "opposite_signs": 0,
+   "norm_only": 0.02560662013411752,
+   "max_abs_raw_ratio_minus_one": 0.0003697350404316957
+  },
+  {
+   "nc": 7,
+   "kind": "component",
+   "duration": "24",
+   "evolution": [
+    0.010252115140423762,
+    0.029304249802829675
+   ],
+   "ensemble": [
+    -0.004075097368418211,
+    -0.0004816649899123373
+   ],
+   "change": [
+    0.00850207481860734,
+    0.025229152434411463
+   ],
+   "opposite_signs": 9
+  },
+  {
+   "nc": 7,
+   "kind": "mixed",
+   "duration": "24",
+   "evolution": [
+    0.00012079963863140455,
+    0.0008123601435529714
+   ],
+   "ensemble": [
+    0.025269338107125033,
+    0.025374712471047563
+   ],
+   "change": [
+    0.025495512109678965,
+    0.02609649519707313
+   ],
+   "opposite_signs": 0,
+   "norm_only": 0.02560662013411752,
+   "max_abs_raw_ratio_minus_one": 0.0005030016429139472
+  },
+  {
+   "nc": 7,
+   "kind": "component",
+   "duration": "inf",
+   "evolution": [
+    0.04839079696720607,
+    0.10350698058793148
+   ],
+   "ensemble": [
+    0.0005457989128288022,
+    0.012829211466941232
+   ],
+   "change": [
+    0.04893659588003488,
+    0.10876684858174668
+   ],
+   "opposite_signs": 0
+  },
+  {
+   "nc": 7,
+   "kind": "mixed",
+   "duration": "inf",
+   "evolution": [
+    0.00027092210216086087,
+    0.004215835970208251
+   ],
+   "ensemble": [
+    0.02523658290232044,
+    0.025367099245401786
+   ],
+   "change": [
+    0.02563802134756265,
+    0.029452418872528693
+   ],
+   "opposite_signs": 0,
+   "norm_only": 0.02560662013411752,
+   "max_abs_raw_ratio_minus_one": 0.003962504068006245
+  },
+  {
+   "nc": 8,
+   "kind": "component",
+   "duration": "6",
+   "evolution": [
+    0.00361173827674682,
+    0.011458751268771168
+   ],
+   "ensemble": [
+    -0.002019629946197136,
+    -0.0008157219816718656
+   ],
+   "change": [
+    0.0021392814860261653,
+    0.009439121322574033
+   ],
+   "opposite_signs": 9
+  },
+  {
+   "nc": 8,
+   "kind": "mixed",
+   "duration": "6",
+   "evolution": [
+    2.6746601983247824e-05,
+    0.00015350177933605956
+   ],
+   "ensemble": [
+    0.01256825144489752,
+    0.012589672720993211
+   ],
+   "change": [
+    0.01261641932297646,
+    0.012735223103364623
+   ],
+   "opposite_signs": 0,
+   "norm_only": 0.012645362545027683,
+   "max_abs_raw_ratio_minus_one": 9.1019714710594e-05
+  },
+  {
+   "nc": 8,
+   "kind": "component",
+   "duration": "12",
+   "evolution": [
+    0.004470790777440229,
+    0.011901788244757657
+   ],
+   "ensemble": [
+    -0.0024230090682072804,
+    -0.0007861443977146529
+   ],
+   "change": [
+    0.003082383899996447,
+    0.009478779176550376
+   ],
+   "opposite_signs": 9
+  },
+  {
+   "nc": 8,
+   "kind": "mixed",
+   "duration": "12",
+   "evolution": [
+    3.000308428948021e-05,
+    0.00017923631829603944
+   ],
+   "ensemble": [
+    0.012563337081748565,
+    0.012587951315438639
+   ],
+   "change": [
+    0.01261795439972812,
+    0.012745557640798108
+   ],
+   "opposite_signs": 0,
+   "norm_only": 0.012645362545027683,
+   "max_abs_raw_ratio_minus_one": 0.00010148862488890131
+  },
+  {
+   "nc": 8,
+   "kind": "component",
+   "duration": "24",
+   "evolution": [
+    0.005103287311834065,
+    0.016758011708464863
+   ],
+   "ensemble": [
+    -0.0020639087998561133,
+    -0.0004046659306528914
+   ],
+   "change": [
+    0.004219867754447961,
+    0.014694102908608748
+   ],
+   "opposite_signs": 9
+  },
+  {
+   "nc": 8,
+   "kind": "mixed",
+   "duration": "24",
+   "evolution": [
+    3.16885361114594e-05,
+    0.00020857672588574553
+   ],
+   "ensemble": [
+    0.012559818033113969,
+    0.01258734944598391
+   ],
+   "change": [
+    0.01261903798209537,
+    0.012772436247879502
+   ],
+   "opposite_signs": 0,
+   "norm_only": 0.012645362545027683,
+   "max_abs_raw_ratio_minus_one": 0.000128717742005513
+  },
+  {
+   "nc": 8,
+   "kind": "component",
+   "duration": "inf",
+   "evolution": [
+    0.02400360437849041,
+    0.06426841079539962
+   ],
+   "ensemble": [
+    0.00026873202647333295,
+    0.008278407425663601
+   ],
+   "change": [
+    0.024272336404963745,
+    0.07062394101696581
+   ],
+   "opposite_signs": 0
+  },
+  {
+   "nc": 8,
+   "kind": "mixed",
+   "duration": "inf",
+   "evolution": [
+    -0.0006940519304649648,
+    0.0017895422079901467
+   ],
+   "ensemble": [
+    0.012544690526738768,
+    0.012585399652362203
+   ],
+   "change": [
+    0.01185613484962081,
+    0.014340169853244817
+   ],
+   "opposite_signs": 3,
+   "norm_only": 0.012645362545027683,
+   "max_abs_raw_ratio_minus_one": 0.0017194647244220818
+  }
+ ],
+ "largest_tolerance_shift": {
+  "detuning_MHz": 0.0,
+  "nc": 7,
+  "kind": "component",
+  "preparation": "native",
+  "variant": "inf_fine",
+  "relative": 0.0
+ }
+}
