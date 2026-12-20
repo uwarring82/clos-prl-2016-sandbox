@@ -27,6 +27,8 @@ These are retrospective reconstructions. The [comparison with the manuscript](20
 
 ## Observation windows
 
+**Unscored protocol · [Does the decline continue?](2026-12-20-relax-plan.md)** The [archived pilot](../results/relax/pilot.json) motivated a new one- to four-ion test of four-period spin fluctuations. Compare periods 21–25 with 9–13, then check for rebounds through period 49. The [companion design](../experiments/relax/coverage.md) describes how to measure spin and mixed overlap on the same phase draws.
+
 **Changing preparation at fixed detuning.** The [two-factor forecast](2026-12-20-prep-plan.md) lost to the fitted preparation baseline at infinity and at 12 periods. Compare the [30 matched pairs](../results/fig4prep/transfer.png) with the ten separate mode swaps in the [results](2026-12-20-prep-results.md). The [purity-only lock](2026-12-20-prep-lock.md) preceded the spin readout.
 
 **Before extrapolating to five ions**, read the [forecast amendment](2026-12-20-prep-amend.md). The two cap-96 spin traces give a 12-period SD near 0.123 at resonance. The seven predictions concern other detunings. The original 0.06282 is a conditional model output. There is no replacement SD estimate. [Trace replay](../experiments/fig4prep/five_check.py) · [Numerical comparison](../results/fig4prep/five_check.json)

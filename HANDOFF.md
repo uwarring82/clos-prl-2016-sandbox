@@ -2,6 +2,12 @@
 
 [Reading guide](notes/INDEX.md) · [Pre-release scope](RELEASE.md) · [18 December checkpoint](https://github.com/uwarring82/clos-prl-2016-sandbox/blob/1110adac61c2/HANDOFF.md)
 
+## Before five ions · Spin relaxation
+
+The [ED protocol](notes/2026-12-20-relax-plan.md) is frozen for review. The [pilot replay](results/relax/pilot.json) uses existing traces. No new setting has been run. Verify the receipt and run the [synthetic checks](experiments/relax/test_relax.py) before using the [driver](experiments/relax/run.py). The primary contrast is four ions at periods 21–25 versus 9–13, with all four counts observed through period 49. Score the complete grid with [score.py](experiments/relax/score.py). Preserve the distinction between local variance, displacement of the mean and infinite-time SD.
+
+The [stochastic design](experiments/relax/coverage.md) needs a separate execution freeze. Carry both spin and mixed overlap on each draw, and preserve the original seven five-ion detunings.
+
 ## Current decision · Five ions
 
 Read the [forecast amendment](notes/2026-12-20-prep-amend.md) alongside the [locked predictions](notes/2026-12-20-prep-lock.md) and [results](notes/2026-12-20-prep-results.md). The full model failed twice. With occupations varied at fixed Hamiltonian, the preparation term alone gave log-SD change RMSE 0.0152 at infinity and 0.1719 at 12 periods. The frozen gain correction worsened every scale arm. The between-count fit cannot distinguish all effects of ion count, preparation and bath energy.
