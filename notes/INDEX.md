@@ -27,7 +27,7 @@ These are retrospective reconstructions. The [comparison with the manuscript](20
 
 ## Observation windows
 
-**Proposed test · [Changing thermal preparation](2026-12-20-prep-plan.md).** The [frozen forecasts](../results/fig4prep/frozen.json) compare changed and nominal occupations at fixed detuning and separate the five-ion predictions at 12 periods and infinity. No new outcomes have been scored.
+**Preparation or gain? · [Changing thermal preparation](2026-12-20-prep-results.md).** Forty changed occupations at fixed Hamiltonian, forecast from a [frozen protocol](2026-12-20-prep-plan.md) and a [purity-only lock](2026-12-20-prep-lock.md). The two-factor model failed its criterion. The preparation exponent fitted across ion counts transferred at infinite time and was too small at 12 periods. The gain term did not transfer. The five-ion predictions remain untested.
 
 **Mixed or component dimension?** [Twenty held-out detunings](2026-12-20-mix-results.md) separate a predictive advantage for the mixed dimension from a common scaling exponent. Compare the [forecast plot](../results/fig4fresh/forecasts.png) with interpolation before interpreting the slopes. The same note covers the mixed return benchmark and four-ion preparation bounds. [Protocol](2026-12-20-mix-plan.md) · [Prediction lock](2026-12-20-mix-lock.md) · [Independent replay](../experiments/fig4fresh/independent.py)
 
