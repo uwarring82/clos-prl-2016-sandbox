@@ -37,6 +37,7 @@
  "emails": [],
  "path_prefixes": [],
  "tokens": [
+  "notes/timestamps/2026-12-20-fig4-time-plan",
   "b7f1d7bea783d98119781ff2966b3939f9958346/",
   "c42f4f2d834f8215e0fbdb331d3c886cbe209c96",
   "com/uwarring82/iontrap-dynamics/blob/b7f1d7bea783d98119781ff2966b3939f9958346/legacy/clos",
@@ -185,7 +186,9 @@
   "notes/timestamps/2026-12-19-phases.tsq": "52b924487f9d6fa8c7ea11fef215fc9a0c5d9c3ae158c56c77c0f036472ad1d6",
   "notes/timestamps/2026-12-19-phases.tsr": "6df40a858378690d1a272453547a8f0d7de46461602a8dbb346085f47608337b",
   "notes/timestamps/2026-12-19-ed-mps.tsq": "66e4bcba5f9d08007c3e78dfc26ff63da35f7c09f17d16c87382410b522e3903",
-  "notes/timestamps/2026-12-19-ed-mps.tsr": "bed35af5599bb210c8bb115970d03b490b552ebcdd4ced9627bc0ce89f18e77d"
+  "notes/timestamps/2026-12-19-ed-mps.tsr": "bed35af5599bb210c8bb115970d03b490b552ebcdd4ced9627bc0ce89f18e77d",
+  "notes/timestamps/2026-12-20-fig4-time-plan.tsq": "0cb292e80541fca25cf2338ac7353f3eeb5ad1235a9d36ccc227fae8e3a72cf9",
+  "notes/timestamps/2026-12-20-fig4-time-plan.tsr": "91ecb94f63dbdf737d8a37bdb4c97c962f7ed5faa7caee71d0729f46346c26e7"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
