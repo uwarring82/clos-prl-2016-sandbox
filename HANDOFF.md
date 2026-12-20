@@ -6,11 +6,16 @@
 
 The solver stack through `ebf3b27`, fresh-phase audit at `fdd68bb` and timing comparison at `65adb07` are included with their histories. Use the [cap-96 path amendment](bench/methods/CAP96.md) before replaying either run. The two sets of trace files differ, and both are retained. The [phase audit](notes/2026-12-19-phases.md) qualifies the initial five-ion typicality discrepancy. [Dense versus MPS timings](notes/2026-12-19-ed-mps.md) compare specific implementations at unequal accuracy.
 
-## Next physics question
+## Fig. 4(b) checkpoint
 
-How much of the apparent Fig. 4(b) slope can a finite window produce? The [review](notes/2026-12-18-review.md) assigns roughly 64% of within-count log-dimension variation to four ions in the restricted artwork fit. Use distinct settings with separate ion intercepts and also report the pooled slope. Keep the 27 settings at one to three ions separate from a second tier adding nine four-ion settings. The tractable four-ion cutoff 6 belongs to the dynamics row of Table II. The Fig. 4 dimension row used 12.
+The integrated baseline is the [v0.1.0 pre-release](https://github.com/uwarring82/clos-prl-2016-sandbox/releases/tag/v0.1.0). The [protocol](notes/2026-12-20-fig4-time-plan.md) was frozen at `c8f0eaf7b2b9` and stamped before execution at `65fb83a094a0`. The [results](notes/2026-12-20-fig4-time.md) cover 72 ED runs and all 36 distinct settings without exclusions. The within-count change is +0.06231 in tier 1 and +0.12106 with four ions included. Both matched-window predictors miss their target. Verify with the two commands below.
 
-Freeze a protocol before computing the setting grid. Compare finite and infinite spin fluctuations by dense ED. Measure sensitivity of the spin SD and effective dimensions separately. Include component and full-mixture return probabilities, matched and deliberately mismatched lengths and a constant baseline within ion count. The five-ion high-dimension region remains open. Thermal component sampling needs an accurate return integral before inversion.
+```sh
+python -I tools/verify_notes.py 2026-12-20-fig4-time-plan 2026-12-20-fig4-time
+python -I experiments/fig4time/verify_fig4.py
+```
+
+The next priority is truncation. All nine four-ion settings fail both dimension checks. The higher cutoff 6 belongs to the dynamics row of Table II. The historical Fig. 4 dimension row used 12. Prespecify a larger-box comparison or matrix-free return benchmark against the saved ED records. Validate the integrated return before inversion, and handle cross terms separately for mixed purity. At one to three ions, refine the sampling rate for the nine six-period SDs that missed 1%. Keep these follow-ups distinct from the original frozen scores. The high-dimension five-ion points remain open.
 
 ## Independent method work
 

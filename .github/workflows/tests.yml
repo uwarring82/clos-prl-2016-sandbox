@@ -21,6 +21,16 @@ jobs:
             2026-12-18-{phase-plan,phase,reversal,residual,transfer-plan,transfer-lock,transfer}
       - run: python -m pip install numpy scipy matplotlib pytest
       - run: cd numerics && python -m pytest -q
+      - name: Check the Fig. 4(b) protocol, ED observables and scoring
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -I tools/verify_notes.py 2026-12-20-fig4-time-plan 2026-12-20-fig4-time
+          python -I experiments/fig4time/test_fig4_ed.py
+          python -I experiments/fig4time/test_fig4_study.py
+          python -I experiments/fig4time/test_quadrature.py
+          python -I experiments/fig4time/verify_fig4.py
       - name: Check the matrix-free and MPS solvers and the saved controls
         env:
           OPENBLAS_NUM_THREADS: "1"
