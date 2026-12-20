@@ -202,7 +202,9 @@
   "notes/timestamps/2026-12-20-fig4-return.tsq": "ee49fe09217a7260bc2fb4b2b49f899d6b6c9b1672141ecd2411a9dbd565f2f0",
   "notes/timestamps/2026-12-20-fig4-return.tsr": "8b76157c2dbff0d12cbecff3cd807e712e05cfecb0597efe9e31dd87922bab74",
   "notes/timestamps/2026-12-20-mix-plan.tsq": "13a96a308a66adcd336178862310cc2a52f8e359b3ae9618c142acf519d54a7a",
-  "notes/timestamps/2026-12-20-mix-plan.tsr": "657d7dbe016ea3dd5dcd13678e5c7a5dbbc12916954c188f857ed1e7f950ab4b"
+  "notes/timestamps/2026-12-20-mix-plan.tsr": "657d7dbe016ea3dd5dcd13678e5c7a5dbbc12916954c188f857ed1e7f950ab4b",
+  "notes/timestamps/2026-12-20-mix-lock.tsq": "37568a0a899b026eb9649b6f3a56badabe1e9d03547c4ebcf8e5efb12e1f1bcb",
+  "notes/timestamps/2026-12-20-mix-lock.tsr": "3775ebe6ab1aa8a3690373d3cec93417d264dbd0752d2b4acd49258cd5e3ede7"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
