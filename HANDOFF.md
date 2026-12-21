@@ -2,6 +2,20 @@
 
 [Reading guide](notes/INDEX.md) · [Pre-release scope](RELEASE.md) · [18 December checkpoint](https://github.com/uwarring82/clos-prl-2016-sandbox/blob/1110adac61c2/HANDOFF.md)
 
+## Ready to run · Low-signal benchmark
+
+The [calibration protocol](notes/2026-12-21-low-signal-plan.md) at `96a504b905ad` was timestamped at 06:46:11 UTC on 21 December. This branch carries the receipt. **No prospective draw has been generated.** The [resonance replay](results/low_signal/pilot.json) and PR #27’s deterministic signals are prior information. Keep the signed plan and all its inputs unchanged.
+
+Start on a results branch from this receipt revision. The following commands verify the plan, then run all twelve cells. Repeating the last command resumes from complete parts. The [driver](experiments/low_signal/run.py) can also schedule distinct cells separately. See the [execution instructions](notes/2026-12-21-low-signal-plan.md#execution-after-receipt) for resources and independent rescoring.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -I tools/verify_notes.py 2026-12-21-low-signal-plan
+python -I experiments/low_signal/run.py all results/low_signal/calibration
+```
+
+Report the positive-signal and zero-boundary verdicts separately. Preserve the physical two-ion controls. The synthetic two-ion null has exactly zero change and keeps the original paired noise. The mixed-purity calibration at +700 kHz is a separate check on the same measurement strategy. Do not select among draw counts after scoring. Archive the complete records and a separately timestamped result note.
+
 ## Spin relaxation
 
 The [20-setting ED study](notes/2026-12-21-relax-results.md) is complete. Read the [frozen protocol](notes/2026-12-20-relax-plan.md), [supplements](notes/2026-12-20-relax-amend.md) and [record clarifications](PROVENANCE.md#relaxation-record-check) together. The four-ion ratio of local SDs at 21–25 versus 9–13 is 0.643 across five detunings. Both criteria hold in all six frozen cases and the cutoff-7 checks. Every late window is compared with 9–13. A rise between neighbouring windows is compatible with the sustained label.
@@ -21,11 +35,9 @@ cmp "$work/supplement.json" results/relax/supplement.json
 python -I "$p/audit.py" > "$work/audit.json"
 ```
 
-## Proposed next test · Joint spin and purity benchmark
+## Five-ion extension after calibration
 
-1. Freeze the [stochastic benchmark](experiments/relax/coverage.md) separately before sampling. Set the seeds, independent batch counts, sample sizes, quadrature, interval methods and resource limits. Check 95% interval coverage at 16 draws against full-support ED for two and three ions. Compare both mixed-overlap estimators at equal propagation cost, check reciprocal bias and keep the cutoff-8 four-ion case separate.
-2. Use the same draws for the spin trace. Check coverage of **paired changes in local spin variance**, retaining whole trajectories when resampling. Use independent cross-draw products to remove the positive noise term. Keep negative estimates visible. Validate the planned late windows as well as the purity integral.
-3. For five ions, make the extension past period 13 the priority. The proposed horizon is **period 49** at all seven original detunings, subject to the benchmark and a cost check. Freeze the horizon and contrasts before a run. Keep the 12-period purity, SD over 1–13 and variance contrast of 21–25 against 9–13. Report every four-period window, including 33–37 and 45–49. Five ions lack an ED stationary reference, so the four-ion threshold cannot be transferred directly.
+Prioritise the spin trace beyond period 13. The proposed horizon is **period 49** at all seven original detunings, subject to the benchmark and a cost check. Freeze the boxes, horizon, draw count and contrasts before a run. Reuse identical phases on shared occupations across boxes and pair deletions by trajectory. Keep the 12-period purity, SD over 1–13 and variance contrasts of 21–25 and 45–49 against 9–13. Report every four-period window including 33–37. Five ions lack an ED stationary reference, so the four-ion threshold cannot be transferred directly. The four-ion cutoff-8 purity calculation remains a separate large-box check.
 
 ## Five-ion forecasts to preserve
 

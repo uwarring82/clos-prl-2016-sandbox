@@ -20,7 +20,7 @@ Times are indicative wall times for the small commands below on Linux x86-64, Py
 
 In the [four-ion simulation](notes/2026-12-21-relax-results.md), spin fluctuations fell at **all five detunings** between periods 9–13 and 21–25. The local spin standard deviation (SD) fell from **2.26 to 1.45 times** the stationary scale for a four-period window, taking the geometric mean across detunings. Only four ions met both [prespecified criteria](notes/2026-12-20-relax-plan.md) for continued and sustained decline.
 
-In the [late-time comparison](notes/INDEX.md#spin-relaxation), periods 33–37 are the first sampled window where all five SDs lie inside their respective central 95% ranges. They remain inside through the final rebound at 45–49. The calculation leaves the equilibration time open. The archived five-ion spin traces stop at period 13.
+In the [late-time comparison](notes/INDEX.md#spin-relaxation), periods 33–37 are the first sampled window where all five SDs lie inside their respective central 95% ranges. They remain inside through the final rebound at 45–49. The calculation leaves the equilibration time open. The archived five-ion spin traces stop at period 13. The [low-signal benchmark](notes/2026-12-21-low-signal-plan.md) is frozen and unscored. It tests how well 16 random-phase draws resolve late fluctuations.
 
 ## What the evidence supports
 
@@ -79,8 +79,8 @@ cmp "$work/relax.json" results/relax/score.json
 
 [Pre-release scope](RELEASE.md) · [Current handoff](HANDOFF.md)
 
-- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. Together these jobs check 52 DFN receipts, including earlier explorer and solver revisions, and compare the two cap-96 pairs.
-- **Study replays in CI** cover the [matrix-free overlap and scores](notes/2026-12-20-mix-results.md), [preparation scores, cutoff checks and resonance traces](notes/2026-12-20-prep-amend.md) and [relaxation scores and supplement table](HANDOFF.md#spin-relaxation). The relaxation audit also rebuilds one four-ion setting with the complex solver.
+- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. Together these jobs check 53 DFN receipts, including earlier explorer and solver revisions, and compare the two cap-96 pairs.
+- **Study replays in CI** cover the [matrix-free overlap and scores](notes/2026-12-20-mix-results.md), [preparation scores, cutoff checks and resonance traces](notes/2026-12-20-prep-amend.md) and [relaxation scores and supplement table](HANDOFF.md#spin-relaxation). The relaxation audit also rebuilds one four-ion setting with the complex solver. For the low-signal benchmark CI checks the archived pilot and deterministic fixtures only.
 - **On pushes to main or manual dispatch**, [Pages](.github/workflows/pages.yml) independently checks the explorer build and publishes the [site](https://uwarring82.github.io/clos-prl-2016-sandbox/). Each note links to source and, where available, its verification revision. [Actions history](https://github.com/uwarring82/clos-prl-2016-sandbox/actions).
 - **Manual work** includes external PDF and legacy comparisons, full trajectory generation and larger solver sweeps. A [DFN timestamp](PROVENANCE.md#dfn-timestamp) establishes that a digest existed by issuance. It cannot certify the physics or historical attribution.
 

@@ -42,6 +42,8 @@ At four ions the paired ratio is **0.643**. All seven windows from 21–25 to 45
 
 **Why the window matters.** Across two to four ions, the mean negative slope of log SD against log inverse initial purity rises from 0.18 to 0.33, 0.46 and 0.51 over successive 12-period windows, compared with 0.56 at infinity. This is consistent with the early transient flattening the trend. The four-ion mixed purity at 12 periods exceeds its limit by 0.82% at +57 kHz and 5.51% at +857 kHz. Moving a fixed-length window can change spin SD while leaving the purity of the time-averaged state unchanged.
 
+**[Can 16 draws resolve a weak signal?](2026-12-21-low-signal-plan.md) · Frozen, unscored.** The [archived five-ion pilot](../results/low_signal/pilot.json) covers resonance through period 13. The new benchmark tests interval coverage against exact four-ion variances, weaker signals, a zero-signal boundary and a two-ion control with exactly zero change. [Execution handoff](../HANDOFF.md) · [Code](../experiments/low_signal/)
+
 ## Observation windows
 
 **Changing preparation at fixed detuning.** The [two-factor forecast](2026-12-20-prep-plan.md) lost to the fitted preparation baseline at infinity and at 12 periods. Compare the [30 matched pairs](../results/fig4prep/transfer.png) with the ten separate mode swaps in the [results](2026-12-20-prep-results.md). The [purity-only lock](2026-12-20-prep-lock.md) preceded the spin readout.
