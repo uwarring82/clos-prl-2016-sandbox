@@ -1,0 +1,141 @@
+{
+ "rescore": {
+  "max_abs_difference": 8.881784197001252e-16,
+  "verdicts": {
+   "primary_n1": [
+    false,
+    0,
+    false
+   ],
+   "primary_n2": [
+    false,
+    0,
+    false
+   ],
+   "primary_n3": [
+    false,
+    0,
+    false
+   ],
+   "primary_n4": [
+    true,
+    7,
+    true
+   ],
+   "low_n1": [
+    false,
+    0,
+    false
+   ],
+   "low_n2": [
+    false,
+    0,
+    false
+   ],
+   "low_n3": [
+    false,
+    0,
+    false
+   ],
+   "low_n4": [
+    true,
+    7,
+    true
+   ],
+   "bridge_n1": [
+    false,
+    0,
+    false
+   ],
+   "bridge_n2": [
+    false,
+    0,
+    false
+   ],
+   "bridge_n3": [
+    false,
+    0,
+    false
+   ],
+   "bridge_n4": [
+    true,
+    7,
+    true
+   ],
+   "dense_n1": [
+    false,
+    0,
+    false
+   ],
+   "dense_n2": [
+    false,
+    0,
+    false
+   ],
+   "dense_n3": [
+    false,
+    0,
+    false
+   ],
+   "dense_n4": [
+    true,
+    7,
+    true
+   ],
+   "fine_n1": [
+    false,
+    0,
+    false
+   ],
+   "fine_n2": [
+    false,
+    0,
+    false
+   ],
+   "fine_n3": [
+    false,
+    0,
+    false
+   ],
+   "fine_n4": [
+    true,
+    7,
+    true
+   ],
+   "coarse_n1": [
+    false,
+    0,
+    false
+   ],
+   "coarse_n2": [
+    false,
+    0,
+    false
+   ],
+   "coarse_n3": [
+    false,
+    0,
+    false
+   ],
+   "coarse_n4": [
+    true,
+    7,
+    true
+   ]
+  }
+ },
+ "replay": {
+  "kHz": 657,
+  "dimension": 4802,
+  "9": {
+   "trace_max_abs": 1.1966816426678406e-13,
+   "sd_rel": -2.3148150063434514e-13
+  },
+  "21": {
+   "trace_max_abs": 1.375705105388647e-13,
+   "sd_rel": -5.309086503757499e-13
+  },
+  "sd_inf_rel": -1.3934164599938015e-08,
+  "mean_inf_abs": 3.4139358007223564e-15
+ }
+}

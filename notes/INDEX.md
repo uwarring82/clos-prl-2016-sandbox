@@ -27,7 +27,7 @@ These are retrospective reconstructions. The [comparison with the manuscript](20
 
 ## Observation windows
 
-**Unscored protocol · [Does the decline continue?](2026-12-20-relax-plan.md)** The [archived pilot](../results/relax/pilot.json) motivated a new one- to four-ion test of four-period spin fluctuations. Compare periods 21–25 with 9–13, then check for rebounds through period 49. The [companion design](../experiments/relax/coverage.md) describes how to measure spin and mixed overlap on the same phase draws.
+**Still relaxing at period 13? · [Four-ion spin fluctuations keep falling](2026-12-21-relax-results.md).** Twenty fresh settings through period 49 under a [frozen protocol](2026-12-20-relax-plan.md) with [two declared supplements](2026-12-20-relax-amend.md). At four ions the local SD is 2.26 times its stationary scale over periods 9–13 and 1.45 over 21–25. One to three ions show no continued decline. The slope across counts steepens in later windows. Five ions remain untested.
 
 **Changing preparation at fixed detuning.** The [two-factor forecast](2026-12-20-prep-plan.md) lost to the fitted preparation baseline at infinity and at 12 periods. Compare the [30 matched pairs](../results/fig4prep/transfer.png) with the ten separate mode swaps in the [results](2026-12-20-prep-results.md). The [purity-only lock](2026-12-20-prep-lock.md) preceded the spin readout.
 
