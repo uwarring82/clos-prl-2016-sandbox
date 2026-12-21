@@ -4,9 +4,11 @@
 
 ## Five-ion execution
 
-**Frozen and unrun.** Start a fresh results branch from the receipt-bearing head of `plan/five-ion-relaxation`. Read the [protocol](notes/2026-12-21-five-plan.md) and [forecast amendment](notes/2026-12-20-prep-amend.md). DFN stamped the protocol at 09:09:10 UTC on 21 December 2026. Verify all 28 hashes before sampling. The calibration applies to other ion counts. The five-ion spin intervals have no direct coverage test.
+**Paused before sampling.** Read the [dedicated five-ion handoff](notes/2026-12-21-five-handoff.md) for the compute options, timing estimates and outstanding 64-draw spin calibration. Neither run has started. The [frozen protocol](notes/2026-12-21-five-plan.md) and [forecast amendment](notes/2026-12-20-prep-amend.md) govern the study.
 
-The [cost projection](results/five_ions/budget.json) is about **116 worker-hours** for 448 main trajectories and 224 paired controls. Allow roughly 14½ hours on eight comparable workers or 58 hours on two, plus overhead. Check the available wall time and storage. Use a persistent directory and save completed parts as the run progresses. Keep all logs, including interrupted attempts.
+### Preflight only
+
+These checks verify the DFN receipt and 28 hashes, reproduce the budget and run deterministic fixtures. They generate no study trajectories.
 
 ```sh
 set -eu
@@ -19,7 +21,16 @@ python -I "$p/budget.py" > "$replay"
 cmp "$replay" "$out/budget.json"
 rm "$replay"
 for t in "$p"/test_*.py; do python -I "$t"; done
-# On the results branch, with a suitable worker count
+```
+
+### Run and audit
+
+Only after a host is selected and the maintainer resumes the study, use a fresh results branch and persistent storage. Adjust the worker count to the allocation.
+
+```sh
+set -eu
+p=experiments/five_ions
+out=results/five_ions
 python -I "$p/run.py" all "$out/study" --workers 8
 python -I "$p/run.py" score "$out/study" > "$out/score.json"
 ```
