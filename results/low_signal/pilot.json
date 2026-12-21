@@ -1,0 +1,169 @@
+{
+ "ions": 5,
+ "kHz": 0,
+ "prior_only": true,
+ "cutoffs": [
+  5,
+  11,
+  12,
+  9,
+  21
+ ],
+ "retained_mass": 0.9990157871,
+ "draws_per_seed": 16,
+ "inclusive_width_periods": 4,
+ "intervals_per_period": 10,
+ "ddof": 1,
+ "draw_sd_rms": "RMS over time of sample SD across draws",
+ "matvecs_per_period_by_rate": {
+  "10": 490,
+  "20": 660
+ },
+ "projected_minutes_to_49": {
+  "10": 14.541176449,
+  "20": 19.586074401
+ },
+ "archived_replay_0_to_13": {
+  "7": {
+   "workers": 8,
+   "seconds": 232.52223545,
+   "box_draw_sd_rms_1_to_13": 0.045541869679
+  },
+  "8": {
+   "workers": 8,
+   "seconds": 230.4213413,
+   "box_draw_sd_rms_1_to_13": 0.044846812292
+  }
+ },
+ "box_by_start": {
+  "1": {
+   "mps_variance": {
+    "spin96": 0.021301100021,
+    "phase96": 0.02130108976
+   },
+   "seed_7": {
+    "cross_variance": 0.022975920733,
+    "jackknife_se": 0.0013660271263,
+    "plugin_variance": 0.023162915164,
+    "plugin_excess_fraction": 0.0081387132657,
+    "draw_sd_rms": 0.054073786294
+   },
+   "seed_8": {
+    "cross_variance": 0.021427768891,
+    "jackknife_se": 0.001174389777,
+    "plugin_variance": 0.021593995311,
+    "plugin_excess_fraction": 0.0077575234849,
+    "draw_sd_rms": 0.051024525637
+   }
+  },
+  "5": {
+   "mps_variance": {
+    "spin96": 0.01258035734,
+    "phase96": 0.012581009047
+   },
+   "seed_7": {
+    "cross_variance": 0.012813957597,
+    "jackknife_se": 0.00039313244791,
+    "plugin_variance": 0.012925382659,
+    "plugin_excess_fraction": 0.0086956009609,
+    "draw_sd_rms": 0.04178118466
+   },
+   "seed_8": {
+    "cross_variance": 0.012593166868,
+    "jackknife_se": 0.00057853602055,
+    "plugin_variance": 0.012715624362,
+    "plugin_excess_fraction": 0.0097241222771,
+    "draw_sd_rms": 0.043812335336
+   }
+  },
+  "9": {
+   "mps_variance": {
+    "spin96": 0.011812979637,
+    "phase96": 0.011816312848
+   },
+   "seed_7": {
+    "cross_variance": 0.011878846457,
+    "jackknife_se": 0.00056769490991,
+    "plugin_variance": 0.011974227325,
+    "plugin_excess_fraction": 0.0080294722269,
+    "draw_sd_rms": 0.038663809913
+   },
+   "seed_8": {
+    "cross_variance": 0.01197165691,
+    "jackknife_se": 0.00081681847209,
+    "plugin_variance": 0.012064793052,
+    "plugin_excess_fraction": 0.0077797203275,
+    "draw_sd_rms": 0.0381869498
+   }
+  }
+ },
+ "raw_by_start": {
+  "1": {
+   "mps_variance": {
+    "spin96": 0.02125919102,
+    "phase96": 0.021259180779
+   },
+   "seed_7": {
+    "cross_variance": 0.022930716594,
+    "jackknife_se": 0.0013633395265,
+    "plugin_variance": 0.023117343122,
+    "plugin_excess_fraction": 0.0081387132657,
+    "draw_sd_rms": 0.054020566176
+   },
+   "seed_8": {
+    "cross_variance": 0.021385610674,
+    "jackknife_se": 0.0011720792155,
+    "plugin_variance": 0.021551510051,
+    "plugin_excess_fraction": 0.0077575234849,
+    "draw_sd_rms": 0.050974306641
+   }
+  },
+  "5": {
+   "mps_variance": {
+    "spin96": 0.012555606026,
+    "phase96": 0.012556256451
+   },
+   "seed_7": {
+    "cross_variance": 0.012788746685,
+    "jackknife_se": 0.00039235897667,
+    "plugin_variance": 0.012899952523,
+    "plugin_excess_fraction": 0.0086956009609,
+    "draw_sd_rms": 0.041740063079
+   },
+   "seed_8": {
+    "cross_variance": 0.012568390352,
+    "jackknife_se": 0.00057739777573,
+    "plugin_variance": 0.012690606916,
+    "plugin_excess_fraction": 0.0097241222771,
+    "draw_sd_rms": 0.043769214671
+   }
+  },
+  "9": {
+   "mps_variance": {
+    "spin96": 0.011789738106,
+    "phase96": 0.011793064759
+   },
+   "seed_7": {
+    "cross_variance": 0.011855475336,
+    "jackknife_se": 0.00056657799451,
+    "plugin_variance": 0.011950668546,
+    "plugin_excess_fraction": 0.0080294722269,
+    "draw_sd_rms": 0.038625756492
+   },
+   "seed_8": {
+    "cross_variance": 0.011948103188,
+    "jackknife_se": 0.00081521141676,
+    "plugin_variance": 0.012041056089,
+    "plugin_excess_fraction": 0.0077797203275,
+    "draw_sd_rms": 0.038149365711
+   }
+  }
+ },
+ "input_sha256": {
+  "bench/methods/results/n5.json": "11e3c7c609d475019aa3f3e26702fddb9416a644311232a89810d1cf401daf88",
+  "bench/methods/results/mps/n5_96_2.json": "a14791a0ffd885bb6827f8f09a2d1ef372ba97eab13c9e6fbd2ef3752baab357",
+  "bench/methods/results/mps/phase-audit/n5_96_2.json": "6a162821f614f7fb21b081afc8f6a4187ea888dad1c3064a25fd3b9e0d326cdd",
+  "bench/methods/results/phases/n5_s7.json": "57ca0ec9c7e50c360fa484265a6c7ec5c367d1fcbfa5dff65974a44792d1d406",
+  "bench/methods/results/phases/n5_s8.json": "f5fd993ed92b2c54c934caa830865ec60f02b15b86d4e26168a6b6e67178b377"
+ }
+}
