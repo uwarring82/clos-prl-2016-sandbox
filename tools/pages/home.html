@@ -23,6 +23,22 @@
   </figure>
 </div>
 
+<section id="relaxation" aria-labelledby="relax-heading">
+  <div>
+    <span class="kicker">Four ions · Simulation · 21 Dec 2026</span>
+    <h2 id="relax-heading">What happens after period&nbsp;13?</h2>
+    <p>Spin fluctuations fall at all five detunings. The standard deviation (SD) drops from <strong>2.26 to 1.45 times</strong> the stationary scale between periods 9–13 and 21–25, averaged geometrically.</p>
+    <p>Only the four-ion chain meets both criteria for continued and sustained decline. Periods 33–37 are the first window where all five SDs lie inside their respective late-time ranges. The final rebound also fits that scatter. The time to equilibrium remains open.</p>
+    <p class="meta">Exact diagonalisation · cutoff 6 · 20 intervals per period. The dashed line marks the root-mean-square SD of stationary four-period windows.</p>
+    <a href="notes/2026-12-21-relax-results.html">Study results →</a> · <a href="notes/INDEX.html#spin-relaxation">Compare 1–4 ions</a>
+  </div>
+  <div class="relax-plot">
+    <strong>Spin SD relative to the stationary scale</strong>
+    $relaxation
+    <p class="meta"><a href="$blob/results/relax/score.json">Scored windows</a> · <a href="$blob/results/relax/supplement.json">Late-time ranges</a> · <a href="notes/2026-12-20-relax-plan.html">Protocol</a></p>
+  </div>
+</section>
+
 <section aria-labelledby="figures">
   <div class="heading"><h2 id="figures">Reconstructing the figures</h2><a href="notes/INDEX.html#figure-provenance">Sources and scripts →</a></div>
   <p>These retrospective checks use the numerical archive and the <a href="https://arxiv.org/abs/1509.07712v2">authors’ manuscript</a>. The final APS artwork remains unverified.</p>
@@ -98,6 +114,16 @@
   <ul id="notes">$rows</ul>
 </section>
 <script>
+const detuning = document.getElementById('detuning');
+function showSeries() {
+  for (const plot of document.querySelectorAll('#relaxation [data-series]')) {
+    plot.hidden = plot.dataset.series !== detuning.value;
+  }
+}
+detuning.addEventListener('change', showSeries);
+detuning.parentElement.hidden = false;
+showSeries();
+
 const input = document.querySelector('.filter input');
 input.parentElement.hidden = false;
 input.addEventListener('input', () => {

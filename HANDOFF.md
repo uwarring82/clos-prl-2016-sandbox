@@ -1,19 +1,37 @@
-# Research handoff · 20 December 2026
+# Research handoff · 21 December 2026
 
 [Reading guide](notes/INDEX.md) · [Pre-release scope](RELEASE.md) · [18 December checkpoint](https://github.com/uwarring82/clos-prl-2016-sandbox/blob/1110adac61c2/HANDOFF.md)
 
-## Before five ions · Spin relaxation
+## Spin relaxation
 
-The [ED protocol](notes/2026-12-20-relax-plan.md) is frozen for review. The [pilot replay](results/relax/pilot.json) uses existing traces. No new setting has been run. Verify the receipt and run the [synthetic checks](experiments/relax/test_relax.py) before using the [driver](experiments/relax/run.py). The primary contrast is four ions at periods 21–25 versus 9–13, with all four counts observed through period 49. Score the complete grid with [score.py](experiments/relax/score.py). Preserve the distinction between local variance, displacement of the mean and infinite-time SD.
+The [20-setting ED study](notes/2026-12-21-relax-results.md) is complete. Read the [frozen protocol](notes/2026-12-20-relax-plan.md), [supplements](notes/2026-12-20-relax-amend.md) and [record clarifications](PROVENANCE.md#relaxation-record-check) together. The four-ion ratio of local SDs at 21–25 versus 9–13 is 0.643 across five detunings. Both criteria hold in all six frozen cases and the cutoff-7 checks. Every late window is compared with 9–13. A rise between neighbouring windows is compatible with the sustained label.
 
-The [stochastic design](experiments/relax/coverage.md) needs a separate execution freeze. Carry both spin and mixed overlap on each draw, and preserve the original seven five-ion detunings.
+Periods 33–37 are the first sampled window in which all five four-ion SDs lie inside their respective late-time central 95% ranges. All remain inside through 45–49. This observation is descriptive. The sample cannot locate an equilibration time or exclude later coherent beats. The mixed purity excess at 12 periods reaches 5.51% at +857 kHz. The near-resonance pilot was too narrow to establish saturation across detunings.
 
-## Current decision · Five ions
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+p=experiments/relax
+work=$(mktemp -d)
+python -I tools/verify_notes.py 2026-12-20-relax-plan 2026-12-20-relax-amend 2026-12-21-relax-results
+python -I "$p/score.py" results/relax/runs > "$work/score.json"
+cmp "$work/score.json" results/relax/score.json
+python -I "$p/supplement.py" table results/relax > "$work/supplement.json"
+cmp "$work/supplement.json" results/relax/supplement.json
+# Independent rescore plus one complex diagonalisation at +657 kHz
+python -I "$p/audit.py" > "$work/audit.json"
+```
+
+## Proposed next test · Joint spin and purity benchmark
+
+1. Freeze the [stochastic benchmark](experiments/relax/coverage.md) separately before sampling. Set the seeds, independent batch counts, sample sizes, quadrature, interval methods and resource limits. Check 95% interval coverage at 16 draws against full-support ED for two and three ions. Compare both mixed-overlap estimators at equal propagation cost, check reciprocal bias and keep the cutoff-8 four-ion case separate.
+2. Use the same draws for the spin trace. Check coverage of **paired changes in local spin variance**, retaining whole trajectories when resampling. Use independent cross-draw products to remove the positive noise term. Keep negative estimates visible. Validate the planned late windows as well as the purity integral.
+3. For five ions, make the extension past period 13 the priority. The proposed horizon is **period 49** at all seven original detunings, subject to the benchmark and a cost check. Freeze the horizon and contrasts before a run. Keep the 12-period purity, SD over 1–13 and variance contrast of 21–25 against 9–13. Report every four-period window, including 33–37 and 45–49. Five ions lack an ED stationary reference, so the four-ion threshold cannot be transferred directly.
+
+## Five-ion forecasts to preserve
 
 Read the [forecast amendment](notes/2026-12-20-prep-amend.md) alongside the [locked predictions](notes/2026-12-20-prep-lock.md) and [results](notes/2026-12-20-prep-results.md). The full model failed twice. With occupations varied at fixed Hamiltonian, the preparation term alone gave log-SD change RMSE 0.0152 at infinity and 0.1719 at 12 periods. The frozen gain correction worsened every scale arm. The between-count fit cannot distinguish all effects of ion count, preparation and bath energy.
 
 - **Retain the original G and mixed-dimension ranges** at all seven detunings. The SD centres remain conditional comparison values. Retire 0.06282 as the 12-period planning estimate. Do not infer a new absolute level from paired changes.
-- **Next test** the two stochastic mixed-overlap estimators in the [protocol](notes/2026-12-20-prep-plan.md) against full-support ED in a common finite box. Freeze seeds, independent batch counts, sample sizes, accuracy and interval-coverage criteria first. Check bias after inversion and vary the propagation basis separately. No new five-ion run has been made.
 - The [archived traces](results/fig4prep/five_check.json) are at zero detuning and 10 intervals per period. The seven settings use 0.20–1.60 MHz and 20 intervals per period. No mixed gain can be inferred from spin traces alone.
 
 ```sh

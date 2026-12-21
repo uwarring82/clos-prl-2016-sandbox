@@ -1,8 +1,8 @@
 # Reading guide
 
-[Figure provenance](#figure-provenance) · [Spin and modes](#spin-and-modes) · [Observation windows](#observation-windows) · [Solver studies](#solver-studies) · [Verification](#verification)
+[Figure provenance](#figure-provenance) · [Spin and modes](#spin-and-modes) · [Spin relaxation](#spin-relaxation) · [Observation windows](#observation-windows) · [Solver studies](#solver-studies) · [Verification](#verification)
 
-Start with [the Fig. 2 replay](2026-12-18-fig2-archive.md) for a numerical check or [open the explorer](../explorer/index.html) for a physical question. For the interpretation of thermalisation, read the [Fig. 4 review](2026-12-18-review.md) and [observation-window study](2026-12-18-windows.md) together. The former compares ion counts in the artwork. The latter varies the observation time in a noiseless one-ion calculation.
+Start with [the Fig. 2 replay](2026-12-18-fig2-archive.md) for a numerical check or [open the explorer](../explorer/index.html) for a physical question. For thermalisation, compare the [Fig. 4 review](2026-12-18-review.md) of the published symbols with the [simulations through period 49](#spin-relaxation).
 
 ## Figure provenance
 
@@ -25,9 +25,24 @@ These are retrospective reconstructions. The [comparison with the manuscript](20
 
 [Plan](2026-12-19-spin-plan.md) · [Frozen predictions](2026-12-19-spin-lock.md) · [Scores](2026-12-19-spin-result.md) · [Replay](../results/spin-prediction/README.md) · [Open question at 1.67 MHz](2026-12-19-spin-handoff.md)
 
-## Observation windows
+## Spin relaxation
 
-**Unscored protocol · [Does the decline continue?](2026-12-20-relax-plan.md)** The [archived pilot](../results/relax/pilot.json) motivated a new one- to four-ion test of four-period spin fluctuations. Compare periods 21–25 with 9–13, then check for rebounds through period 49. The [companion design](../experiments/relax/coverage.md) describes how to measure spin and mixed overlap on the same phase draws.
+**[Does a 13-period trace miss a later decline?](2026-12-21-relax-results.md)** The [frozen ED study](2026-12-20-relax-plan.md) follows one to four ions at the same five detunings from +57 to +857 kHz. Each entry is the geometric mean of local spin SD divided by the stationary root-mean-square SD for the same sampling and window length. A value of one marks the reference scale. Individual stationary windows can fluctuate around it.
+
+| Ions | Periods 1–5 | 9–13 | 21–25 | 33–37 | 45–49 | Continued decline |
+|---|---:|---:|---:|---:|---:|---|
+| 1 | 1.02 | 0.92 | 1.02 | 1.06 | 0.97 | Not met |
+| 2 | 1.06 | 0.95 | 0.85 | 1.03 | 1.01 | Not met |
+| 3 | 1.87 | 1.14 | 0.99 | 0.91 | 0.97 | Not met |
+| 4 | 3.34 | 2.26 | 1.45 | 1.12 | 1.19 | Met |
+
+At four ions the paired ratio is **0.643**. All seven windows from 21–25 to 45–49 qualify relative to 9–13, including the final rebound. The [score](../results/relax/score.json) gives the same verdict in all six frozen cases. Three ions already fall below the required 1.20 at periods 9–13.
+
+**[Two prespecified supplements](2026-12-20-relax-amend.md)** test the interpretation. At four ions each SD over 9–13 exceeds its own late-time 97.5th percentile. Three of five are inside the central 95% by 21–25. Periods 33–37 are the first sampled window with all five inside, and they stay inside through 45–49. These ranges describe 400 late windows per setting. They cannot date equilibration. Raising the cutoff from 6 to 7 changes local SDs by at most 3.3% and preserves both verdicts. [Supplement table](../results/relax/supplement.json) · [Replay](../HANDOFF.md#spin-relaxation) · [Timing and numerical clarifications](../PROVENANCE.md#relaxation-record-check)
+
+**Why the window matters.** Across two to four ions, the mean negative slope of log SD against log inverse initial purity rises from 0.18 to 0.33, 0.46 and 0.51 over successive 12-period windows, compared with 0.56 at infinity. This is consistent with the early transient flattening the trend. The four-ion mixed purity at 12 periods exceeds its limit by 0.82% at +57 kHz and 5.51% at +857 kHz. Moving a fixed-length window can change spin SD while leaving the purity of the time-averaged state unchanged.
+
+## Observation windows
 
 **Changing preparation at fixed detuning.** The [two-factor forecast](2026-12-20-prep-plan.md) lost to the fitted preparation baseline at infinity and at 12 periods. Compare the [30 matched pairs](../results/fig4prep/transfer.png) with the ten separate mode swaps in the [results](2026-12-20-prep-results.md). The [purity-only lock](2026-12-20-prep-lock.md) preceded the spin readout.
 

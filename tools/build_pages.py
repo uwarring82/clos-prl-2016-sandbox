@@ -113,6 +113,74 @@ def trace_plot():
     return "".join(svg) + "</svg>"
 
 
+def relaxation_plot():
+    """Render the primary four-ion series and each setting's own late-time range."""
+    folder = ROOT / "results/relax"
+    primary = json.loads((folder / "score.json").read_text())["cases"]["primary"]
+    scatter = json.loads((folder / "supplement.json").read_text())["null"]
+    starts = range(1, 46, 4)
+    detunings = ("57", "257", "457", "657", "857")
+    rows = primary["rows"]["4"]
+    series = {d: [rows[d]["local"][str(a)]["over_stationary"] for a in starts]
+              for d in detunings}
+    mean = [primary["summary"]["4"]["starts"][str(a)]["over_stationary"] for a in starts]
+    np.testing.assert_allclose(mean, np.exp(np.mean(np.log(list(series.values())), axis=0)))
+    # The first common window depends on both tails of each setting's distribution.
+    outside = {a for d in detunings for tail in ("above_97p5", "below_2p5")
+               for a in scatter[f"n4_{d}"][tail]}
+    if [a for a in starts if a not in outside] != [33, 37, 41, 45]:
+        raise ValueError("Check the late-time comparison on the home page")
+    options = ['<option value="mean">Geometric mean</option>']
+    figures = []
+
+    def x(start):
+        return 36 + 9 * (start - 1)
+
+    def y(ratio):
+        return 204 - 46 * ratio
+
+    def line(values, style):
+        points = " ".join(f"{x(a)},{y(v):.2f}" for a, v in zip(starts, values, strict=True))
+        return f'<polyline class="{style}" points="{points}" fill="none" stroke-linejoin="round"/>'
+
+    for key, values in {"mean": mean, **series}.items():
+        name = "Geometric mean" if key == "mean" else f"+{key} kHz"
+        description = ", ".join(f"{a}–{a+4}: {v:.3f}" for a, v in zip(starts, values, strict=True))
+        svg = ['<svg viewBox="0 0 466 255" role="img" '
+               f'aria-labelledby="relax-title-{key} relax-desc-{key}">',
+               f'<title id="relax-title-{key}">Four ions · {name} · local SD over stationary scale</title>',
+               f'<desc id="relax-desc-{key}">Window in drive periods and ratio. {description}.</desc>']
+        if key == "mean":
+            caption = 'Thin lines show the five detunings. The dark line is their geometric mean.'
+            svg.extend(line(v, "individual") for v in series.values())
+        else:
+            options.append(f'<option value="{key}">{name}</option>')
+            quantiles = scatter[f"n4_{key}"]["R_quantiles"]
+            lo, hi = quantiles["0.025"], quantiles["0.975"]
+            svg.append(f'<rect x="36" y="{y(hi):.2f}" width="396" height="{y(lo)-y(hi):.2f}" '
+                       'fill="#d5eae4"/>')
+            caption = (f'Shading shows the central 95% of 400 late windows at {name} '
+                       f'({lo:.2f}–{hi:.2f}× the stationary scale).')
+        for r in range(5):
+            style = 'stroke="#844921" stroke-dasharray="6 4" stroke-width="1.5"' if r == 1 else 'stroke="#cdd9d7"'
+            svg.append(f'<path d="M36 {y(r)}h396" {style}/>'
+                       f'<text x="29" y="{y(r)+5}" text-anchor="end">{r}×</text>')
+        svg.append(line(values, "selected-ratio"))
+        for a, v in zip(starts, values, strict=True):
+            svg.append(f'<text x="{x(a)}" y="225" text-anchor="middle">{a}</text>')
+            svg.append(f'<circle cx="{x(a)}" cy="{y(v):.2f}" r="4">'
+                       f'<title>Periods {a}–{a+4} · {v:.3f}×</title></circle>')
+            if a in (9, 21, 45):
+                svg.append(f'<text class="value" x="{x(a)}" y="{y(v)-12:.2f}" '
+                           f'text-anchor="middle">{v:.2f}</text>')
+        svg.append('<text x="234" y="250" text-anchor="middle">Window start (drive periods)</text></svg>')
+        hidden = '' if key == 'mean' else ' hidden'
+        figures.append(f'<figure data-series="{key}"{hidden}>' + ''.join(svg)
+                       + f'<figcaption>{caption}</figcaption></figure>')
+    return ('<label hidden>Detuning <select id="detuning">' + ''.join(options)
+            + '</select></label>' + ''.join(figures))
+
+
 def protect_math(text):
     """Keep $…$ and $$…$$ away from Markdown emphasis and escaping."""
     store = []
@@ -179,6 +247,10 @@ def record(note, rev):
         # Keep the new interpretation outside the signed Markdown.
         source += (' · <a href="2026-12-20-prep-amend.html">Later amendment to the '
                    'five-ion SD forecast</a>')
+    if note.stem in {"2026-12-20-relax-plan", "2026-12-20-relax-amend", "2026-12-21-relax-results"}:
+        source += (' · <a href="../index.html#relaxation">Four-ion plot</a>'
+                   f' · <a href="{GH}/blob/{SHA}/PROVENANCE.md#relaxation-record-check">'
+                   'Timing and numerical clarifications</a>')
     if not rev:
         return f'<p class="meta">{source}</p>'
     command = ("python -I tools/verify_fig2_note.py" if note.stem == "2026-12-18-fig2-archive"
@@ -221,7 +293,8 @@ def main(outdir):
         listing.append(f'<li>{stamp} <a href="notes/{stem}.html">{escape(title)}</a> {tag}</li>')
     body = Template((PAGES / "home.html").read_text(encoding="utf-8")).substitute(
         count=len(rows), rows="\n".join(listing), stamped=sum(bool(r[3]) for r in rows),
-        src=f"{GH}/tree/{SHA}", blob=f"{GH}/blob/{SHA}", trace=trace_plot())
+        src=f"{GH}/tree/{SHA}", blob=f"{GH}/blob/{SHA}", trace=trace_plot(),
+        relaxation=relaxation_plot())
     (out / "index.html").write_text(page("Spin dynamics in trapped ions", body, 0), encoding="utf-8")
     print(f"{out}: {len(rows)} notes, guide and explorer, built from {SHORT}")
 
