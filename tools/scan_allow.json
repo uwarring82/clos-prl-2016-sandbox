@@ -111,7 +111,10 @@
   "3a04d4e1f5daf1a69ee5b263c55091cabfe1ec5b",
   "f469785e1496cb9da5cd34f7686c3e0f4bef1268",
   "notes/2026-12-21-low-signal-plan",
-  "notes/timestamps/2026-12-21-low-signal-plan"
+  "notes/timestamps/2026-12-21-low-signal-plan",
+  "notes/2026-12-21-low-signal-results",
+  "notes/timestamps/2026-12-21-low-signal-results",
+  "timestamps/2026-12-21-low-signal-plan"
  ],
  "ipv4": [
   "127.0.0.1"
@@ -229,7 +232,9 @@
   "notes/timestamps/2026-12-21-relax-results.tsq": "5eef08255c66e2d5ddd308cb3f5143dbd34dcacc4fed4f5788d3fa45ee72534f",
   "notes/timestamps/2026-12-21-relax-results.tsr": "ee3253fcd2e15cb20883e64b10637d6ca4e0cff231d53ab125df5a2d3e9df652",
   "notes/timestamps/2026-12-21-low-signal-plan.tsq": "2ad72d82c88969578165d5c1c7be865e16d6b083b8e67d379f90e55631671fa7",
-  "notes/timestamps/2026-12-21-low-signal-plan.tsr": "d655ab7a3187fe4d87e84bfdadef8f1fa89d4553fbf8633c641a253ac8f3ba5c"
+  "notes/timestamps/2026-12-21-low-signal-plan.tsr": "d655ab7a3187fe4d87e84bfdadef8f1fa89d4553fbf8633c641a253ac8f3ba5c",
+  "notes/timestamps/2026-12-21-low-signal-results.tsq": "32fa64222343e7c788f34b9145bf1fcb3cf4cd5ae363cc6cd240d23a5f0efd43",
+  "notes/timestamps/2026-12-21-low-signal-results.tsr": "d87d039ac7047fbb30881fd35e46688d6df20444494602a3e5a109c83d549ffd"
  },
  "pdf_sha256": {
   "results/figures/Clos-2016-figure-comparison.pdf": "a55e92501f787fc526be622a89ed1807567165ba92249962e205b5dc85c94a85"
