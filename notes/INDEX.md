@@ -50,6 +50,8 @@ At four ions the paired ratio is **0.643**. All seven windows from 21–25 to 45
 
 [Full score](../results/low_signal/calibration/score.json) · [Independent replay](../experiments/low_signal/audit.py) · [Boundary counts](../experiments/low_signal/check_windows.py) · [Record check](../PROVENANCE.md#low-signal-record-check)
 
+**Next study · [Five ions through period 49](2026-12-21-five-plan.md).** The protocol is frozen and unscored. Its two paired changes compare 21–25 and 45–49 with 9–13 using 64 trajectories per detuning. The 16-draw controls share phases on common occupations and separate the change of dynamics from the change of support. The same paths give the 12-period mixed dimension and gain. See the [execution guide](../HANDOFF.md#five-ion-execution).
+
 ## Observation windows
 
 **Changing preparation at fixed detuning.** The [two-factor forecast](2026-12-20-prep-plan.md) lost to the fitted preparation baseline at infinity and at 12 periods. Compare the [30 matched pairs](../results/fig4prep/transfer.png) with the ten separate mode swaps in the [results](2026-12-20-prep-results.md). The [purity-only lock](2026-12-20-prep-lock.md) preceded the spin readout.

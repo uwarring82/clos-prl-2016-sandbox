@@ -2,6 +2,32 @@
 
 [Reading guide](notes/INDEX.md) · [Pre-release scope](RELEASE.md) · [18 December checkpoint](https://github.com/uwarring82/clos-prl-2016-sandbox/blob/1110adac61c2/HANDOFF.md)
 
+## Five-ion execution
+
+**Frozen and unrun.** Start a fresh results branch from the receipt-bearing head of `plan/five-ion-relaxation`. Read the [protocol](notes/2026-12-21-five-plan.md) and [forecast amendment](notes/2026-12-20-prep-amend.md). DFN stamped the protocol at 09:09:10 UTC on 21 December 2026. Verify all 28 hashes before sampling. The calibration applies to other ion counts. The five-ion spin intervals have no direct coverage test.
+
+The [cost projection](results/five_ions/budget.json) is about **116 worker-hours** for 448 main trajectories and 224 paired controls. Allow roughly 14½ hours on eight comparable workers or 58 hours on two, plus overhead. Check the available wall time and storage. Use a persistent directory and save completed parts as the run progresses. Keep all logs, including interrupted attempts.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+p=experiments/five_ions
+out=results/five_ions
+python -I tools/verify_notes.py 2026-12-21-five-plan
+replay=$(mktemp)
+python -I "$p/budget.py" > "$replay"
+cmp "$replay" "$out/budget.json"
+rm "$replay"
+for t in "$p"/test_*.py; do python -I "$t"; done
+# On the results branch, with a suitable worker count
+python -I "$p/run.py" all "$out/study" --workers 8
+python -I "$p/run.py" score "$out/study" > "$out/score.json"
+```
+
+The [driver](experiments/five_ions/run.py) validates completed parts on restart. To distribute work, replace the `all` invocation with disjoint jobs such as `python -I "$p/run.py" cell "$out/study" 200 main --part 0 --workers 2`. Use all seven settings, parts 0–7 for main and 0–1 for low and bridge. Preserve the exact seed rule. Do not select, replace or augment draws. Score once all 84 JSON parts are present. Write the score **outside** the parts directory.
+
+Commit the score before the audit. Independently recompute the 200 kHz statistics from saved paths, including paired deletions, nested lag integrals and box comparisons. Report signed intervals, the separate upper bound, flags and all seven outcomes. Use the actual completion times in the part files. Verify and timestamp the resulting note. A four-ion cutoff-8 purity calculation remains separate.
+
 ## Low-signal calibration
 
 The [calibration](notes/2026-12-21-low-signal-results.md) is complete. All positive-signal criteria passed. The separate zero-boundary check failed with 99.0% coverage at start 45. See the [pointwise counts and interpretation](PROVENANCE.md#low-signal-record-check). For the weak-signal variance at start 45, coverage was 94.6% and resolution 84.4%. These percentages describe four-ion noise at 16 draws.
@@ -36,10 +62,6 @@ cmp "$work/supplement.json" results/relax/supplement.json
 # Independent rescore plus one complex diagonalisation at +657 kHz
 python -I "$p/audit.py" > "$work/audit.json"
 ```
-
-## Five-ion extension after calibration
-
-Plan 64 draws for the spin trace beyond period 13. At unchanged per-draw noise this halves the noise-equivalent SD of the plug-in variance. It gives no direct calibration of five-ion coverage or power. The proposed horizon is **period 49** at all seven original detunings, subject to the benchmark and a cost check. Freeze the boxes, horizon, draw count and contrasts before a run. Reuse identical phases on shared occupations across boxes and pair deletions by trajectory. Keep the 12-period purity, SD over 1–13 and variance contrasts of 21–25 and 45–49 against 9–13. Report every four-period window including 33–37. Five ions lack an ED stationary reference, so the four-ion threshold cannot be transferred directly. The four-ion cutoff-8 purity calculation remains a separate large-box check.
 
 ## Five-ion forecasts to preserve
 

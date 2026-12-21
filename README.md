@@ -24,6 +24,8 @@ In the [late-time comparison](notes/INDEX.md#spin-relaxation), periods 33–37 a
 
 **Can 16 random-phase draws resolve a weak signal?** In the [four-ion calibration](notes/2026-12-21-low-signal-results.md), 94.6% of intervals contained the true variance at an imposed SD of 0.030 over periods 45–49. Only 84.4% excluded zero on the positive side. The positive-signal criteria passed. The [zero-signal check](notes/INDEX.md#low-signal-calibration) missed the 93–97% coverage target at 99.0%. Five-ion spin coverage is unknown.
 
+**Frozen, awaiting execution.** The [five-ion protocol](notes/2026-12-21-five-plan.md) compares spin variances over periods 21–25 and 45–49 with 9–13 at seven detunings. The same 64 trajectories per detuning supply the 12-period mixed purity. [Execution guide and estimated cost](HANDOFF.md#five-ion-execution).
+
 ## What the evidence supports
 
 | Status | Finding | Limit |
@@ -82,8 +84,8 @@ python -I experiments/low_signal/check_windows.py
 
 [Pre-release scope](RELEASE.md) · [Current handoff](HANDOFF.md)
 
-- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. Together these jobs check 54 DFN receipts, including earlier explorer and solver revisions, and compare the two cap-96 pairs.
-- **Study replays in CI** cover the [matrix-free overlap and scores](notes/2026-12-20-mix-results.md), [preparation scores, cutoff checks and resonance traces](notes/2026-12-20-prep-amend.md) and [relaxation scores and supplement table](HANDOFF.md#spin-relaxation). The relaxation audit also rebuilds one four-ion setting with the complex solver. The [low-signal checks](HANDOFF.md#low-signal-calibration) replay 120 parts, compare the complete score, count signed intervals and regenerate one four-ion batch.
+- **On push and pull request**, [tests](.github/workflows/tests.yml) check the imported files, run the numerics suite, rebuild the standalone explorer, test both solvers, check the research site and exercise Firefox. [Spin prediction evidence](.github/workflows/spin-prediction.yml) reconstructs all 240 forecasts and their scores from saved records. Together these jobs check 55 DFN receipts, including earlier explorer and solver revisions, and compare the two cap-96 pairs.
+- **Study replays in CI** cover the [matrix-free overlap and scores](notes/2026-12-20-mix-results.md), [preparation scores, cutoff checks and resonance traces](notes/2026-12-20-prep-amend.md) and [relaxation scores and supplement table](HANDOFF.md#spin-relaxation). The relaxation audit also rebuilds one four-ion setting with the complex solver. The [low-signal checks](HANDOFF.md#low-signal-calibration) replay 120 parts, compare the complete score, count signed intervals and regenerate one four-ion batch. CI verifies the five-ion receipt and budget and runs synthetic tests only for that study.
 - **On pushes to main or manual dispatch**, [Pages](.github/workflows/pages.yml) independently checks the explorer build and publishes the [site](https://uwarring82.github.io/clos-prl-2016-sandbox/). Each note links to source and, where available, its verification revision. [Actions history](https://github.com/uwarring82/clos-prl-2016-sandbox/actions).
 - **Manual work** includes external PDF and legacy comparisons, full trajectory generation and larger solver sweeps. A [DFN timestamp](PROVENANCE.md#dfn-timestamp) establishes that a digest existed by issuance. It cannot certify the physics or historical attribution.
 

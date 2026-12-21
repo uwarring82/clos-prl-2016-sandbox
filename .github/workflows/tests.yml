@@ -69,6 +69,18 @@ jobs:
           cmp "$RUNNER_TEMP/return-score.json" results/fig4return/score.json
           cmp "$RUNNER_TEMP/diagnostics.json" results/fig4return/diagnostics.json
           cmp "$RUNNER_TEMP/dimensions.csv" results/fig4return/dimensions.csv
+      - name: Check the five-ion plan, budget and deterministic fixtures
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -I tools/verify_notes.py 2026-12-21-five-plan
+          p=experiments/five_ions
+          python -I "$p/budget.py" > "$RUNNER_TEMP/five-budget.json"
+          cmp "$RUNNER_TEMP/five-budget.json" results/five_ions/budget.json
+          for test_file in "$p"/test_*.py; do
+            python -I "$test_file"
+          done
       - name: Verify the low-signal study, full score and independent batch replay
         env:
           OPENBLAS_NUM_THREADS: "1"
@@ -169,17 +181,3 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
-
-  note-receipt:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/plan/five-ion-relaxation'
-    runs-on: ubuntu-latest
-    permissions: {}
-    timeout-minutes: 3
-    steps:
-      - name: Request a fixed DFN receipt for 2026-12-21-five-plan
-        run: |
-          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgKjRueixUXiooQz8t5wn4KLTYjMLPgGZQj/paOEUdQzICCQDokk4lwOfFFgEB/w==' | base64 --decode > note.tsq
-          openssl ts -query -in note.tsq -text
-          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
-          openssl ts -reply -in note.tsr -text
-          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"
