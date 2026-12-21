@@ -40,6 +40,7 @@ jobs:
           python -I experiments/relax/score.py results/relax/runs > "$RUNNER_TEMP/relax-score.json"
           cmp "$RUNNER_TEMP/relax-score.json" results/relax/score.json
           python -I experiments/relax/supplement.py table results/relax > "$RUNNER_TEMP/relax-table.json"
+          cmp "$RUNNER_TEMP/relax-table.json" results/relax/supplement.json
           python -I experiments/relax/audit.py > "$RUNNER_TEMP/relax-audit.json"
           python -I experiments/relax/moments.py
           python -I experiments/relax/pilot.py > "$RUNNER_TEMP/pilot.json"

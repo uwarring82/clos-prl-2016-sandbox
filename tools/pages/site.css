@@ -57,6 +57,19 @@ legend { color: #bdd2d5; padding: 0; margin-bottom: .6rem }
 .key span::before { content: ''; display: inline-block; width: 1.2rem; border-top: 3px dotted #ffc37e; margin-right: .4rem; vertical-align: middle }
 .key span + span::before { border-top: 2px solid #8ce2d3 }
 section { padding: 2.2rem 0; border-top: 1px solid var(--line) }
+#relaxation { display: grid; align-items: center; grid-template-columns: 1fr 1.17fr; gap: 5% }
+#relax-heading { margin-top: .5rem }
+.relax-plot { min-width: 0; padding: 1.2rem 1.5rem; border: 1px solid var(--line); border-radius: .7rem }
+.relax-plot label:not([hidden]) { display: flex; align-items: center; gap: .75rem; margin-top: .65rem; font-size: .9rem }
+.relax-plot select { font: inherit; color: var(--ink); background: white; padding: .35rem; border: 1px solid #95aeaa; border-radius: .3rem }
+.relax-plot figure { margin: .55rem 0 }
+.relax-plot svg { width: 100%; display: block; font: 15px var(--sans); fill: var(--text) }
+.relax-plot .individual { stroke: #91a8a6; stroke-width: 1.25 }
+.relax-plot .selected-ratio { stroke: var(--accent); stroke-width: 3 }
+.relax-plot circle { fill: var(--accent); stroke: var(--paper); stroke-width: 1.2 }
+.relax-plot .value { paint-order: stroke; stroke: var(--paper); stroke-width: 5; fill: var(--ink); font-weight: 700 }
+.relax-plot figcaption { margin-top: .75rem; font-size: .9rem }
+.relax-plot p { margin: .5rem 0 0 }
 .heading { justify-content: space-between; margin-bottom: 1rem }
 .heading a, .figures article > a, .instrument a { font-weight: 560; font-size: .92rem }
 .figures { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.8rem; margin-top: 1.7rem }
@@ -93,6 +106,8 @@ pre { background: #eef2ef; font-size: .89rem }
 code { font-size: .92em }
 img { max-width: 100%; height: auto }
 @media (max-width: 52rem) {
+  #relaxation { grid-template-columns: 1fr; gap: 1.25rem }
+  .relax-plot { padding: .9rem }
   .intro, .instrument, .figures, .findings { grid-template-columns: 1fr; gap: 0 }
   .intro { margin: 1.6rem 0 2rem; gap: 1.5rem }
   .intro > div > p:not(.kicker,.meta) { max-width: none }
@@ -109,6 +124,8 @@ img { max-width: 100%; height: auto }
   .note { margin-top: 1.3rem }
 }
 @media (max-width: 28rem) {
+  .relax-plot svg { font-size: 19px }
+  .relax-plot label:not([hidden]) { flex-wrap: wrap; gap: .25rem .6rem }
   nav { gap: .4rem .65rem; font-size: .79rem }
   .intro h1 { font-size: 2.8rem }
   .actions { gap: .85rem; font-size: .86rem }
