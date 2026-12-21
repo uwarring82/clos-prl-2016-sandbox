@@ -78,6 +78,8 @@ jobs:
           p=experiments/low_signal
           python -I "$p/pilot.py" > "$RUNNER_TEMP/low-signal-pilot.json"
           cmp "$RUNNER_TEMP/low-signal-pilot.json" results/low_signal/pilot.json
+          python -I "$p/run.py" score results/low_signal/calibration > "$RUNNER_TEMP/low-signal-score.json"
+          python -I "$p/audit.py" > "$RUNNER_TEMP/low-signal-audit.json"
           python -I "$p/test_operators.py"
           python -I "$p/test_purity.py"
           python -I "$p/test_study.py"
@@ -166,3 +168,17 @@ jobs:
         run: |
           python -m playwright install --with-deps firefox
           python -I explorer/check_ui.py
+
+  note-receipt:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/study/low-signal'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Request a fixed DFN receipt for 2026-12-21-low-signal-results
+        run: |
+          printf '%s' 'MEQCAQEwMTANBglghkgBZQMEAgEFAAQgvnDrWQGlyGPzgwJt5+5EyGtSAYArbQ5H9sqCoYb3o+gCCQDksYAd/6xPSQEB/w==' | base64 --decode > note.tsq
+          openssl ts -query -in note.tsq -text
+          curl --silent --show-error --fail --max-time 60 -H 'Content-Type: application/timestamp-query' --data-binary @note.tsq https://zeitstempel.dfn.de/ -o note.tsr
+          openssl ts -reply -in note.tsr -text
+          echo "DFN_RESPONSE=$(base64 -w0 note.tsr)"
