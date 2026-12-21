@@ -247,6 +247,9 @@ def record(note, rev):
         # Keep the new interpretation outside the signed Markdown.
         source += (' · <a href="2026-12-20-prep-amend.html">Later amendment to the '
                    'five-ion SD forecast</a>')
+    if note.stem == "2026-12-21-low-signal-results":
+        source += (f' · <a href="{GH}/blob/{SHA}/PROVENANCE.md#low-signal-record-check">'
+                   'Boundary counts and interpretation</a>')
     if note.stem in {"2026-12-20-relax-plan", "2026-12-20-relax-amend", "2026-12-21-relax-results"}:
         source += (' · <a href="../index.html#relaxation">Four-ion plot</a>'
                    f' · <a href="{GH}/blob/{SHA}/PROVENANCE.md#relaxation-record-check">'

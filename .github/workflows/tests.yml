@@ -69,7 +69,7 @@ jobs:
           cmp "$RUNNER_TEMP/return-score.json" results/fig4return/score.json
           cmp "$RUNNER_TEMP/diagnostics.json" results/fig4return/diagnostics.json
           cmp "$RUNNER_TEMP/dimensions.csv" results/fig4return/dimensions.csv
-      - name: Verify the low-signal plan, archive replay and deterministic checks
+      - name: Verify the low-signal study, full score and independent batch replay
         env:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
@@ -79,6 +79,7 @@ jobs:
           python -I "$p/pilot.py" > "$RUNNER_TEMP/low-signal-pilot.json"
           cmp "$RUNNER_TEMP/low-signal-pilot.json" results/low_signal/pilot.json
           python -I "$p/run.py" score results/low_signal/calibration > "$RUNNER_TEMP/low-signal-score.json"
+          python -I "$p/check_windows.py" "$RUNNER_TEMP/low-signal-score.json"
           python -I "$p/audit.py" > "$RUNNER_TEMP/low-signal-audit.json"
           python -I "$p/test_operators.py"
           python -I "$p/test_purity.py"

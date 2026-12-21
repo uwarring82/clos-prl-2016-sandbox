@@ -1,6 +1,6 @@
 # Reading guide
 
-[Figure provenance](#figure-provenance) · [Spin and modes](#spin-and-modes) · [Spin relaxation](#spin-relaxation) · [Observation windows](#observation-windows) · [Solver studies](#solver-studies) · [Verification](#verification)
+[Figure provenance](#figure-provenance) · [Spin and modes](#spin-and-modes) · [Spin relaxation](#spin-relaxation) · [Calibration](#low-signal-calibration) · [Observation windows](#observation-windows) · [Solver studies](#solver-studies) · [Verification](#verification)
 
 Start with [the Fig. 2 replay](2026-12-18-fig2-archive.md) for a numerical check or [open the explorer](../explorer/index.html) for a physical question. For thermalisation, compare the [Fig. 4 review](2026-12-18-review.md) of the published symbols with the [simulations through period 49](#spin-relaxation).
 
@@ -42,7 +42,13 @@ At four ions the paired ratio is **0.643**. All seven windows from 21–25 to 45
 
 **Why the window matters.** Across two to four ions, the mean negative slope of log SD against log inverse initial purity rises from 0.18 to 0.33, 0.46 and 0.51 over successive 12-period windows, compared with 0.56 at infinity. This is consistent with the early transient flattening the trend. The four-ion mixed purity at 12 periods exceeds its limit by 0.82% at +57 kHz and 5.51% at +857 kHz. Moving a fixed-length window can change spin SD while leaving the purity of the time-averaged state unchanged.
 
-**Can 16 draws resolve late fluctuations? · [Yes above the zero boundary](2026-12-21-low-signal-results.md).** The [frozen calibration](2026-12-21-low-signal-plan.md) passes for four-ion spin variances and paired changes, the two-ion exact null and mixed purity at two and three ions. At exactly zero signal the interval over-covers at 99.0%, so that check fails on the conservative side. An SD of 0.030 is resolved in about 84% of batches. No five-ion run yet.
+## Low-signal calibration
+
+**[Coverage and resolution answer different questions](2026-12-21-low-signal-results.md).** At four ions, 16 independent phase draws per batch and 1,000 batches per endpoint, the [prespecified positive-signal checks](2026-12-21-low-signal-plan.md) pass. At a deliberately imposed SD of 0.030 the variance interval contains the truth in 946 batches over periods 45–49. Its lower endpoint is positive in 844. Physical declines are detected in 931 batches over 21–25 and 996 over 45–49, each relative to 9–13. The two-ion synthetic null gives 24 and 18 false declines.
+
+**The zero boundary misses its target.** At zero signal over 45–49, 990 intervals contain zero and ten lie wholly below zero. None lies wholly above it in that window. Across the five checked late windows, seven batches have a positive lower endpoint somewhere. Those windows share draws. These are pointwise intervals, and the five-ion case has no ED calibration.
+
+[Full score](../results/low_signal/calibration/score.json) · [Independent replay](../experiments/low_signal/audit.py) · [Boundary counts](../experiments/low_signal/check_windows.py) · [Record check](../PROVENANCE.md#low-signal-record-check)
 
 ## Observation windows
 
