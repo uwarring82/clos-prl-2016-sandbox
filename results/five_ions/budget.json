@@ -1,0 +1,139 @@
+{
+ "trajectories": 672,
+ "boxes": {
+  "main": {
+   "cutoffs": [
+    5,
+    11,
+    12,
+    9,
+    21
+   ],
+   "dimension": 411840,
+   "mass": 0.999015787098,
+   "initial": 0.00553606717717,
+   "draws": 64,
+   "cells": {
+    "200": {
+     "matvecs_per_draw": 37900,
+     "worker_hours": 12.242
+    },
+    "300": {
+     "matvecs_per_draw": 37900,
+     "worker_hours": 12.242
+    },
+    "600": {
+     "matvecs_per_draw": 37900,
+     "worker_hours": 12.242
+    },
+    "900": {
+     "matvecs_per_draw": 38380,
+     "worker_hours": 12.397
+    },
+    "1200": {
+     "matvecs_per_draw": 39120,
+     "worker_hours": 12.636
+    },
+    "1400": {
+     "matvecs_per_draw": 39120,
+     "worker_hours": 12.636
+    },
+    "1600": {
+     "matvecs_per_draw": 39120,
+     "worker_hours": 12.636
+    }
+   },
+   "worker_hours": 87.031
+  },
+  "low": {
+   "cutoffs": [
+    3,
+    9,
+    10,
+    7,
+    19
+   ],
+   "dimension": 140800,
+   "mass": 0.995886059245,
+   "initial": 0.00553604960153,
+   "draws": 16,
+   "cells": {
+    "200": {
+     "matvecs_per_draw": 35940,
+     "worker_hours": 0.992
+    },
+    "300": {
+     "matvecs_per_draw": 35940,
+     "worker_hours": 0.992
+    },
+    "600": {
+     "matvecs_per_draw": 35940,
+     "worker_hours": 0.992
+    },
+    "900": {
+     "matvecs_per_draw": 35940,
+     "worker_hours": 0.992
+    },
+    "1200": {
+     "matvecs_per_draw": 35940,
+     "worker_hours": 0.992
+    },
+    "1400": {
+     "matvecs_per_draw": 35940,
+     "worker_hours": 0.992
+    },
+    "1600": {
+     "matvecs_per_draw": 35940,
+     "worker_hours": 0.992
+    }
+   },
+   "worker_hours": 6.944
+  },
+  "bridge": {
+   "cutoffs": [
+    5,
+    11,
+    12,
+    9,
+    21
+   ],
+   "dimension": 411840,
+   "mass": 0.995886059245,
+   "initial": 0.00553604960153,
+   "draws": 16,
+   "cells": {
+    "200": {
+     "matvecs_per_draw": 37900,
+     "worker_hours": 3.06
+    },
+    "300": {
+     "matvecs_per_draw": 37900,
+     "worker_hours": 3.06
+    },
+    "600": {
+     "matvecs_per_draw": 37900,
+     "worker_hours": 3.06
+    },
+    "900": {
+     "matvecs_per_draw": 38380,
+     "worker_hours": 3.099
+    },
+    "1200": {
+     "matvecs_per_draw": 39120,
+     "worker_hours": 3.159
+    },
+    "1400": {
+     "matvecs_per_draw": 39120,
+     "worker_hours": 3.159
+    },
+    "1600": {
+     "matvecs_per_draw": 39120,
+     "worker_hours": 3.159
+    }
+   },
+   "worker_hours": 21.756
+  }
+ },
+ "projected_worker_hours": 115.731,
+ "projected_hours_eight_workers": 14.466
+}
